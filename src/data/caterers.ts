@@ -7,7 +7,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Culver City & Westside (3380 S Robertson Blvd)',
     tags: ['Weddings', 'Corporate', 'Custom Menus'],
-    url: 'https://bitecatering.net',
+    url: 'https://www.bitecatering.net',
     priceLevel: '$$$',
     description:
       'Chef-driven catering based near Culver City offering plated wedding dinners, executive corporate luncheons, interactive chef stations, and custom menu design across Westside Los Angeles.'
@@ -18,7 +18,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate'],
     area: 'West Hollywood & Beverly Hills',
     tags: ['Corporate', 'Brand Activations', 'Fine Dining'],
-    url: 'https://cratefulcatering.com',
+    url: 'https://www.cratefulcatering.com/',
     priceLevel: '$$$$',
     description:
       'Bespoke hospitality and culinary production in West Hollywood tailored for luxury brand launches, entertainment industry receptions, and multi-course executive dining.'
@@ -29,7 +29,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'Burbank & San Fernando Valley',
     tags: ['Corporate', 'Film & TV Sets', 'Studio Production'],
-    url: 'https://lovecateringinc.com',
+    url: 'https://lovecateringinc.com/',
     priceLevel: '$$$',
     description:
       'Studio lot and on-location production catering out of Burbank providing hot crew meals, craft service setups, and farm-to-table corporate buffets across the San Fernando Valley.'
@@ -40,7 +40,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Lomita, Torrance & South Bay',
     tags: ['Weddings', 'Private Events', 'Corporate'],
-    url: 'https://bitesandbashes.com',
+    url: 'https://bitesandbashes.com/',
     priceLevel: '$$$',
     description:
       'South Bay boutique caterer known for abundant artisan grazing tables, seated wedding receptions, and full-service bar and staffing coordination for coastal and private venues.'
@@ -51,7 +51,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['weddings'],
     area: 'Silver Lake & East Hollywood (90029)',
     tags: ['Weddings', 'Custom Menus', 'Rehearsal Dinners'],
-    url: 'https://hungrybearcatering.com',
+    url: 'http://www.hungrybearcatering.com/',
     priceLevel: '$$',
     description:
       'Scratch-kitchen catering operating from East Hollywood with comfort-forward seasonal menus, family-style wedding platters, and customizable dietary accommodations.'
@@ -62,7 +62,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['weddings'],
     area: 'Burbank, Pasadena & San Gabriel Valley',
     tags: ['Weddings', 'Seasonal California', 'Full-Service'],
-    url: 'https://whoanellycatering.com',
+    url: 'https://www.whoanellycatering.com/',
     priceLevel: '$$$',
     description:
       'Seasonal California event caterer sourcing local farmers market produce for garden weddings, estate celebrations, and full-service dinner receptions throughout Pasadena and Greater LA.'
@@ -84,7 +84,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate'],
     area: 'Santa Fe Springs & Southeast LA',
     tags: ['Corporate', 'Weddings', 'Venue Partnerships'],
-    url: 'https://summiteventcatering.com',
+    url: 'https://summiteventcatering.com/',
     priceLevel: '$$',
     description:
       'Large-scale event and convention caterer offering structured corporate buffet packages, banquet staffing, and coordination across approved Southern California venues.'
@@ -95,7 +95,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['weddings'],
     area: 'Long Beach & Harbor Area',
     tags: ['Weddings', 'Waterfront Venues', 'Galas'],
-    url: 'https://tgiscatering.com',
+    url: 'https://www.tgiscatering.com/',
     priceLevel: '$$$',
     description:
       'Long Beach full-service caterer managing waterfront weddings, historic museum galas, and formal banquets with integrated rental and event staffing support.'
@@ -118,7 +118,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos'],
     area: 'Mid-Wilshire & Westside (90019)',
     tags: ['Tacos', 'Live Grill', 'Private Events'],
-    url: 'https://topflighttacos.com',
+    url: 'https://topflighttacos.com/',
     priceLevel: '$$',
     description:
       'Mid-Wilshire on-site taco cart caterer featuring marinated carne asada, grilled chicken, fresh guacamole, and house-made aguas frescas for backyard parties and corporate mixers.'
@@ -153,7 +153,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'Greater Los Angeles & Valley',
     tags: ['Taco Carts', 'Taco Service', 'Corporate'],
-    url: 'https://thetacocart.com',
+    url: 'https://thetacocartcatering.com/',
     priceLevel: '$$',
     description:
       'Full-service mobile taco cart catering offering customizable multi-protein packages, vegetarian fillings, rice and beans, and uniformed on-site taqueros.'
@@ -164,7 +164,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos', 'weddings'],
     area: 'East Los Angeles & Boyle Heights',
     tags: ['Tacos', 'Weddings', 'Mexican Banquets'],
-    url: 'https://www.fernandoscatering.com',
+    url: 'https://www.fernandoscatering.com/',
     priceLevel: '$$',
     description:
       'East Los Angeles family-owned caterer delivering traditional Mexican wedding banquets, live taco bars, enchilada trays, and full event staffing.'
@@ -199,7 +199,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'Arts District, Echo Park & East LA',
     tags: ['Tacos', 'Corporate', 'Vegan & Gluten-Free'],
-    url: 'https://eastsidetacos.com',
+    url: 'http://eastsidetacos.com/',
     priceLevel: '$$',
     description:
       'Modern Eastside street-taco caterer offering gluten-free corn tortillas, plant-based fillings, and classic meats tailored for tech offices and production crews.'
@@ -210,7 +210,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['charcuterie'],
     area: 'Hollywood, Beverly Hills & Westside',
     tags: ['Charcuterie', 'Grazing Tables', 'Brand Events'],
-    url: 'https://luxebitesla.com',
+    url: 'https://luxebites.com/',
     priceLevel: '$$$',
     description:
       'Artisan charcuterie boards, styled cheese and fruit grazing tables, and individual brunch or dessert boxes crafted for Hollywood screenings and corporate gifting.'
@@ -221,7 +221,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'Glendale, Burbank & North Hollywood',
     tags: ['Corporate', 'Production Sets', 'Drop-Off'],
-    url: 'https://marbledla.com',
+    url: 'https://marbled.la/',
     priceLevel: '$$$',
     description:
       'Glendale-based culinary team specializing in sustainable drop-off buffets, individually boxed studio crew meals, and executive lunch spreads across North LA.'
@@ -243,7 +243,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Downtown LA (DTLA) & Santa Monica',
     tags: ['Corporate', 'Weddings', 'Modern Mexican'],
-    url: 'https://www.bordergrill.com',
+    url: 'https://www.bordergrill.com/',
     priceLevel: '$$$',
     description:
       'Modern Mexican and Latin catering from Chefs Mary Sue Milliken and Susan Feniger offering vibrant taco bars, ceviche stations, and full-service wedding menus.'
@@ -375,7 +375,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     area: 'West Hollywood, Beverly Hills & Central LA',
     description:
       'Signature pink mobile taco cart catering designed for weddings, bridal showers, and brand activations with handcrafted salsas and fresh-grilled fillings.',
-    url: 'https://www.pinktaquiza.com/',
+    url: 'http://www.pinktaquiza.com/',
     specialty: 'Aesthetic pink cart presentation with artisanal salsas',
     tags: ['gourmet-fusion'],
     minGuests: 30,
@@ -401,7 +401,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     area: 'Greater LA, South Bay & Coastal Venues',
     description:
       'Gourmet mobile taco bar catering featuring hand-pressed tortillas, prime grilled meats, seafood options, and vibrant scratch-made salsas for upscale events.',
-    url: 'https://www.sohotaco.com/',
+    url: 'http://www.sohotaco.com/',
     specialty: 'Handmade corn tortillas & gourmet salsas',
     tags: ['gourmet-fusion', 'seafood-baja'],
     minGuests: 30,
