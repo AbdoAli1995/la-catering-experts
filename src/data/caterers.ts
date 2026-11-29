@@ -70,7 +70,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'fundamental-events',
     name: 'Fundamental Events',
-    categories: ['corporate'],
+    categories: ['corporate', 'film'],
     area: 'Inglewood, LAX & Westside',
     tags: ['Corporate Events', 'Weddings', 'Cocktail Service'],
     url: 'https://fundamentalevents.com',
