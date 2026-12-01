@@ -128,6 +128,12 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     });
   }, [filter, search, location]);
 
+  const resetAllFilters = () => {
+    setSearch('');
+    setLocation('');
+    setFilter('all');
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Hero */}
@@ -198,7 +204,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         </div>
 
         <p className="text-xs text-gray-600 mt-4 italic">
-          Listings are independently compiled and not ranked by paid placement. Contact providers directly to confirm availability and permits.
+          Listings are independently compiled and not ranked by paid placement. Contact providers directly to confirm availability, menus, and permits.
         </p>
       </div>
 
@@ -210,11 +216,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         {(search || location || filter !== 'all') && (
           <button
             type="button"
-            onClick={() => {
-              setSearch('');
-              setLocation('');
-              setFilter('all');
-            }}
+            onClick={resetAllFilters}
             className="text-xs text-amber-800 hover:underline font-semibold cursor-pointer"
           >
             Reset Filters
@@ -244,9 +246,11 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200">
                       {primaryCategory}
                     </span>
-                    <span className="text-xs font-bold text-gray-700 bg-gray-100 px-2 py-0.5 rounded-sm">
-                      {company.priceLevel || '$$'}
-                    </span>
+                    {company.priceLevel && (
+                      <span className="text-xs font-bold text-gray-700 bg-gray-100 px-2 py-0.5 rounded-sm">
+                        {company.priceLevel}
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="text-base font-bold text-gray-900 mb-1">
@@ -331,17 +335,39 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           </p>
           <button
             type="button"
-            onClick={() => {
-              setSearch('');
-              setLocation('');
-              setFilter('all');
-            }}
+            onClick={resetAllFilters}
             className="px-4 py-2 bg-amber-700 text-white text-xs font-bold rounded-lg hover:bg-amber-800 transition cursor-pointer"
           >
             Show All Caterers
           </button>
         </div>
       )}
+
+      {/* Local planning & navigation context */}
+      <section className="bg-white rounded-2xl p-6 border border-gray-200 shadow-xs space-y-3">
+        <h2 className="text-base font-bold text-gray-900">
+          Planning Catering Across Greater Los Angeles
+        </h2>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          Listed companies cover events across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay, subject to each provider&apos;s service radius and date availability.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Use the Catering Cost Calculator &rarr;
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('taco-catering')}
+            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Explore Taco Catering &amp; Portion Guide &rarr;
+          </button>
+        </div>
+      </section>
 
       {/* Claim or Add notice */}
       <div className="bg-gray-100 rounded-xl p-6 text-center text-xs text-gray-700">
