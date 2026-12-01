@@ -247,6 +247,106 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     priceLevel: '$$$',
     description:
       'Modern Mexican and Latin catering from Chefs Mary Sue Milliken and Susan Feniger offering vibrant taco bars, ceviche stations, and full-service wedding menus.'
+  },
+  {
+    id: 'made-by-meg-catering',
+    name: 'Made by Meg Catering',
+    categories: ['weddings', 'corporate'],
+    area: 'South Bay, Beverly Hills, Santa Monica & Long Beach',
+    tags: ['Weddings', 'Corporate', 'Bar Services'],
+    url: 'https://mbmcatering.com/',
+    description:
+      'Full-service Los Angeles event caterer providing wedding menus, corporate event catering, bar services, and event coordination across LA County and coastal communities.'
+  },
+  {
+    id: 'la-spice-catering',
+    name: 'LA Spice Catering',
+    categories: ['corporate', 'weddings'],
+    area: 'Culver City & Westside Los Angeles',
+    tags: ['Corporate', 'Weddings', 'Private Parties'],
+    url: 'https://www.laspicecatering.com/',
+    description:
+      'Los Angeles caterer offering corporate catering, wedding menus, private party catering, bar services, and event planning across the Westside and Greater LA.'
+  },
+  {
+    id: 'the-chef-book-la',
+    name: 'The Chef Book LA',
+    categories: ['corporate', 'weddings', 'charcuterie'],
+    area: 'Los Angeles & Greater LA',
+    tags: ['Corporate', 'Weddings', 'Charcuterie'],
+    url: 'https://www.thechefbookla.com/',
+    description:
+      'Chef-led Los Angeles catering team offering full-service and drop-off catering, private chef dining, live chef stations, and charcuterie for corporate and private events.'
+  },
+  {
+    id: 'calis-teriyaki',
+    name: "Cali's Teriyaki",
+    categories: ['corporate'],
+    area: 'Santa Monica & Westside Los Angeles',
+    tags: ['Corporate', 'Office Lunches', 'Drop-Off'],
+    url: 'https://calisteriyaki.com/santa-monica-catering/',
+    description:
+      'Santa Monica corporate and office catering provider offering individual bowls, buffet trays, and drop-off catering for workplace lunches, meetings, and team events.'
+  },
+  {
+    id: 'chefin-los-angeles',
+    name: 'CHEFIN',
+    categories: ['corporate', 'charcuterie'],
+    area: 'Los Angeles & Surrounding Areas',
+    tags: ['Corporate', 'Charcuterie', 'Private Chef'],
+    url: 'https://chefin.com/catering/corporate-catering/corporate-catering-los-angeles/',
+    description:
+      'Private chef-led catering platform operating in Los Angeles with corporate meal packages, canapes, buffets, and on-site styled grazing tables.'
+  },
+  {
+    id: 'taco-cart-la',
+    name: 'Taco Cart',
+    categories: ['tacos', 'corporate'],
+    area: 'Westchester, LAX & Greater Los Angeles',
+    tags: ['Tacos', 'Corporate', 'Vegan Options'],
+    url: 'https://tacocartla.com/',
+    description:
+      'Los Angeles taco catering service operating from Westchester with on-site taqueros, al pastor, and dedicated vegan options for events and group orders.'
+  },
+  {
+    id: 'latelier-catering',
+    name: "LA'telier",
+    categories: ['weddings', 'corporate'],
+    area: 'Melrose Avenue, Central LA & Greater Los Angeles',
+    tags: ['Weddings', 'Corporate', 'Galas'],
+    url: 'https://lateliercreates.com/wedding',
+    description:
+      'Chef-driven Los Angeles caterer on Melrose Avenue crafting custom wedding menus, corporate events, and galas with plated dinners, passed canapes, and chef-attended stations.'
+  },
+  {
+    id: 'may-catering-la',
+    name: 'May Catering',
+    categories: ['weddings', 'corporate', 'film'],
+    area: 'Pasadena, Burbank, Culver City & San Gabriel Valley',
+    tags: ['Weddings', 'Corporate', 'Film & TV'],
+    url: 'https://www.may-catering.com/weddings/',
+    description:
+      'Chef-led catering across Los Angeles and the San Gabriel Valley offering custom wedding menus, corporate events, and film and TV set catering with craft services.'
+  },
+  {
+    id: 'kmr-gourmet-catering',
+    name: 'KMR Gourmet Catering',
+    categories: ['corporate', 'film', 'weddings'],
+    area: 'Westwood, Downtown LA, Beverly Hills & Long Beach',
+    tags: ['Corporate', 'Film & Production', 'Weddings'],
+    url: 'https://www.kmrgourmet.com/corporate-catering',
+    description:
+      'Full-service Los Angeles caterer serving corporate lunches, conferences, weddings, and 24/7 film and TV production crew meals across LA County and Orange County.'
+  },
+  {
+    id: 'seventeen-catering',
+    name: '17 Catering',
+    categories: ['corporate', 'film', 'charcuterie', 'weddings'],
+    area: 'Glendale, Downtown LA, Santa Monica & Burbank',
+    tags: ['Corporate', 'Charcuterie', 'Film & TV'],
+    url: 'https://17catering.com/corporate-events/',
+    description:
+      'Glendale-based Los Angeles caterer delivering corporate buffets, boxed lunches, grazing tables, studio and production catering, and private celebrations.'
   }
 ];
 
