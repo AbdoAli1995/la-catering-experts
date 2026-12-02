@@ -3,7 +3,7 @@ export type EventType = 'corporate' | 'wedding' | 'party' | 'taco';
 export interface CateringCompany {
   id: string;
   name: string;
-  categories: string[]; // e.g. ['corporate', 'weddings', 'tacos', 'film', 'charcuterie']
+  categories: string[]; // e.g. ['corporate', 'weddings', 'tacos', 'film', 'charcuterie', 'vegan']
   area: string;
   tags: string[];
   url?: string;
