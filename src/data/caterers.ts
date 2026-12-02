@@ -347,6 +347,96 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     url: 'https://17catering.com/corporate-events/',
     description:
       'Glendale-based Los Angeles caterer delivering corporate buffets, boxed lunches, grazing tables, studio and production catering, and private celebrations.'
+  },
+  {
+    id: 'wolfgang-puck-catering-la',
+    name: 'Wolfgang Puck Catering',
+    categories: ['corporate', 'weddings'],
+    area: 'Los Angeles & Greater LA',
+    tags: ['Corporate', 'Weddings', 'Event Catering'],
+    url: 'https://wolfgangpuckcatering.com/los-angeles/',
+    description:
+      'Event and corporate catering in Los Angeles offering curated menus, full-service hospitality, and reception catering across the region.'
+  },
+  {
+    id: 'yes-chef-marco',
+    name: 'Yes, Chef Marco',
+    categories: ['corporate', 'weddings'],
+    area: 'Los Angeles, Beverly Hills & Malibu',
+    tags: ['Corporate', 'Weddings', 'Brand Events'],
+    url: 'https://www.yeschefmarco.com/corporate-brand-events',
+    description:
+      'Los Angeles culinary team providing corporate events, brand activations, and private celebration catering across Los Angeles.'
+  },
+  {
+    id: 'carmelized-productions',
+    name: 'Carmelized Productions',
+    categories: ['corporate', 'weddings', 'film'],
+    area: 'Los Angeles & Greater LA',
+    tags: ['Corporate', 'Weddings', 'Production'],
+    url: 'https://www.carmelizedproductions.com/events',
+    description:
+      'Los Angeles event and production catering team delivering corporate gatherings, wedding receptions, and event menus across the city.'
+  },
+  {
+    id: 'world-famous-taco-man',
+    name: 'World Famous Taco Man',
+    categories: ['tacos', 'corporate'],
+    area: 'Los Angeles & Greater LA',
+    tags: ['Tacos', 'Corporate', 'Live Grill'],
+    url: 'https://www.tacoman.com/',
+    description:
+      'Los Angeles taco catering service providing live taco setups and buffet options for private events, parties, and group gatherings.'
+  },
+  {
+    id: 'mamas-tacos-la',
+    name: "Mama's Tacos",
+    categories: ['tacos'],
+    area: 'Harbor City (1234 Lomita Blvd) & Los Angeles',
+    tags: ['Tacos', 'Taco Cart', 'Private Events'],
+    url: 'https://mamastacosla.com/taco-cart-catering',
+    description:
+      'Harbor City and Los Angeles taco cart catering serving grilled taco spreads and sides for events across the South Bay and LA.'
+  },
+  {
+    id: 'eating-tacos-catering',
+    name: 'Eating Tacos Catering',
+    categories: ['tacos', 'corporate'],
+    area: 'Los Angeles & Greater LA',
+    tags: ['Tacos', 'Corporate', 'Taco Bars'],
+    url: 'https://www.eatingtacoscatering.com/catering',
+    description:
+      'Los Angeles taco catering offering taco bar and event catering options for celebrations, office events, and gatherings.'
+  },
+  {
+    id: 'wild-love-vegan',
+    name: 'Wild Love Vegan',
+    categories: ['corporate', 'weddings'],
+    area: 'Los Angeles & Southern California',
+    tags: ['Vegan', 'Plant-Based', 'Events'],
+    url: 'https://www.wildlovevegan.com/vegan-catering',
+    description:
+      'Vegan catering service in Los Angeles and Southern California preparing plant-based menus for events, meetings, and celebrations.'
+  },
+  {
+    id: 'chaumont-vegan',
+    name: 'Chaumont Vegan',
+    categories: ['corporate', 'charcuterie'],
+    area: 'Beverly Hills (145 S. Beverly Dr), Santa Monica & Westside',
+    tags: ['Vegan', 'Pastry & Bakery', 'Office Events'],
+    url: 'https://chaumontvegan.com/catering',
+    description:
+      'Plant-based patisserie and event catering with locations in Beverly Hills and Santa Monica serving Westside and Central Los Angeles.'
+  },
+  {
+    id: '310-catering',
+    name: '310 Catering',
+    categories: ['corporate', 'film'],
+    area: 'South Bay, Palos Verdes, Westside & South LA',
+    tags: ['Vegan', 'Special Diets', 'Corporate'],
+    url: 'https://catering310.com/special-diets-catering/',
+    description:
+      'Los Angeles catering provider serving South Bay, Westside, and South LA with dedicated menus for vegan and special dietary guests.'
   }
 ];
 
@@ -518,6 +608,32 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     specialty: 'Live grill taco cart & traditional meat marinades',
     tags: ['carne-asada-carnitas', 'al-pastor'],
     minGuests: 25,
+    startingPrice: '$20/person'
+  },
+  {
+    id: 'mamas-tacos-la-cart',
+    name: "Mama's Tacos",
+    category: ['mobile', 'event'],
+    area: 'Harbor City (1234 Lomita Blvd) & Los Angeles',
+    description:
+      'Taco cart catering serving Harbor City and Los Angeles with live taco service for private parties and group gatherings.',
+    url: 'https://mamastacosla.com/taco-cart-catering',
+    specialty: 'Taco cart catering in Harbor City & LA',
+    tags: ['carne-asada-carnitas'],
+    minGuests: 30,
+    startingPrice: '$20/person'
+  },
+  {
+    id: 'eating-tacos-catering-bar',
+    name: 'Eating Tacos Catering',
+    category: ['mobile', 'event', 'dropoff'],
+    area: 'Los Angeles & Greater LA',
+    description:
+      'Los Angeles taco catering providing taco bar and event catering options across the city.',
+    url: 'https://www.eatingtacoscatering.com/catering',
+    specialty: 'Taco bar catering across Los Angeles',
+    tags: ['carne-asada-carnitas'],
+    minGuests: 30,
     startingPrice: '$20/person'
   }
 ];
