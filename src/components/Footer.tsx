@@ -4,7 +4,26 @@ interface FooterProps {
   onNavigate: (view: string) => void;
 }
 
+const VIEW_PATHS: Record<string, string> = {
+  calculator: '/',
+  'taco-catering': '/taco-catering',
+  companies: '/companies',
+  'list-your-business': '/list-your-business',
+  about: '/about',
+  contact: '/contact',
+  privacy: '/privacy',
+  terms: '/terms',
+  'do-not-sell': '/do-not-sell',
+};
+
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, view: string) => {
+    e.preventDefault();
+    onNavigate(view);
+  };
+
+  const getHref = (view: string) => VIEW_PATHS[view] || '/';
+
   return (
     <footer className="bg-white border-t border-gray-200 mt-16 py-12 text-sm text-gray-500">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,24 +43,40 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="font-semibold text-gray-900 text-xs uppercase tracking-wider mb-3">Directory & Tools</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => onNavigate('calculator')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('calculator')}
+                  onClick={(e) => handleLinkClick(e, 'calculator')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   Catering Cost Estimator
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('taco-catering')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('taco-catering')}
+                  onClick={(e) => handleLinkClick(e, 'taco-catering')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   Taco Catering in Los Angeles
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('companies')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('companies')}
+                  onClick={(e) => handleLinkClick(e, 'companies')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   LA Catering Companies Directory
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('add-business')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('list-your-business')}
+                  onClick={(e) => handleLinkClick(e, 'list-your-business')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   List or Claim Your Business
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -50,29 +85,49 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="font-semibold text-gray-900 text-xs uppercase tracking-wider mb-3">Company & Privacy</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => onNavigate('about')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('about')}
+                  onClick={(e) => handleLinkClick(e, 'about')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   About Us & Evaluation Standards
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('contact')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('contact')}
+                  onClick={(e) => handleLinkClick(e, 'contact')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   Contact Us
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('privacy')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('privacy')}
+                  onClick={(e) => handleLinkClick(e, 'privacy')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   Privacy Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('terms')} className="text-gray-600 hover:text-amber-700 text-left">
+                <a
+                  href={getHref('terms')}
+                  onClick={(e) => handleLinkClick(e, 'terms')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
                   Terms of Use
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('do-not-sell')} className="text-gray-600 hover:text-amber-700 text-left font-medium text-amber-800">
+                <a
+                  href={getHref('do-not-sell')}
+                  onClick={(e) => handleLinkClick(e, 'do-not-sell')}
+                  className="text-gray-600 hover:text-amber-700 text-left font-medium text-amber-800"
+                >
                   Do Not Sell My Personal Information (CCPA)
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -81,13 +136,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
           <p>© 2026 Los Angeles Catering Experts. All rights reserved.</p>
           <div className="flex gap-4">
-            <button onClick={() => onNavigate('privacy')} className="hover:text-gray-800">Privacy</button>
+            <a
+              href={getHref('privacy')}
+              onClick={(e) => handleLinkClick(e, 'privacy')}
+              className="hover:text-gray-800"
+            >
+              Privacy
+            </a>
             <span>&middot;</span>
-            <button onClick={() => onNavigate('terms')} className="hover:text-gray-800">Terms</button>
+            <a
+              href={getHref('terms')}
+              onClick={(e) => handleLinkClick(e, 'terms')}
+              className="hover:text-gray-800"
+            >
+              Terms
+            </a>
             <span>&middot;</span>
-            <button onClick={() => onNavigate('do-not-sell')} className="hover:text-gray-800">Do Not Sell</button>
+            <a
+              href={getHref('do-not-sell')}
+              onClick={(e) => handleLinkClick(e, 'do-not-sell')}
+              className="hover:text-gray-800"
+            >
+              Do Not Sell
+            </a>
             <span>&middot;</span>
-            <button onClick={() => onNavigate('contact')} className="hover:text-gray-800">Support</button>
+            <a
+              href={getHref('contact')}
+              onClick={(e) => handleLinkClick(e, 'contact')}
+              className="hover:text-gray-800"
+            >
+              Support
+            </a>
           </div>
         </div>
       </div>
