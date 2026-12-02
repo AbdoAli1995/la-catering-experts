@@ -15,6 +15,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   weddings: 'Wedding Catering',
   corporate: 'Corporate Events',
   tacos: 'Taco Catering',
+  vegan: 'Vegan Catering',
   film: 'Film & TV Sets',
   charcuterie: 'Charcuterie & Grazing',
 };
@@ -93,6 +94,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     { id: 'weddings', label: 'Weddings' },
     { id: 'corporate', label: 'Corporate' },
     { id: 'tacos', label: 'Tacos' },
+    { id: 'vegan', label: 'Vegan' },
     { id: 'film', label: 'Film & TV Sets' },
     { id: 'charcuterie', label: 'Charcuterie' },
   ];
