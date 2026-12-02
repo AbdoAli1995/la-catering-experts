@@ -57,12 +57,14 @@ export const HomePage: React.FC<HomePageProps> = ({
   onCategoryFilterTransfer,
 }) => {
   useEffect(() => {
-    const pageTitle = 'Los Angeles Catering Directory & Event Cost Calculator | LA County';
+    const pageTitle = 'LA Catering Cost Calculator & Directory | Los Angeles Catering Experts';
     const pageDescription =
-      'Compare independent Los Angeles caterers, taco carts, and event catering companies across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, and the South Bay. Estimate per-person costs and taco portions.';
+      'Estimate per-person event catering budgets and taco portions in Los Angeles County, then compare vetted caterers for weddings, corporate events, and parties.';
 
     document.title = pageTitle;
     setOrCreateMetaByName('description', pageDescription);
+    setOrCreateMetaByName('twitter:title', pageTitle);
+    setOrCreateMetaByName('twitter:description', pageDescription);
     setOrCreateMetaByProperty('og:title', pageTitle);
     setOrCreateMetaByProperty('og:description', pageDescription);
     setOrCreateMetaByProperty('og:url', SITE_URL);
