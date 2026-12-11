@@ -295,6 +295,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
               <button
                 type="button"
+                onClick={() => onNavigate('corporate-catering')}
+                className="px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
+              >
+                Corporate Catering Guide &rarr;
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('taco-catering')}
                 className="px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
               >

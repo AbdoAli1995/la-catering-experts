@@ -241,7 +241,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
             return (
               <article
                 key={company.id}
-                className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between"
+                id={company.id}
+                className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between scroll-mt-24"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
@@ -360,6 +361,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
             className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             Use the Catering Cost Calculator &rarr;
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('corporate-catering')}
+            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Corporate Catering in Los Angeles: costs &amp; how to choose &rarr;
           </button>
           <button
             type="button"
