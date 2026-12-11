@@ -18,6 +18,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   vegan: 'Vegan Catering',
   film: 'Film & TV Sets',
   charcuterie: 'Charcuterie & Grazing',
+  'private chef': 'Private Chef Catering',
 };
 
 const setOrCreateMetaByName = (name: string, content: string) => {

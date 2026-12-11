@@ -9,6 +9,8 @@ interface HomePageProps {
   onNavigate: (view: string) => void;
   onSearchTransfer: (query: string, location: string) => void;
   onCategoryFilterTransfer: (category: string) => void;
+  /** The "Taco Bar" chip: open the taco page already filtered to taco bars. */
+  onTacoBarTransfer: () => void;
 }
 
 const SITE_URL = 'https://losangelescateringexperts.com/';
@@ -55,6 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSearchTransfer,
   onCategoryFilterTransfer,
+  onTacoBarTransfer,
 }) => {
   useEffect(() => {
     const pageTitle = 'LA Catering Cost Calculator & Directory | Los Angeles Catering Experts';
@@ -77,7 +80,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   const handleFilterClick = (filter: string) => {
-    if (filter === 'tacos' || filter === 'truck') {
+    if (filter === 'tacos') {
+      onTacoBarTransfer();
+      onNavigate('taco-catering');
+    } else if (filter === 'truck') {
       onNavigate('taco-catering');
     } else {
       onCategoryFilterTransfer(filter);

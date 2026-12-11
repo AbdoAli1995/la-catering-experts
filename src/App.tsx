@@ -71,6 +71,8 @@ export function App({ initialPath }: AppProps = {}) {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [locationQuery, setLocationQuery] = useState<string>('');
   const [activeFilter, setActiveFilter] = useState<string>('all');
+  // Service filter the taco page opens with. Only the "Taco Bar" chip sets it.
+  const [tacoService, setTacoService] = useState<'all' | 'event'>('all');
 
   // Handle URL path mapping & clean canonical normalization
   useEffect(() => {
@@ -105,6 +107,12 @@ export function App({ initialPath }: AppProps = {}) {
       window.history.pushState({}, '', newPath);
     }
 
+    // Leaving the taco page clears the chip's filter, so a later visit through
+    // the header nav opens the full list rather than a stale filtered view.
+    if (targetView !== 'taco-catering') {
+      setTacoService('all');
+    }
+
     setCurrentView(targetView);
     applyRouteSeo(targetView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -133,11 +141,12 @@ export function App({ initialPath }: AppProps = {}) {
             onNavigate={navigateTo}
             onSearchTransfer={handleSearchTransfer}
             onCategoryFilterTransfer={handleCategoryFilterTransfer}
+            onTacoBarTransfer={() => setTacoService('event')}
           />
         )}
 
         {currentView === 'taco-catering' && (
-          <TacoCateringPage onNavigate={navigateTo} />
+          <TacoCateringPage onNavigate={navigateTo} initialService={tacoService} />
         )}
 
         {currentView === 'companies' && (
