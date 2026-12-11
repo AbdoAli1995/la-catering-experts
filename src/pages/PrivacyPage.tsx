@@ -79,8 +79,8 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         </h2>
         <p>
           If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at{' '}
-          <a href="mailto:contact@losangelescateringexperts.com" className="text-amber-700 underline font-medium">
-            contact@losangelescateringexperts.com
+          <a href="mailto:hello@losangelescateringexperts.com" className="text-amber-700 underline font-medium">
+            hello@losangelescateringexperts.com
           </a>
           .
         </p>
