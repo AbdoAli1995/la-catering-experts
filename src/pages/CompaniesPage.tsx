@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { CATERING_COMPANIES } from '../data/caterers';
+import { DishList, PriceTag } from '../components/VendorDetails';
 import { Search, MapPin, ExternalLink } from 'lucide-react';
 
 interface CompaniesPageProps {
@@ -277,11 +278,15 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                     <span>{company.area}</span>
                   </p>
 
+                  <PriceTag price={company.price} />
+
                   {company.description && (
                     <p className="text-xs text-gray-700 line-clamp-3 mb-3 leading-relaxed">
                       {company.description}
                     </p>
                   )}
+
+                  <DishList dishes={company.dishes} />
 
                   {verifiedDishes.length > 0 && (
                     <p className="text-xs text-gray-700 mb-4 leading-relaxed">

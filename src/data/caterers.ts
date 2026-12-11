@@ -7,6 +7,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Culver City & Westside (3380 S Robertson Blvd)',
     tags: ['Weddings', 'Corporate', 'Custom Menus'],
+    dishes: [
+      { name: 'Mini lobster rolls', note: 'Tray-passed' },
+      { name: 'Short rib sliders', note: 'Tray-passed' },
+      { name: 'Tray-passed steak tartare cone', note: 'Featured on their catering menu page' },
+      { name: 'Pasta station in a Parmigiano wheel', note: 'Action station' },
+      { name: "Deviled quail's egg", note: "Passed hors d'oeuvre" },
+      { name: 'Mini grilled cheese with tomato soup', note: "Their 'nostalgic favorites reimagined' example" },
+      { name: 'Beef Wellingtons', note: 'Passed bites' },
+      { name: 'Miso-glazed wild sockeye salmon cube', note: 'Passed bites' },
+    ],
     url: 'https://www.bitecatering.net',
     priceLevel: '$$$',
     description:
@@ -18,6 +28,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate'],
     area: 'West Hollywood & Beverly Hills',
     tags: ['Corporate', 'Brand Activations', 'Fine Dining'],
+    dishes: [
+      { name: 'Salmon tartare', note: 'King salmon, shallots and dill, lemon zest, sesame lavash' },
+      { name: 'Seared filet pop over', note: 'Petite tender filet, horseradish cream, Yorkshire pudding' },
+      { name: 'Mini crab cakes', note: 'Old Bay spiced crab, classic remoulade' },
+      { name: 'Romano arancini', note: 'Saffron, tomato sugo, mozzarella' },
+      { name: 'Little Italy meatballs', note: 'Slow-simmered pomodoro, shaved parmesan' },
+      { name: 'Classic Cali slider', note: 'Grilled onions, special sauce, sharp cheddar' },
+      { name: 'Wild tuna poke', note: 'Marinated tuna, edamame, yuzu ponzu, endive boat' },
+      { name: 'Truffle burrata bruschetta', note: 'Seven-grain crostini, burrata, black truffle carpaccio' },
+    ],
     url: 'https://www.cratefulcatering.com/',
     priceLevel: '$$$$',
     description:
@@ -29,6 +49,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'Burbank & San Fernando Valley',
     tags: ['Corporate', 'Film & TV Sets', 'Studio Production'],
+    dishes: [
+      { name: 'Angus beef smash burgers', note: 'Named menu item' },
+      { name: 'Crispy chicken sandos with bangbang sauce', note: 'Named menu item' },
+      { name: 'Beef short rib bourguignon with pomme puree', note: 'Named menu item' },
+      { name: 'Hamachi crudo with leche de tigre', note: 'Named menu item' },
+      { name: 'House-cured salmon gravlax on taro root chip', note: 'Named menu item' },
+      { name: 'Greek inspired kebabs', note: 'Named menu item' },
+      { name: 'House-made chicken and vegan potato taquitos', note: 'Named menu item' },
+      { name: 'Breakfast burritos with house-made salsa verde', note: 'Named menu item' },
+    ],
     url: 'https://lovecateringinc.com/',
     priceLevel: '$$$',
     description:
@@ -40,6 +70,13 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Lomita, Torrance & South Bay',
     tags: ['Weddings', 'Private Events', 'Corporate'],
+    dishes: [
+      { name: 'Artisan grazing tables', note: 'Named as their signature style in the directory; full-service menu references grazing/station setups' },
+      { name: 'Boozy churro station', note: 'Published supplemental station' },
+      { name: 'Japanese curry station', note: 'Published supplemental station' },
+      { name: 'Boozy snow cone station', note: 'Published premium station' },
+      { name: 'Dessert bar', note: 'Published station' },
+    ],
     url: 'https://bitesandbashes.com/',
     priceLevel: '$$$',
     description:
@@ -51,6 +88,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['weddings'],
     area: 'Silver Lake & East Hollywood (90029)',
     tags: ['Weddings', 'Custom Menus', 'Rehearsal Dinners'],
+    dishes: [
+      { name: 'Burrata crostini', note: 'Farmers market roasted vegetables, pickled currants, citrus vinaigrette' },
+      { name: 'Fried chicken sliders', note: 'Moroccan-spiced chicken, apple slaw, lemon dill aioli' },
+      { name: 'Beef sliders', note: 'Brioche, American cheese, caramelized mustard onions' },
+      { name: 'Hamachi ceviche', note: 'Tray-passed' },
+      { name: 'Asian tuna tartar', note: 'Ahi tuna, rooster sauce, masago, wontons' },
+      { name: 'Elote tostada', note: 'Sweet corn, crema, cotija, chili' },
+      { name: 'Honey rock shrimp tempura', note: 'Tray-passed' },
+      { name: 'Tofu bo ssam wrap', note: 'Butter lettuce, crispy rice noodles' },
+    ],
     url: 'http://www.hungrybearcatering.com/',
     priceLevel: '$$',
     description:
@@ -73,6 +120,12 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'Inglewood, LAX & Westside',
     tags: ['Corporate Events', 'Weddings', 'Cocktail Service'],
+    dishes: [
+      { name: 'Gooey chocolate chip cookies', note: 'Named signature dessert; oatmeal raisin and lemon cooler also listed' },
+      { name: "S'mores tartlets", note: 'Salted caramel-chocolate ganache, torched meringue' },
+      { name: 'Chocolate hazelnut tartlets', note: 'Mini dessert selection' },
+      { name: 'Lemon blueberry tartlets', note: 'Mini dessert selection' },
+    ],
     url: 'https://www.fundamental-events.com/',
     priceLevel: '$$$',
     description:
@@ -84,6 +137,17 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate'],
     area: 'Santa Fe Springs & Southeast LA',
     tags: ['Corporate', 'Weddings', 'Venue Partnerships'],
+    dishes: [
+      { name: 'Summit signature boneless short ribs', note: 'With black garlic - labelled their signature entree' },
+      { name: 'Hangar steak', note: 'Entree' },
+      { name: 'Lamb lollipops', note: 'Maple glaze, spicy strawberry salsa' },
+      { name: 'Bulgogi bao taco', note: 'Kimchi slaw, sesame seeds, steamed bao' },
+      { name: 'Tandoori chicken skewers', note: 'Cucumber dip' },
+      { name: 'Hickory smoked pulled BBQ pork sliders', note: 'Southern coleslaw, toasted brioche' },
+      { name: 'Macadamia crusted mahi', note: 'Seafood entree' },
+      { name: 'Truffle mac and cheese', note: 'Side' },
+      { name: 'Mini meatloaf cupcakes with mashed potato frosting', note: 'Passed appetizer' },
+    ],
     url: 'https://summiteventcatering.com/',
     priceLevel: '$$',
     description:
@@ -118,6 +182,15 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos'],
     area: 'Mid-Wilshire & Westside (90019)',
     tags: ['Tacos', 'Live Grill', 'Private Events'],
+    dishes: [
+      { name: 'Asada tacos', note: 'Core protein' },
+      { name: 'Pollo tacos', note: 'Core protein' },
+      { name: 'Al pastor tacos', note: 'Core protein' },
+      { name: 'Carnitas tacos', note: 'Core protein' },
+      { name: 'Butter lime shrimp tacos', note: 'Their standout protein - not standard at competitors' },
+      { name: 'Fresh green and red salsa with cilantro', note: 'House salsas' },
+      { name: 'Chips and guacamole', note: 'Side order' },
+    ],
     url: 'https://topflighttacos.com/',
     priceLevel: '$$',
     description:
@@ -153,6 +226,13 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'Los Angeles, Westside & San Fernando Valley',
     tags: ['Taco Carts', 'Taco Service', 'Corporate'],
+    dishes: [
+      { name: 'Traditional package', note: "Site labels it 'OUR MOST POPULAR': adds veggies, cheese quesadillas, guacamole, pico de gallo, aguas frescas" },
+      { name: 'House sauces: Cremosita, Picosita, Suavesita', note: "Site calls its signature sauces 'the secret'" },
+      { name: 'Wings', note: 'Tossed in house sauces; pop-up events' },
+      { name: 'Shrimp tacos', note: 'Crunchy butterfly shrimp or coconut shrimp' },
+      { name: 'Steak tacos', note: 'Core protein' },
+    ],
     url: 'https://thetacocartcatering.com/',
     priceLevel: '$$',
     description:
@@ -199,6 +279,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'Arts District, Echo Park & East LA',
     tags: ['Tacos', 'Corporate', 'Vegan & Gluten-Free'],
+    dishes: [
+      { name: 'Asada tacos', note: 'Marinated beef, one of 12+ listed fillings' },
+      { name: 'Al pastor', note: 'Marinated pork' },
+      { name: 'Tinga de pollo', note: 'Shredded chicken' },
+      { name: 'Chicharron', note: 'Pork skin' },
+      { name: 'Cabeza and lengua', note: 'Beef head and beef tongue' },
+      { name: 'Cecina', note: 'Cured beef' },
+      { name: 'Camaron and pescado', note: 'Shrimp and fish tacos' },
+      { name: 'Quesadillas, sopes, mulitas', note: 'Non-taco menu items' },
+    ],
     url: 'http://eastsidetacos.com/',
     priceLevel: '$$',
     description:
@@ -210,6 +300,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['charcuterie'],
     area: 'Hollywood, Beverly Hills & Westside',
     tags: ['Charcuterie', 'Grazing Tables', 'Brand Events'],
+    dishes: [
+      { name: 'Grazing tables', note: 'Their core catering product, wedding and brunch versions' },
+      { name: 'Charcuterie boards, carts, cones and cups', note: 'Multiple published formats' },
+      { name: 'Dessert table and candy bar', note: 'Published station' },
+      { name: 'Dessert cart', note: 'Published station' },
+      { name: 'Acai bowl bar', note: 'Wellness and summer event bar' },
+      { name: 'Smoothie bar', note: 'Wellness drink station' },
+      { name: 'Churro cart', note: 'Published station' },
+      { name: "S'mores bar and hot cocoa bar", note: 'Seasonal dessert stations' },
+    ],
     url: 'https://luxebites.com/',
     priceLevel: '$$$',
     description:
@@ -221,6 +321,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'Glendale, Burbank & North Hollywood',
     tags: ['Corporate', 'Production Sets', 'Drop-Off'],
+    dishes: [
+      { name: 'Buffalo chicken wings', note: 'Listed on their game-day catering page' },
+      { name: 'Chicken tenders with dipping sauce', note: 'Game-day catering page' },
+      { name: 'BBQ chicken', note: 'Game-day catering page' },
+      { name: 'Taco station', note: 'Game-day catering page' },
+      { name: 'Sliders', note: 'Game-day catering page' },
+      { name: 'Cheese board', note: 'Game-day catering page' },
+      { name: 'Tortilla chips with guacamole and sour cream', note: 'Game-day catering page' },
+      { name: 'Potato salad', note: 'Game-day catering page' },
+    ],
     url: 'https://marbled.la/',
     priceLevel: '$$$',
     description:
@@ -243,6 +353,17 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Downtown LA (DTLA) & Santa Monica',
     tags: ['Corporate', 'Weddings', 'Modern Mexican'],
+    dishes: [
+      { name: 'Green corn tamales', note: 'On their catering menu (listed as GREEN CORN TAMALES)' },
+      { name: 'Cochinita pibil', note: 'Yucatan pork, listed as a taco-bar protein' },
+      { name: 'Peruvian ceviche tostaditas', note: 'Passed appetizer' },
+      { name: 'Plantain empanadas', note: 'Vegetarian passed appetizer' },
+      { name: 'Quinoa fritters', note: 'Aji amarillo aioli, cotija' },
+      { name: 'Yucatan pork sliders', note: 'Passed bite' },
+      { name: 'Pollo Ciudad', note: 'Entree on the catering menu' },
+      { name: 'Dulce de leche churro tots', note: 'Dessert' },
+      { name: 'Paella a la Valenciana', note: 'Family-style option' },
+    ],
     url: 'https://www.bordergrill.com/',
     priceLevel: '$$$',
     description:
@@ -254,6 +375,12 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['weddings', 'corporate'],
     area: 'South Bay, Beverly Hills, Santa Monica & Long Beach',
     tags: ['Weddings', 'Corporate', 'Bar Services'],
+    dishes: [
+      { name: 'Spicy tuna on crispy rice', note: 'Named as one of their best-selling tray-passed appetizers' },
+      { name: 'Ahi tuna poke tacos', note: 'Guacamole and eel sauce drizzle - named best seller' },
+      { name: 'Mini LA dog', note: 'Named best seller' },
+      { name: 'Custom wedding cakes', note: 'They confirm they make wedding cakes' },
+    ],
     url: 'https://mbmcatering.com/',
     description:
       'Full-service Los Angeles event caterer providing wedding menus, corporate event catering, bar services, and event coordination across LA County and coastal communities.'
@@ -284,6 +411,13 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate'],
     area: 'Santa Monica & Westside Los Angeles',
     tags: ['Corporate', 'Office Lunches', 'Drop-Off'],
+    dishes: [
+      { name: 'Build-your-own teriyaki bowl', note: "Site calls it 'our signature offering'" },
+      { name: 'Individual teriyaki bowls', note: 'Boxed-lunch style' },
+      { name: 'Buffet-style teriyaki spread', note: 'Published catering format' },
+      { name: 'Salad catering', note: 'Lighter office option' },
+      { name: 'Catered sandwich trays', note: 'Published side option' },
+    ],
     url: 'https://calisteriyaki.com/santa-monica-catering/',
     description:
       'Santa Monica corporate and office catering provider offering individual bowls, buffet trays, and drop-off catering for workplace lunches, meetings, and team events.'
@@ -294,6 +428,14 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'charcuterie'],
     area: 'Los Angeles & Surrounding Areas',
     tags: ['Corporate', 'Charcuterie', 'Private Chef'],
+    dishes: [
+      { name: 'Beef tenderloin with mirin glaze and scallion oil', note: 'Example 3-course menu' },
+      { name: 'Fresh oysters naturale with champagne mignonette', note: 'Example menu' },
+      { name: 'Lamb with tzatziki, mint and rosemary gel', note: 'Example menu' },
+      { name: 'Basque cheesecake with passion fruit', note: 'Example dessert' },
+      { name: 'Lemon lavender cake with lemon mousse', note: 'Example dessert' },
+    ],
+    price: { amount: 100, unit: 'per person', qualifier: 'from', note: 'delivered buffet, minimum 20 guests' },
     url: 'https://chefin.com/catering/corporate-catering/corporate-catering-los-angeles/',
     description:
       'Private chef-led catering platform operating in Los Angeles with corporate meal packages, canapes, buffets, and on-site styled grazing tables.'
@@ -304,6 +446,10 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos', 'corporate'],
     area: 'Westchester, LAX & Greater Los Angeles',
     tags: ['Tacos', 'Corporate', 'Vegan Options'],
+    dishes: [
+      { name: 'Al pastor from the spit', note: "Site promotes 'Al Pastor Spit Weekend'" },
+      { name: 'Vegan taco options', note: 'Site says they added vegan favorites' },
+    ],
     url: 'https://tacocartla.com/',
     description:
       'Los Angeles taco catering service operating from Westchester with on-site taqueros, al pastor, and dedicated vegan options for events and group orders.'
@@ -324,6 +470,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['weddings', 'corporate', 'film'],
     area: 'Pasadena, Burbank, Culver City & San Gabriel Valley',
     tags: ['Weddings', 'Corporate', 'Film & TV'],
+    dishes: [
+      { name: 'Herb-crusted beef tenderloin', note: 'Wedding sample menu, red wine jus' },
+      { name: 'Chicken breast with thyme and pomegranate beurre blanc', note: 'Published menu item' },
+      { name: 'Bacon-wrapped pork tenderloin', note: 'Served with garlic-herb roasted red potatoes' },
+      { name: 'Herb-roasted rotisserie chicken', note: 'Published menu item' },
+      { name: 'Charred cauliflower steak', note: 'Vegan main' },
+      { name: 'Avocado toast bar', note: 'Brunch bar' },
+      { name: 'Buttermilk pancake board', note: 'Brunch menu' },
+      { name: 'Breakfast burritos', note: 'Cage-free eggs, herbs, seasonal vegetables' },
+    ],
     url: 'https://www.may-catering.com/weddings/',
     description:
       'Chef-led catering across Los Angeles and the San Gabriel Valley offering custom wedding menus, corporate events, and film and TV set catering with craft services.'
@@ -334,6 +490,17 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film', 'weddings'],
     area: 'Westwood, Downtown LA, Beverly Hills & Long Beach',
     tags: ['Corporate', 'Film & Production', 'Weddings'],
+    dishes: [
+      { name: 'Beef au jus', note: 'Hot buffet entree' },
+      { name: 'Tri-tip', note: 'Hot buffet entree' },
+      { name: 'Roasted chicken', note: 'Hot buffet entree' },
+      { name: 'Breakfast burritos', note: 'Breakfast menu' },
+      { name: 'Gourmet sandwich and wrap boxes', note: 'Boxed lunch line' },
+      { name: 'Composed salads and grain bowls', note: 'Lunch line' },
+      { name: 'Taco and BBQ stations', note: 'Global-cuisine stations' },
+      { name: 'Cheese, fruit and antipasto displays', note: 'Appetizer and grazing line' },
+    ],
+    price: { amount: 18.99, unit: 'per person', qualifier: 'starting at', note: 'packages' },
     url: 'https://www.kmrgourmet.com/corporate-catering',
     description:
       'Full-service Los Angeles caterer serving corporate lunches, conferences, weddings, and 24/7 film and TV production crew meals across LA County and Orange County.'
@@ -344,6 +511,11 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film', 'charcuterie', 'weddings'],
     area: 'Glendale, Downtown LA, Santa Monica & Burbank',
     tags: ['Corporate', 'Charcuterie', 'Film & TV'],
+    dishes: [
+      { name: 'Continental breakfast and coffee stations', note: 'Named on their corporate page' },
+      { name: 'Hot buffet-style lunches', note: 'Named on their corporate page' },
+      { name: 'Boxed lunches', note: 'Listed corporate format' },
+    ],
     url: 'https://17catering.com/corporate-events/',
     description:
       'Glendale-based Los Angeles caterer delivering corporate buffets, boxed lunches, grazing tables, studio and production catering, and private celebrations.'
@@ -354,6 +526,17 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Los Angeles & Greater LA',
     tags: ['Corporate', 'Weddings', 'Event Catering'],
+    dishes: [
+      { name: 'Pot roast grilled cheese', note: 'Passed bite' },
+      { name: 'Duck rillette crostini', note: 'Passed bite' },
+      { name: 'Wild mushroom and truffle profiteroles', note: 'Passed bite' },
+      { name: 'Kurobuta pork and apple tartlet', note: 'Passed bite' },
+      { name: "Braised short rib 'masala'", note: 'Entree' },
+      { name: 'Filet mignon', note: 'Entree' },
+      { name: 'Ocean trout', note: 'Entree' },
+      { name: 'Caramelized celery root en croute', note: 'Vegetarian entree' },
+      { name: 'Pear and cranberry macarons', note: 'Dessert' },
+    ],
     url: 'https://wolfgangpuckcatering.com/los-angeles/',
     description:
       'Event and corporate catering in Los Angeles offering curated menus, full-service hospitality, and reception catering across the region.'
@@ -364,6 +547,14 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Los Angeles, Beverly Hills & Malibu',
     tags: ['Corporate', 'Weddings', 'Brand Events'],
+    dishes: [
+      { name: 'Cacio e pepe arancini', note: 'With marinara and Pecorino Romano' },
+      { name: 'Whipped ricotta crostini', note: 'Roasted grapes, thyme, honey' },
+      { name: 'Sushi omakase', note: 'Chef-attended experience' },
+      { name: 'Interactive pasta station', note: 'Chef-attended station' },
+      { name: 'Wood-fired pizza', note: 'Live-fire experience' },
+      { name: 'Live gelato and dessert station', note: 'Chef-attended experience' },
+    ],
     url: 'https://www.yeschefmarco.com/corporate-brand-events',
     description:
       'Los Angeles culinary team providing corporate events, brand activations, and private celebration catering across Los Angeles.'
@@ -374,6 +565,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings', 'film'],
     area: 'Los Angeles & Greater LA',
     tags: ['Corporate', 'Weddings', 'Production'],
+    dishes: [
+      { name: 'Marinara braised meatballs', note: 'Listed on their menus page' },
+      { name: 'Hamachi', note: 'Sample menu item' },
+      { name: 'Hamachi taco', note: 'Sample menu item' },
+      { name: 'Lobster roll', note: 'Sample menu item' },
+      { name: 'Fried chicken sandwich', note: 'Sample menu item' },
+      { name: 'Oysters on the half shell', note: 'Sample menu item' },
+      { name: 'Beef tenderloin', note: 'Gala sample menu' },
+      { name: 'Sticky toffee pudding', note: 'Sample menu item' },
+    ],
     url: 'https://www.carmelizedproductions.com/events',
     description:
       'Los Angeles event and production catering team delivering corporate gatherings, wedding receptions, and event menus across the city.'
@@ -384,6 +585,11 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos', 'corporate'],
     area: 'Los Angeles & Greater LA',
     tags: ['Tacos', 'Corporate', 'Live Grill'],
+    dishes: [
+      { name: 'Tamales', note: 'Own menu category on the site' },
+      { name: 'Birria', note: 'Mentioned on the site' },
+    ],
+    price: { amount: 11, unit: 'per person', qualifier: 'from' },
     url: 'https://www.tacoman.com/',
     description:
       'Los Angeles taco catering service providing live taco setups and buffet options for private events, parties, and group gatherings.'
@@ -394,6 +600,17 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos'],
     area: 'Harbor City (1234 Lomita Blvd) & Los Angeles',
     tags: ['Tacos', 'Taco Cart', 'Private Events'],
+    dishes: [
+      { name: 'Caribbean carne asada', note: 'Specialty taco filling in the cart package' },
+      { name: 'Jamaican chicken', note: 'Specialty taco filling' },
+      { name: 'Grilled stir-fried tofu tacos', note: 'Vegetarian filling' },
+      { name: 'Beef or bean and cheese taquitos', note: 'Included package item' },
+      { name: 'Mango salsa', note: 'Included package item' },
+      { name: 'Churros', note: 'Add-on dessert' },
+      { name: 'Queso fundido', note: 'Add-on' },
+      { name: 'Tamales and empanadas', note: 'Add-ons' },
+    ],
+    price: { amount: 10.75, unit: 'per person', qualifier: 'from', note: 'taco cart menus, at 70+ guests' },
     url: 'https://mamastacosla.com/taco-cart-catering',
     description:
       'Harbor City and Los Angeles taco cart catering serving grilled taco spreads and sides for events across the South Bay and LA. Published taco cart menus run $10.75 / $11.75 / $12.75 per person at 70+ / 51-69 / 35-50 guests (Menu #2: $11.75 / $12.75 / $13.75), plus the chef ($195) and assistant chef ($150) per 75 guests their taco cart service requires, $3 per person for add-ons, and 9.5% sales tax.'
@@ -404,6 +621,15 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos', 'corporate'],
     area: 'Los Angeles & Greater LA',
     tags: ['Tacos', 'Corporate', 'Taco Bars'],
+    dishes: [
+      { name: 'Birria tacos', note: 'Their own birria package category' },
+      { name: 'Tacos al pastor', note: 'Listed in taco selections' },
+      { name: 'Carne asada tacos', note: 'Listed in taco selections' },
+      { name: 'Barbacoa tacos', note: 'Listed in taco selections' },
+      { name: 'Fish tacos', note: 'Listed in taco selections' },
+      { name: 'Taquitos / tacos dorados', note: 'Rolled tacos' },
+      { name: 'Chips and guacamole', note: "Site calls them 'another crowd favorite'" },
+    ],
     url: 'https://www.eatingtacoscatering.com/catering',
     description:
       'Los Angeles taco catering offering taco bar and event catering options for celebrations, office events, and gatherings.'
@@ -414,6 +640,15 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'weddings'],
     area: 'Los Angeles & Southern California',
     tags: ['Vegan', 'Plant-Based', 'Events'],
+    dishes: [
+      { name: 'Banh mi sliders', note: 'Named on their vegan catering page' },
+      { name: 'Roasted Brussels sprouts and sweet potato', note: 'Holiday drop-off menu' },
+      { name: 'Three-cheese and pear tarts', note: 'Holiday appetizer' },
+      { name: 'Mashed potatoes and cauliflower with mushroom gravy', note: 'Holiday side' },
+      { name: 'Pumpkin pie', note: 'Holiday dessert' },
+      { name: 'Pecan pie cheesecake', note: 'Holiday dessert' },
+    ],
+    price: { amount: 130, unit: 'per person', qualifier: 'from', note: '5-course vegan holiday dinner' },
     url: 'https://www.wildlovevegan.com/vegan-catering',
     description:
       'Vegan catering service in Los Angeles and Southern California preparing plant-based menus for events, meetings, and celebrations.'
@@ -424,6 +659,12 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'charcuterie'],
     area: 'Beverly Hills (145 S. Beverly Dr), Santa Monica & Westside',
     tags: ['Vegan', 'Pastry & Bakery', 'Office Events'],
+    dishes: [
+      { name: 'Vegan pepper jack pepperoni pocket', note: 'Sold by 6 pieces' },
+      { name: 'Vegan pain suisse', note: 'Baked the morning of the order, 6 pieces' },
+      { name: 'Vegan ham and cheese croissant', note: '6 pieces' },
+      { name: 'Vegan croissant', note: '6 pieces' },
+    ],
     url: 'https://chaumontvegan.com/catering',
     description:
       'Plant-based patisserie and event catering with locations in Beverly Hills and Santa Monica serving Westside and Central Los Angeles.'
@@ -434,6 +675,16 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'South Bay, Palos Verdes, Westside & South LA',
     tags: ['Vegan', 'Special Diets', 'Corporate'],
+    dishes: [
+      { name: 'Miniature beef Wellington', note: 'Elegant menu appetizer, wild mushroom duxelles' },
+      { name: 'Herb-crusted lamb chops', note: 'Elegant menu, rosemary glaze' },
+      { name: 'Crispy pork belly', note: 'Elegant menu, maple-bourbon reduction' },
+      { name: 'Duck confit spring rolls', note: 'Elegant menu, sweet chili-orange glaze' },
+      { name: 'Prosciutto and fig crostini', note: 'Elegant menu, whipped mascarpone' },
+      { name: 'Arancini (risotto balls)', note: 'Casual menu appetizer' },
+      { name: 'Antipasto skewers', note: 'Casual menu: salami, mozzarella, olive, cherry tomato' },
+      { name: 'Beef and chicken empanadas', note: 'Casual menu appetizers' },
+    ],
     url: 'https://catering310.com/special-diets-catering/',
     description:
       'Los Angeles catering provider serving South Bay, Westside, and South LA with dedicated menus for vegan and special dietary guests.'
@@ -451,6 +702,15 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://www.fuegotacocatering.com/',
     specialty: 'Vegan mushroom & hibiscus tacos + classic carnitas',
     tags: ['carne-asada-carnitas', 'vegan'],
+    dishes: [
+      { name: 'Carnitas tacos', note: 'Slow-cooked pork, listed on dinner menu' },
+      { name: 'Birria tacos', note: 'Listed on dinner menu' },
+      { name: 'Shrimp tacos', note: 'Listed on dinner menu' },
+      { name: 'Mini quesadillas', note: '12 per order on the basic package' },
+      { name: 'Guacamole and pico de gallo bowls', note: 'Included in basic package' },
+      { name: 'Rice and beans', note: 'Included in basic package' },
+      { name: 'Vegan tacos', note: 'Directory lists vegan mushroom and hibiscus; site lists a vegan option in the package' },
+    ],
     minGuests: 25,
     startingPrice: '$22/person'
   },
@@ -464,6 +724,14 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://tacogenius.com/',
     specialty: 'Live Taco-Man grill experience & quesadilla bar',
     tags: ['carne-asada-carnitas'],
+    dishes: [
+      { name: 'Carne asada tacos', note: 'USDA choice, grilled on site' },
+      { name: 'Pollo tacos', note: 'USDA certified chicken' },
+      { name: 'Al pastor tacos', note: 'USDA certified pork' },
+      { name: 'Spanish fiesta rice', note: 'Included side' },
+      { name: 'Beans', note: 'Included side' },
+      { name: 'Quesadilla bar', note: 'Directory lists quesadillas as a package feature' },
+    ],
     minGuests: 35,
     startingPrice: '$19/person'
   },
@@ -477,6 +745,11 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://www.leostacostruck.com/catering',
     specialty: 'Famous trompo al pastor sliced with grilled pineapple',
     tags: ['al-pastor'],
+    dishes: [
+      { name: 'Al pastor tacos', note: "Spit-roasted trompo, carved to order - the truck's defining item" },
+      { name: 'Sopes', note: 'Listed on their menu page' },
+      { name: 'Huaraches', note: 'Listed on their menu page' },
+    ],
     minGuests: 50,
     startingPrice: '$25/person'
   },
@@ -516,6 +789,16 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://www.tacostamix.com/catering',
     specialty: 'Rotisserie trompo pastor and authentic street sides',
     tags: ['al-pastor', 'carne-asada-carnitas'],
+    dishes: [
+      { name: 'Al pastor tacos', note: 'Core item; trompo-style taqueria' },
+      { name: 'Tacos de tripa and lengua', note: 'Offal options listed with their own pricing' },
+      { name: 'Alambres', note: 'Griddled meat and pepper plate, with a two-meat version' },
+      { name: 'Mulitas and gringas', note: 'Listed menu items' },
+      { name: 'Huaraches', note: 'Listed menu item' },
+      { name: 'Torta de tasajo', note: 'Cured beef torta' },
+      { name: 'Champurrado', note: 'Drink' },
+    ],
+    price: { amount: 2.50, unit: 'per taco', qualifier: 'from' },
     minGuests: 45,
     startingPrice: '$22/person'
   },
@@ -542,6 +825,14 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://taco-man.com/',
     specialty: 'Over 20 years serving LA backyard fiestas & corporate luncheons',
     tags: ['carne-asada-carnitas'],
+    dishes: [
+      { name: "Taco-Man's famous red and green salsas", note: "Named on the site as 'famous'; included with every order" },
+      { name: 'On-site grilled tacos', note: 'Flour, corn or wheat tortillas; lettuce, onion, cilantro, cheese, lime' },
+      { name: 'Churros', note: 'Dessert menu' },
+      { name: 'Flan', note: 'Dessert menu' },
+      { name: 'Cheesecake', note: 'Dessert menu' },
+      { name: 'Brownie and cookie platters', note: 'Dessert menu' },
+    ],
     minGuests: 40,
     startingPrice: '$18/person'
   },
@@ -555,6 +846,14 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'http://www.pinktaquiza.com/',
     specialty: 'Aesthetic pink cart presentation with artisanal salsas',
     tags: ['gourmet-fusion'],
+    dishes: [
+      { name: 'Carne asada tacos', note: 'Standard package protein' },
+      { name: 'Pollo asado tacos', note: 'Grilled chicken, standard package' },
+      { name: 'Al pastor tacos', note: 'Standard package protein' },
+      { name: 'Doble-wrapped corn tortillas', note: 'Included with all packages' },
+      { name: 'Jalapeno salsa and roasted tomato salsa with chile de arbol', note: 'Included accompaniments' },
+      { name: 'Rice and beans', note: 'Included with all packages' },
+    ],
     minGuests: 30,
     startingPrice: '$25/person'
   },
@@ -568,6 +867,15 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://www.adenstacocatering.com/',
     specialty: 'Custom 3-meat and 4-meat packages with churro station',
     tags: ['carne-asada-carnitas'],
+    dishes: [
+      { name: 'Asada (steak) tacos', note: 'Listed meat option' },
+      { name: 'Pollo (chicken) tacos', note: 'Listed meat option' },
+      { name: 'Al pastor / Hawaiian pork', note: 'Listed meat option' },
+      { name: 'Chorizo', note: 'Listed meat option' },
+      { name: 'Chicken or steak fajitas', note: 'Add-on, +$2 / +$3 per person' },
+      { name: 'Grilled veggies', note: 'Listed meat-free option' },
+      { name: 'Rice and beans', note: 'Included free with all taco packages' },
+    ],
     minGuests: 30,
     startingPrice: '$20/person'
   },
@@ -581,6 +889,10 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'http://www.sohotaco.com/',
     specialty: 'Handmade corn tortillas & gourmet salsas',
     tags: ['gourmet-fusion', 'seafood-baja'],
+    dishes: [
+      { name: 'Taco cart tacos', note: 'Core product; specific fillings not published in readable text' },
+      { name: 'Tamales', note: 'Separate SOHO TAMAL line' },
+    ],
     minGuests: 30,
     startingPrice: '$21/person'
   },
@@ -594,6 +906,16 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     url: 'https://tacoszapata.com/',
     specialty: 'Live grill taco cart & traditional meat marinades',
     tags: ['carne-asada-carnitas', 'al-pastor'],
+    dishes: [
+      { name: 'Asada (grilled tender steak)', note: 'Meat entree' },
+      { name: 'Grilled marinated chicken', note: 'Meat entree' },
+      { name: 'Shredded chicken with veggies', note: 'Meat entree' },
+      { name: 'Chicken rolled taquitos', note: 'Meat entree' },
+      { name: 'Portobello mushroom fajitas', note: 'Vegetarian entree' },
+      { name: 'Potato veggie tacos', note: 'Vegetarian entree' },
+      { name: 'Mango and pineapple salsas', note: 'House salsas' },
+      { name: 'Salsa de aguacate', note: 'Avocado salsa' },
+    ],
     minGuests: 25,
     startingPrice: '$20/person'
   },
