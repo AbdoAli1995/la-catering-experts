@@ -113,7 +113,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             <div className="pt-3 border-t border-amber-200/60 text-xs text-gray-500">
               For business claims or adding a new catering service to our directory, you can also use our{' '}
               <button
-                onClick={() => onNavigate('add-business')}
+                onClick={() => onNavigate('list-your-business')}
                 className="text-amber-800 font-semibold underline"
               >
                 List Your Business form
