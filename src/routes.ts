@@ -1,0 +1,115 @@
+/**
+ * Single source of truth for route paths and their SEO tags.
+ *
+ * Imported by the client app (src/App.tsx) and by the build-time prerender
+ * entry (src/entry-server.tsx), so the HTML written to disk and the tags the
+ * client applies after hydration can never drift apart.
+ */
+
+export const SITE = 'https://losangelescateringexperts.com';
+
+export interface RouteSeo {
+  path: string;
+  title: string;
+  description: string;
+}
+
+export const SEO: Record<string, RouteSeo> = {
+  calculator: {
+    path: '/',
+    title: 'LA Catering Cost Calculator | Los Angeles Catering Experts',
+    description:
+      'Get an instant catering quote for your Los Angeles event. Weddings, corporate events, private parties and taco bars across Downtown LA, Beverly Hills, Santa Monica, and Pasadena.',
+  },
+  'taco-catering': {
+    path: '/taco-catering',
+    title: 'Taco Catering in Los Angeles | Los Angeles Catering Experts',
+    description:
+      'Compare taco carts, food trucks and taco bar catering services across Downtown LA, East Los Angeles, Silver Lake, West Hollywood, Burbank, Glendale, Pasadena, and the South Bay.',
+  },
+  companies: {
+    path: '/companies',
+    title: 'LA Catering Companies Directory | Los Angeles Catering Experts',
+    description:
+      'Browse Los Angeles caterers for weddings, corporate events, tacos and film sets across Culver City, Beverly Hills, West Hollywood, Inglewood, Long Beach, and Greater LA.',
+  },
+  about: {
+    path: '/about',
+    title: 'About Us | Los Angeles Catering Experts',
+    description:
+      'Learn how Los Angeles Catering Experts helps event hosts compare caterers and estimate catering costs across Los Angeles County.',
+  },
+  contact: {
+    path: '/contact',
+    title: 'Contact Us | Los Angeles Catering Experts',
+    description:
+      'Contact Los Angeles Catering Experts with questions, feedback or listing requests across Greater Los Angeles.',
+  },
+  'list-your-business': {
+    path: '/list-your-business',
+    title: 'List Your Catering Business in Los Angeles | Los Angeles Catering Experts',
+    description:
+      'Get in front of people searching for caterers, taco carts, food trucks, and event chefs across Greater Los Angeles.',
+  },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy Policy | Los Angeles Catering Experts',
+    description: 'Privacy policy and data handling practices for Los Angeles Catering Experts.',
+  },
+  terms: {
+    path: '/terms',
+    title: 'Terms of Service | Los Angeles Catering Experts',
+    description: 'Terms and conditions for using Los Angeles Catering Experts.',
+  },
+  'do-not-sell': {
+    path: '/do-not-sell',
+    title: 'Do Not Sell or Share My Personal Information | Los Angeles Catering Experts',
+    description: 'Opt-out of personal information sharing under CCPA/CPRA guidelines.',
+  },
+};
+
+export const ROUTE_ALIASES: Record<string, string> = {
+  '': 'calculator',
+  'taco-catering': 'taco-catering',
+  'taco-catering-los-angeles.html': 'taco-catering',
+  companies: 'companies',
+  'companies.html': 'companies',
+  about: 'about',
+  'about.html': 'about',
+  contact: 'contact',
+  'contact.html': 'contact',
+  'list-your-business': 'list-your-business',
+  'list-your-business.html': 'list-your-business',
+  'add-business': 'list-your-business',
+  'add-business.html': 'list-your-business',
+  privacy: 'privacy',
+  'privacy-policy': 'privacy',
+  'privacy.html': 'privacy',
+  terms: 'terms',
+  'terms.html': 'terms',
+  'do-not-sell': 'do-not-sell',
+  'do-not-sell.html': 'do-not-sell',
+};
+
+export const resolvePathname = (rawPathname: string): { view: string; cleanPath: string } => {
+  const normalized = rawPathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const view = ROUTE_ALIASES[normalized] ?? 'calculator';
+  const cleanPath = SEO[view]?.path ?? '/';
+  return { view, cleanPath };
+};
+
+/**
+ * Routes that get their own prerendered HTML file at build time.
+ * '/' becomes dist/index.html, every other route becomes dist<path>.html.
+ */
+export const PRERENDER_ROUTES: RouteSeo[] = [
+  SEO.calculator,
+  SEO.companies,
+  SEO['taco-catering'],
+  SEO['list-your-business'],
+  SEO.about,
+  SEO.contact,
+  SEO.privacy,
+  SEO.terms,
+  SEO['do-not-sell'],
+];

@@ -4,10 +4,20 @@ import App from './App';
 import './index.css';
 
 const rootElement = document.getElementById('root');
+
 if (rootElement) {
-  ReactDOM.createRoot(rootElement).render(
+  const app = (
     <React.StrictMode>
       <App />
     </React.StrictMode>
   );
+
+  // Prerendered routes ship real markup inside #root, so hydrate it instead of
+  // throwing it away. Anything without markup (e.g. the static 404 page) gets a
+  // normal client render.
+  if (rootElement.hasChildNodes()) {
+    ReactDOM.hydrateRoot(rootElement, app);
+  } else {
+    ReactDOM.createRoot(rootElement).render(app);
+  }
 }

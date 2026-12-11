@@ -1,0 +1,19 @@
+/**
+ * Build-time entry used by scripts/prerender.mjs.
+ *
+ * Renders one route to HTML with the same React tree the browser hydrates, so
+ * the markup written to dist/*.html matches what the client expects on load.
+ */
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import App from './App';
+
+export { SEO, PRERENDER_ROUTES, SITE } from './routes';
+
+export function render(pathname: string): string {
+  return renderToString(
+    <React.StrictMode>
+      <App initialPath={pathname} />
+    </React.StrictMode>
+  );
+}
