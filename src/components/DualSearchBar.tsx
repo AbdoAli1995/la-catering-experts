@@ -27,7 +27,7 @@ export const DualSearchBar: React.FC<DualSearchBarProps> = ({
     { label: '💼 Corporate', tag: 'corporate' },
     { label: '🌮 Taco Bar', tag: 'tacos' },
     { label: '🥗 Vegan', tag: 'vegan' },
-    { label: '👨‍🍳 Private Chef', tag: 'private-chef' },
+    { label: '👨‍🍳 Private Chef', tag: 'private chef' },
     { label: '🚚 Food Truck', tag: 'truck' },
     { label: '🧀 Charcuterie', tag: 'charcuterie' },
     { label: '🎬 Film & TV Sets', tag: 'film' },

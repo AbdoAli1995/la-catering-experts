@@ -5,6 +5,12 @@ import { Search, Flame, Truck, Utensils, MapPin, ExternalLink } from 'lucide-rea
 
 interface TacoCateringPageProps {
   onNavigate: (view: string) => void;
+  /**
+   * Service filter to open with. The homepage "Taco Bar" chip passes 'event'
+   * (Taco Bars & Buffets) so the chip lands on a page that is already filtered
+   * to the style it names, instead of on every taco provider.
+   */
+  initialService?: 'all' | ServiceId;
 }
 
 // طريقة الخدمة: كيف يصل الأكل للحدث
@@ -46,9 +52,9 @@ const getSpecialties = (provider: TacoProvider): string[] =>
 
 const specialtyLabel = (id: string) => SPECIALTIES.find((s) => s.id === id)?.label ?? id;
 
-export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }) => {
+export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate, initialService = 'all' }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [serviceFilter, setServiceFilter] = useState<'all' | ServiceId>('all');
+  const [serviceFilter, setServiceFilter] = useState<'all' | ServiceId>(initialService);
   const [specialtyFilter, setSpecialtyFilter] = useState<string>('all');
 
   const providers = useMemo(
@@ -56,14 +62,15 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
     []
   );
 
-  // لا يظهر خيار يطابق كل المزودين (لأنه لا يفرّق بين أحد) ولا خيار بلا مزودين
+  // لا يظهر خيار يطابق كل المزودين (لأنه لا يفرّق بين أحد) ولا خيار بلا مزودين،
+  // إلا إذا كان هو الفلتر المفتوح به الصفحة، فيجب أن يظهر في القائمة حتى لا يبدو الحقل فارغًا.
   const serviceOptions = useMemo(
     () =>
       SERVICE_TYPES.map((s) => ({
         ...s,
         count: TACO_PROVIDERS.filter((p) => p.category.includes(s.id)).length,
-      })).filter((s) => s.count > 0 && s.count < TACO_PROVIDERS.length),
-    []
+      })).filter((s) => s.count > 0 && (s.count < TACO_PROVIDERS.length || s.id === serviceFilter)),
+    [serviceFilter]
   );
 
   const specialtyOptions = useMemo(
