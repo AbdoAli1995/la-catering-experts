@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { TACO_PROVIDERS } from '../data/caterers';
+import { DishList, PriceTag } from '../components/VendorDetails';
 import type { TacoProvider } from '../types';
 import { Search, Flame, Truck, Utensils, MapPin, ExternalLink } from 'lucide-react';
 
@@ -238,11 +239,15 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     {provider.description}
                   </p>
 
+                  <PriceTag price={provider.price} />
+
                   {provider.specialty && (
                     <div className="text-[11px] bg-gray-50 p-2.5 rounded-lg border border-gray-100 text-gray-700 mb-3">
                       <span className="font-semibold text-gray-900">Signature:</span> {provider.specialty}
                     </div>
                   )}
+
+                  <DishList dishes={provider.dishes} label="Dishes on their menu" />
 
                   {specialties.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-4">
