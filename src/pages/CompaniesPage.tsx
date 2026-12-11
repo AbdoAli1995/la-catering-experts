@@ -369,6 +369,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           </button>
           <button
             type="button"
+            onClick={() => onNavigate('catering-costs')}
+            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            What catering costs in Los Angeles, by style and headcount &rarr;
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('corporate-catering')}
             className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >

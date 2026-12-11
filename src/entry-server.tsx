@@ -10,6 +10,7 @@ import App from './App';
 
 export { SEO, PRERENDER_ROUTES, SITE } from './routes';
 export { CORPORATE_FAQ } from './data/corporateCatering';
+export { COST_FAQ } from './data/cateringCosts';
 
 export function render(pathname: string): string {
   return renderToString(
