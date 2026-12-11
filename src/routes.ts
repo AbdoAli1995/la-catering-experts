@@ -33,6 +33,12 @@ export const SEO: Record<string, RouteSeo> = {
     description:
       'Browse Los Angeles caterers for weddings, corporate events, tacos and film sets across Culver City, Beverly Hills, West Hollywood, Inglewood, Long Beach, and Greater LA.',
   },
+  'corporate-catering': {
+    path: '/corporate-catering',
+    title: 'Corporate Catering in Los Angeles | Los Angeles Catering Experts',
+    description:
+      'What corporate catering in Los Angeles costs, how drop-off differs from full service with staff, and the questions to ask before you book a caterer.',
+  },
   about: {
     path: '/about',
     title: 'About Us | Los Angeles Catering Experts',
@@ -74,6 +80,10 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'taco-catering-los-angeles.html': 'taco-catering',
   companies: 'companies',
   'companies.html': 'companies',
+  'corporate-catering': 'corporate-catering',
+  'corporate-catering.html': 'corporate-catering',
+  'corporate-catering-los-angeles': 'corporate-catering',
+  corporate: 'corporate-catering',
   about: 'about',
   'about.html': 'about',
   contact: 'contact',
@@ -105,6 +115,7 @@ export const resolvePathname = (rawPathname: string): { view: string; cleanPath:
 export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO.calculator,
   SEO.companies,
+  SEO['corporate-catering'],
   SEO['taco-catering'],
   SEO['list-your-business'],
   SEO.about,

@@ -5,6 +5,7 @@ import { CookieBanner } from './components/CookieBanner';
 import { HomePage } from './pages/HomePage';
 import { TacoCateringPage } from './pages/TacoCateringPage';
 import { CompaniesPage } from './pages/CompaniesPage';
+import { CorporateCateringPage } from './pages/CorporateCateringPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { AddBusinessPage } from './pages/AddBusinessPage';
@@ -146,6 +147,10 @@ export function App({ initialPath }: AppProps = {}) {
             searchQuery={searchQuery}
             locationQuery={locationQuery}
           />
+        )}
+
+        {currentView === 'corporate-catering' && (
+          <CorporateCateringPage onNavigate={navigateTo} />
         )}
 
         {currentView === 'about' && <AboutPage onNavigate={navigateTo} />}

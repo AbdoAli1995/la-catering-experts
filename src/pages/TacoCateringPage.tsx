@@ -313,6 +313,21 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
           </p>
         </div>
 
+        <div className="pt-4 border-t border-gray-100">
+          <h3 className="text-lg font-bold text-gray-900 mb-2">Feeding an office or a production crew?</h3>
+          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            A taco cart works for a team lunch and for a crew meal, but the budget, the timing and the staffing are
+            different from a party. The corporate catering guide covers drop-off versus full service, what the extra
+            charges are, and the questions to ask before booking.
+          </p>
+          <button
+            onClick={() => onNavigate('corporate-catering')}
+            className="text-xs font-bold text-amber-800 hover:underline"
+          >
+            Corporate catering in Los Angeles &rarr;
+          </button>
+        </div>
+
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h4 className="font-bold text-gray-900 text-sm">Operate an LA taco catering business?</h4>

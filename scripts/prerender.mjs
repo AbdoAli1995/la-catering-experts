@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE } = await import(pathToFileURL(ssrEntry).href);
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ } = await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
 const escapeHtml = (value) =>
@@ -106,6 +106,65 @@ function jsonLdFor(route) {
       inLanguage: 'en-US',
       isPartOf: { '@id': `${SITE}/#website` },
     });
+
+    if (route.path === '/corporate-catering') {
+      graph.push(
+        {
+          '@type': 'Organization',
+          '@id': `${SITE}/#organization`,
+          name: 'Los Angeles Catering Experts',
+          url: `${SITE}/`,
+        },
+        {
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: 'Corporate Catering in Los Angeles',
+          serviceType: 'Corporate catering',
+          description: route.description,
+          provider: { '@id': `${SITE}/#organization` },
+          areaServed: [
+            {
+              '@type': 'City',
+              name: 'Los Angeles',
+              containedInPlace: { '@type': 'State', name: 'California' },
+            },
+            { '@type': 'Place', name: 'Downtown LA' },
+            { '@type': 'Place', name: 'Century City' },
+            { '@type': 'Place', name: 'Beverly Hills' },
+            { '@type': 'Place', name: 'West Hollywood' },
+            { '@type': 'Place', name: 'Culver City' },
+            { '@type': 'Place', name: 'Santa Monica' },
+            { '@type': 'Place', name: 'Burbank' },
+            { '@type': 'Place', name: 'Glendale' },
+            { '@type': 'Place', name: 'Pasadena' },
+            { '@type': 'Place', name: 'Inglewood' },
+            { '@type': 'Place', name: 'Long Beach' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: CORPORATE_FAQ.map((entry) => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Corporate Catering in Los Angeles',
+              item: url,
+            },
+          ],
+        }
+      );
+    }
   }
 
   return `<script type="application/ld+json">\n${JSON.stringify(
