@@ -331,6 +331,12 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             charges are, and the questions to ask before booking.
           </p>
           <button
+            onClick={() => onNavigate('catering-costs')}
+            className="text-xs font-bold text-amber-800 hover:underline"
+          >
+            What taco catering costs per guest &rarr;
+          </button>
+          <button
             onClick={() => onNavigate('corporate-catering')}
             className="text-xs font-bold text-amber-800 hover:underline"
           >

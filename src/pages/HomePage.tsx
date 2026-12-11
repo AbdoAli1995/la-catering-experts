@@ -288,6 +288,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
+                onClick={() => onNavigate('catering-costs')}
+                className="px-5 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
+              >
+                Full Catering Cost Breakdown &rarr;
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('companies')}
                 className="px-6 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
               >

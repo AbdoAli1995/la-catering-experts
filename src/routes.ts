@@ -39,6 +39,12 @@ export const SEO: Record<string, RouteSeo> = {
     description:
       'What corporate catering in Los Angeles costs, how drop-off differs from full service with staff, and the questions to ask before you book a caterer.',
   },
+  'catering-costs': {
+    path: '/catering-costs',
+    title: 'How Much Does Catering Cost in Los Angeles? (2026 Prices)',
+    description:
+      'Catering in Los Angeles runs $13 to $200 per guest depending on service style. Per-person brackets and totals for 20, 50 and 100 guests, every figure sourced.',
+  },
   about: {
     path: '/about',
     title: 'About Us | Los Angeles Catering Experts',
@@ -84,6 +90,11 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'corporate-catering.html': 'corporate-catering',
   'corporate-catering-los-angeles': 'corporate-catering',
   corporate: 'corporate-catering',
+  'catering-costs': 'catering-costs',
+  'catering-costs.html': 'catering-costs',
+  'catering-cost': 'catering-costs',
+  'catering-prices': 'catering-costs',
+  'how-much-does-catering-cost': 'catering-costs',
   about: 'about',
   'about.html': 'about',
   contact: 'contact',
@@ -116,6 +127,7 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO.calculator,
   SEO.companies,
   SEO['corporate-catering'],
+  SEO['catering-costs'],
   SEO['taco-catering'],
   SEO['list-your-business'],
   SEO.about,

@@ -9,6 +9,7 @@ const VIEW_PATHS: Record<string, string> = {
   'taco-catering': '/taco-catering',
   companies: '/companies',
   'corporate-catering': '/corporate-catering',
+  'catering-costs': '/catering-costs',
   'list-your-business': '/list-your-business',
   about: '/about',
   contact: '/contact',
@@ -50,6 +51,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="text-gray-600 hover:text-amber-700 text-left"
                 >
                   Catering Cost Estimator
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getHref('catering-costs')}
+                  onClick={(e) => handleLinkClick(e, 'catering-costs')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
+                  What Catering Costs in LA
                 </a>
               </li>
               <li>

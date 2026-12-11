@@ -255,6 +255,14 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
               Open the LA catering cost estimator
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('catering-costs')}
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:underline cursor-pointer"
+            >
+              See what corporate catering costs by headcount
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>
