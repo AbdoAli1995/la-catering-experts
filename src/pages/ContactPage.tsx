@@ -82,10 +82,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div>
                 <span className="text-xs font-bold text-gray-500 uppercase block">Email</span>
                 <a
-                  href="mailto:contact@losangelescateringexperts.com"
+                  href="mailto:hello@losangelescateringexperts.com"
                   className="text-sm font-semibold text-amber-800 hover:underline break-all"
                 >
-                  contact@losangelescateringexperts.com
+                  hello@losangelescateringexperts.com
                 </a>
               </div>
             </div>
