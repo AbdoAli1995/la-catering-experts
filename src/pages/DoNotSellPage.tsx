@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { submitWeb3Form } from '../lib/web3forms';
 
 interface DoNotSellPageProps {
   onNavigate: (view: string) => void;
@@ -12,14 +13,29 @@ export const DoNotSellPage: React.FC<DoNotSellPageProps> = ({ onNavigate }) => {
   const [phone, setPhone] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    setErrorMsg(null);
+
+    const result = await submitWeb3Form({
+      subject: `CCPA request (${request}) - Los Angeles Catering Experts`,
+      from_name: 'Los Angeles Catering Experts privacy requests',
+      request_type: request,
+      name,
+      email,
+      phone: phone || 'not provided',
+    });
+
+    setSubmitting(false);
+
+    if (result.ok) {
       setSubmitted(true);
-    }, 600);
+    } else {
+      setErrorMsg(result.message);
+    }
   };
 
   return (
@@ -112,6 +128,12 @@ export const DoNotSellPage: React.FC<DoNotSellPageProps> = ({ onNavigate }) => {
               />
             </div>
 
+            {errorMsg && (
+              <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {errorMsg}
+              </p>
+            )}
+
             <button
               type="submit"
               disabled={submitting}
@@ -125,7 +147,7 @@ export const DoNotSellPage: React.FC<DoNotSellPageProps> = ({ onNavigate }) => {
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
             <h3 className="text-lg font-bold text-gray-900 mb-1">Request Recorded</h3>
             <p className="text-xs text-gray-600 mb-6 max-w-md mx-auto">
-              Your CCPA request ({request}) for <strong>{email}</strong> has been logged. Our privacy compliance team will process it in accordance with California statutory requirements.
+              Your CCPA request ({request}) for <strong>{email}</strong> was sent to Los Angeles Catering Experts, and a reply goes to that address. We respond to privacy requests within 30 days.
             </p>
             <button
               onClick={() => onNavigate('calculator')}

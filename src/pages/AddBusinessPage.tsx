@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PlusCircle, CheckCircle2, ArrowLeft, Building2 } from 'lucide-react';
+import { submitWeb3Form } from '../lib/web3forms';
 
 interface AddBusinessPageProps {
   onNavigate: (view: string) => void;
@@ -15,14 +16,32 @@ export const AddBusinessPage: React.FC<AddBusinessPageProps> = ({ onNavigate }) 
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    setErrorMsg(null);
+
+    const result = await submitWeb3Form({
+      subject: `Listing request (${requestType}): ${businessName} - LA Catering Experts`,
+      from_name: 'Los Angeles Catering Experts directory',
+      request_type: requestType,
+      business_name: businessName,
+      name,
+      email,
+      phone: phone || 'not provided',
+      website: website || 'not provided',
+      details: details || 'not provided',
+    });
+
+    setSubmitting(false);
+
+    if (result.ok) {
       setSubmitted(true);
-    }, 600);
+    } else {
+      setErrorMsg(result.message);
+    }
   };
 
   return (
@@ -159,6 +178,12 @@ export const AddBusinessPage: React.FC<AddBusinessPageProps> = ({ onNavigate }) 
               ></textarea>
             </div>
 
+            {errorMsg && (
+              <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {errorMsg}
+              </p>
+            )}
+
             <button
               type="submit"
               disabled={submitting}
@@ -173,7 +198,8 @@ export const AddBusinessPage: React.FC<AddBusinessPageProps> = ({ onNavigate }) 
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
             <h3 className="text-lg font-bold text-gray-900 mb-1">Request Received!</h3>
             <p className="text-xs text-gray-600 mb-6 max-w-md mx-auto">
-              Thank you for submitting <strong>{businessName}</strong>. Our editorial team will verify your website credentials and review your listing within 1-2 business days.
+              <strong>{businessName}</strong> was sent to Los Angeles Catering Experts with your {requestType.toLowerCase()} request,
+              and a reply goes to <strong>{email}</strong>. Nothing is published automatically: listings are reviewed before they go up.
             </p>
             <div className="flex justify-center gap-3">
               <button
