@@ -1,0 +1,246 @@
+/**
+ * Writes one static HTML file per route after `vite build`.
+ *
+ * Each file gets its own <title>, meta description, self-referencing canonical,
+ * Open Graph/Twitter tags, JSON-LD and the route's rendered React markup, so a
+ * crawler that does not run JavaScript still sees the real page. The client app
+ * hydrates the same markup in the browser (see src/main.tsx).
+ *
+ * Output: dist/index.html for "/", dist/<path>.html for every other route.
+ * Cloudflare Workers static assets serves those with `html_handling:
+ * "auto-trailing-slash"` (default), so /companies is answered by
+ * dist/companies.html with a 200 and no redirect.
+ */
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const distDir = path.join(root, 'dist');
+const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
+
+const { render, PRERENDER_ROUTES, SITE } = await import(pathToFileURL(ssrEntry).href);
+const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
+
+const escapeHtml = (value) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const escapeAttr = (value) => escapeHtml(value).replace(/'/g, '&#39;');
+
+function replaceOnce(html, pattern, replacement, label) {
+  const matches = html.match(new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g'));
+  if (!matches || matches.length !== 1) {
+    throw new Error(
+      `prerender: expected exactly one ${label} in dist/index.html, found ${matches ? matches.length : 0}. ` +
+        'Update scripts/prerender.mjs to match index.html.'
+    );
+  }
+  return html.replace(pattern, replacement);
+}
+
+const urlFor = (routePath) => `${SITE}${routePath}`;
+
+function jsonLdFor(route) {
+  const url = urlFor(route.path);
+  const graph = [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      name: 'Los Angeles Catering Experts',
+      url: `${SITE}/`,
+      description:
+        'Free Los Angeles catering cost calculator and local caterer directory for weddings, corporate events, private parties, and taco bars across Greater Los Angeles.',
+      inLanguage: 'en-US',
+    },
+  ];
+
+  if (route.path === '/') {
+    graph.push(
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE}/#estimator`,
+        name: 'Los Angeles Catering Cost Calculator',
+        url,
+        description:
+          'Calculate instant per-guest and total catering costs in Los Angeles based on event type, guest count, service style, and menu tier.',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        isPartOf: { '@id': `${SITE}/#website` },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}/#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How much does catering cost in Los Angeles?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Catering in Los Angeles typically ranges from $18 to $150+ per guest depending on the event type and service style. Taco cart catering averages $18–$35 per person, corporate drop-off catering runs $25–$55 per guest, and full-service wedding catering ranges from $75 to $150+ per guest.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How can I compare Los Angeles catering companies?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You can use the free Los Angeles Catering Cost Calculator at losangelescateringexperts.com to estimate your budget and browse a curated directory of vetted LA caterers, taco carts, food trucks, and private chefs.',
+            },
+          },
+        ],
+      }
+    );
+  } else {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: route.title,
+      description: route.description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${SITE}/#website` },
+    });
+  }
+
+  return `<script type="application/ld+json">\n${JSON.stringify(
+    { '@context': 'https://schema.org', '@graph': graph },
+    null,
+    2
+  )}\n  </script>`;
+}
+
+function withHead(html, route) {
+  const url = urlFor(route.path);
+  const title = escapeHtml(route.title);
+  const description = escapeAttr(route.description);
+
+  let out = html;
+  out = replaceOnce(out, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`, '<title>');
+  out = replaceOnce(
+    out,
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${description}">`,
+    'meta description'
+  );
+  out = replaceOnce(
+    out,
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="${url}">`,
+    'canonical link'
+  );
+  out = replaceOnce(
+    out,
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${escapeAttr(route.title)}">`,
+    'og:title'
+  );
+  out = replaceOnce(
+    out,
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${description}">`,
+    'og:description'
+  );
+  out = replaceOnce(
+    out,
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="${url}">`,
+    'og:url'
+  );
+  out = replaceOnce(
+    out,
+    /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:title" content="${escapeAttr(route.title)}">`,
+    'twitter:title'
+  );
+  out = replaceOnce(
+    out,
+    /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:description" content="${description}">`,
+    'twitter:description'
+  );
+  out = replaceOnce(
+    out,
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    jsonLdFor(route),
+    'JSON-LD block'
+  );
+  return out;
+}
+
+function withBody(html, markup) {
+  const rootOpen = html.indexOf('<div id="root">');
+  const bodyEnd = html.lastIndexOf('</body>');
+  const rootClose = bodyEnd === -1 ? -1 : html.lastIndexOf('</div>', bodyEnd);
+
+  if (rootOpen === -1 || rootClose === -1 || rootClose < rootOpen) {
+    throw new Error('prerender: could not locate <div id="root"> in dist/index.html');
+  }
+
+  const openTagEnd = rootOpen + '<div id="root">'.length;
+  return html.slice(0, openTagEnd) + markup + html.slice(rootClose);
+}
+
+const readTag = (html, pattern) => {
+  const match = html.match(pattern);
+  return match ? match[1].trim() : '(missing)';
+};
+
+const decode = (value) =>
+  value
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const written = [];
+
+for (const route of PRERENDER_ROUTES) {
+  const markup = render(route.path);
+  const html = withBody(withHead(template, route), markup);
+
+  const target = route.path === '/' ? path.join(distDir, 'index.html') : path.join(distDir, `${route.path.replace(/^\//, '')}.html`);
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, html, 'utf8');
+
+  // Self-check: the file on disk must carry this route's own tags and one H1.
+  const onDisk = await readFile(target, 'utf8');
+  const title = decode(readTag(onDisk, /<title>([\s\S]*?)<\/title>/));
+  const canonical = readTag(onDisk, /<link rel="canonical" href="([^"]*)"/);
+  const h1s = [...onDisk.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decode(m[1]));
+
+  if (title !== route.title) throw new Error(`prerender: ${route.path} title mismatch: ${title}`);
+  if (canonical !== urlFor(route.path)) throw new Error(`prerender: ${route.path} canonical mismatch: ${canonical}`);
+  if (h1s.length !== 1) throw new Error(`prerender: ${route.path} has ${h1s.length} <h1> elements, expected 1`);
+  if (route.path !== '/' && h1s[0] === 'Find Local Catering in Greater Los Angeles') {
+    throw new Error(`prerender: ${route.path} rendered the homepage body`);
+  }
+  if (!onDisk.includes(markup.slice(0, 200))) {
+    throw new Error(`prerender: ${route.path} markup was not written into #root`);
+  }
+
+  written.push({ path: route.path, file: path.relative(root, target), title, canonical, h1: h1s[0], bytes: Buffer.byteLength(onDisk) });
+}
+
+const homeH1 = written[0].h1;
+for (const row of written.slice(1)) {
+  if (row.h1 === homeH1) throw new Error(`prerender: ${row.path} H1 matches the homepage`);
+}
+
+const pad = (value, width) => String(value).padEnd(width);
+console.log(`\nPrerendered ${written.length} routes:\n`);
+console.log(pad('route', 22) + pad('bytes', 8) + pad('title', 62) + 'canonical');
+for (const row of written) {
+  console.log(pad(row.path, 22) + pad(row.bytes, 8) + pad(row.title.slice(0, 60), 62) + row.canonical);
+}
+console.log('\nH1 per route:');
+for (const row of written) console.log(`  ${pad(row.path, 22)}${row.h1}`);

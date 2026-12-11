@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, DollarSign, Award, Star, Calculator, ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (view: string) => void;
@@ -21,105 +21,97 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
             About Los Angeles Catering Experts
           </h1>
-          <p className="text-sm sm:text-base text-gray-600">
-            Empowering event hosts with transparent data, verified reviews, and precision catering tools across Southern California.
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+            An independent directory and cost estimator for catering in Los Angeles, built because finding out what
+            catering actually costs is unnecessarily hard.
           </p>
         </header>
 
-        {/* Our story box */}
-        <div className="bg-amber-50/60 border-l-4 border-amber-600 p-6 rounded-r-xl space-y-3">
-          <h2 className="text-xl font-bold text-gray-900">Our Story</h2>
+        {/* Why this site exists */}
+        <section className="bg-amber-50/60 border-l-4 border-amber-600 p-6 rounded-r-xl space-y-3">
+          <h2 className="text-xl font-bold text-gray-900">Why this site exists</h2>
           <p className="text-sm text-gray-700 leading-relaxed">
-            We are everyday party hosts, corporate coordinators, and event planners who know firsthand how exhausting it can be to organize an event in Los Angeles. Whenever we needed catering, we found ourselves spending countless hours visiting dozens of websites, cross-checking updated pricing, reading reviews, and struggling to compare options—whether planning an intimate family gathering or a large celebration.
+            I built this because of a question I kept failing to answer: what does catering actually cost?
           </p>
           <p className="text-sm text-gray-700 leading-relaxed">
-            That hassle is exactly why we created <strong>Los Angeles Catering Experts</strong>. We built a comprehensive directory and resource hub that brings top-rated catering services across LA into one place, saving you time and eliminating guesswork.
+            Every caterer's site wanted a form and a callback before it would tell me anything. The menus listed
+            everything except a price. And when a number finally arrived, it rarely said whether tax was in it, or
+            whether the people serving were included.
           </p>
-        </div>
-
-        {/* Evaluation & Benchmark criteria */}
-        <div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">
-            How We Evaluate & Benchmark LA Caterers
-          </h2>
-          <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-            To ensure our directory delivers unmatched utility, we maintain rigorous evaluation criteria for every listed provider and resource on our site:
+          <p className="text-sm text-gray-700 leading-relaxed">
+            So I built the thing I wanted. One place where you put in your guest count and event type, see a realistic
+            range in seconds, and then look at who actually caters in Los Angeles.
           </p>
+        </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200/80">
-              <div className="flex items-center gap-2 mb-2 text-amber-700">
-                <DollarSign className="w-5 h-5" />
-                <h3 className="font-bold text-gray-900 text-sm">1. Price Transparency</h3>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                We track current per-person pricing models across corporate, wedding, and casual catering sectors in Greater LA so you can plan with realistic budgets.
-              </p>
-            </div>
-
-            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200/80">
-              <div className="flex items-center gap-2 mb-2 text-amber-700">
-                <Award className="w-5 h-5" />
-                <h3 className="font-bold text-gray-900 text-sm">2. Food Quality & Standards</h3>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                We evaluate caterers based on dietary flexibility (vegan, gluten-free, halal, kosher), freshness standards, and professional service setups.
-              </p>
-            </div>
-
-            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200/80">
-              <div className="flex items-center gap-2 mb-2 text-amber-700">
-                <Star className="w-5 h-5" />
-                <h3 className="font-bold text-gray-900 text-sm">3. Verified Client Feedback</h3>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                We aggregate and cross-reference verified client ratings from multiple public platforms to give you an objective quality score.
-              </p>
-            </div>
-
-            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200/80">
-              <div className="flex items-center gap-2 mb-2 text-amber-700">
-                <Calculator className="w-5 h-5" />
-                <h3 className="font-bold text-gray-900 text-sm">4. Precision Calculation Tools</h3>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                Our proprietary portion and cost calculators help hosts accurately estimate food and taco quantities, eliminating food waste and overspending.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Commitment */}
-        <div className="pt-4 border-t border-gray-100">
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Our Commitment to Event Hosts</h2>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            We believe every event in Southern California deserves exceptional food without financial surprises. Whether you need taco bar catering in Pasadena, high-end wedding dining in Malibu, or corporate lunches in Downtown LA, our platform provides the exact data points you need to decide with confidence.
+        {/* What the estimator does */}
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-gray-900">What the estimator does</h2>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            It multiplies a per-guest rate by your guest count, then adds whatever you switch on.
           </p>
-        </div>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            Corporate event: $35 per guest. Wedding reception: $65 per guest. Private party: $45 per guest. Taco bar or
+            casual: $25 per guest. Staffing: one server per 35 guests at $250 each. Bar service: $12 per guest. Rentals:
+            $8 per guest.
+          </p>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            These are planning figures based on what catering in Los Angeles commonly runs. They are not quotes. They
+            are not tax-inclusive, and a caterer will give you a different number once they know your menu, your venue
+            and your date. The point is to get you into the right range before you start making calls, not to replace
+            the call.
+          </p>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            The staffing line exists because of the question that started this. When a caterer quotes you a price per
+            head, ask whether anyone is serving it.
+          </p>
+        </section>
 
-        {/* Editorial Team CTA */}
-        <div className="pt-4 border-t border-gray-100 bg-gray-50 p-6 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <h3 className="font-bold text-gray-900 text-sm mb-1">Connect With Our Editorial Team</h3>
-            <p className="text-xs text-gray-500">
-              Questions or interested in having your catering company featured?
-            </p>
-          </div>
-          <div className="flex gap-2 shrink-0">
+        {/* How the directory works */}
+        <section className="space-y-3 pt-4 border-t border-gray-100">
+          <h2 className="text-xl font-bold text-gray-900">How the directory works</h2>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            Listings are assembled from publicly available business information: the caterer's own website, their
+            Google Business profile and their public menus.
+          </p>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            If you run a catering business in Los Angeles and something here is wrong, whether that is the cuisine, the
+            service area, the price range or a business that has closed, tell us and we will correct it or take it
+            down.
+          </p>
+        </section>
+
+        {/* What this site is not */}
+        <section className="space-y-3 pt-4 border-t border-gray-100">
+          <h2 className="text-xl font-bold text-gray-900">What this site is not</h2>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            It is not a caterer. It does not book your event or take payment for it, and you deal with the caterer
+            directly. It cannot hold a date or guarantee a price.
+          </p>
+        </section>
+
+        {/* Get in touch */}
+        <section className="space-y-4 pt-4 border-t border-gray-100">
+          <h2 className="text-xl font-bold text-gray-900">Get in touch</h2>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            Something wrong, something missing, or a listing you want changed? Use the contact page and say what you
+            found. We read it.
+          </p>
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={() => onNavigate('contact')}
-              className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs rounded-lg transition"
+              className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs rounded-lg transition cursor-pointer"
             >
               Contact Us
             </button>
             <button
-              onClick={() => onNavigate('add-business')}
-              className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg transition"
+              onClick={() => onNavigate('list-your-business')}
+              className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg transition cursor-pointer"
             >
               List Your Business
             </button>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

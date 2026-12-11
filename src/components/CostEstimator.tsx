@@ -1,5 +1,6 @@
 import React, { useState, useId } from 'react';
 import { Calculator, CheckCircle2, DollarSign, Users, Calendar, Sparkles } from 'lucide-react';
+import { submitWeb3Form } from '../lib/web3forms';
 
 interface CostEstimatorProps {
   onNavigate: (view: string) => void;
@@ -29,6 +30,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const [eventDate, setEventDate] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Rates
   const baseFoodTotal = rate * guests;
@@ -48,13 +50,36 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
     setGuests(Math.max(10, val));
   };
 
-  const handleQuoteSubmit = (e: React.FormEvent) => {
+  const handleQuoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg(null);
+
+    const addOns =
+      [includeStaff && 'waitstaff', includeBar && 'bar service', includeRentals && 'rentals']
+        .filter(Boolean)
+        .join(', ') || 'none';
+
+    const result = await submitWeb3Form({
+      subject: `Estimate request: ${guests} guests, ${eventTypeLabel} - Los Angeles Catering Experts`,
+      from_name: 'Los Angeles Catering Experts estimator',
+      name,
+      email,
+      phone,
+      event_date: eventDate || 'not provided',
+      event_type: eventTypeLabel,
+      guest_count: String(guests),
+      estimated_total: `$${grandTotal.toLocaleString('en-US')}`,
+      add_ons: addOns,
+    });
+
+    setIsSubmitting(false);
+
+    if (result.ok) {
       setSubmitted(true);
-    }, 600);
+    } else {
+      setErrorMsg(result.message);
+    }
   };
 
   return (
@@ -188,7 +213,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
         {!submitted ? (
           <form onSubmit={handleQuoteSubmit} className="space-y-3.5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700">
-              Lock In Your Free Customized Quote
+              Send This Estimate To Us
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -256,17 +281,23 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
               </div>
             </div>
 
+            {errorMsg && (
+              <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {errorMsg}
+              </p>
+            )}
+
             <button
               type="submit"
               disabled={isSubmitting}
               className="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-gray-900 hover:bg-gray-800 transition shadow-sm text-sm cursor-pointer flex items-center justify-center gap-2 mt-4"
             >
               <DollarSign className="w-4 h-4 text-amber-400" />
-              {isSubmitting ? 'Calculating Best Matches...' : 'Get My Instant Quote & Compare Caterers'}
+              {isSubmitting ? 'Sending...' : 'Send My Estimate & Contact Details'}
             </button>
 
             <p className="text-[10px] text-gray-500 text-center leading-relaxed mt-2">
-              By clicking Get My Quote, you agree to our{' '}
+              By sending this request you agree to our{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('terms')}
@@ -297,11 +328,13 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
           <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center animate-fade-in">
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
             <h4 className="text-base font-bold text-gray-900 mb-1">
-              Quote Request Generated Successfully!
+              Estimate Sent
             </h4>
             <p className="text-xs text-gray-600 mb-4 max-w-sm mx-auto">
-              We’ve prepared your estimate of <strong>${grandTotal.toLocaleString()}</strong> for{' '}
-              <strong>{guests} guests</strong> ({eventTypeLabel}). Top matched Los Angeles providers in your area will contact you with specific menu proposals.
+              Your estimate of <strong>${grandTotal.toLocaleString()}</strong> for{' '}
+              <strong>{guests} guests</strong> ({eventTypeLabel}) and your contact details were sent to Los Angeles
+              Catering Experts, and a reply goes to <strong>{email}</strong>. Nothing was booked and no payment was
+              taken. The directory lists caterers you contact directly.
             </p>
             <div className="flex flex-col sm:flex-row gap-2 justify-center">
               <button

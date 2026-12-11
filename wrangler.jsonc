@@ -3,6 +3,11 @@
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    // Every route is prerendered to its own HTML file (dist/index.html,
+    // dist/companies.html, ...), so a deep link resolves to a real asset.
+    // Anything that does not resolve is a genuine 404 with dist/404.html
+    // instead of a 200 homepage (which Google records as a soft 404).
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
   }
 }
