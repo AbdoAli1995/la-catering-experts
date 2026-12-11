@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { CATERING_COMPANIES } from '../data/caterers';
+import { CORPORATE_CATERERS } from '../data/corporateCaterers';
 import type { CateringCompany } from '../types';
 import {
   CORPORATE_FAQ,
@@ -45,16 +46,7 @@ const groupOf = (company: CateringCompany): JobGroup => {
 export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ onNavigate }) => {
   const [jobFilter, setJobFilter] = useState<'all' | JobGroup>('all');
 
-  const corporateCaterers = useMemo(() => {
-    const seen = new Set<string>();
-    return CATERING_COMPANIES.filter((company) => {
-      if (!company.categories.includes('corporate')) return false;
-      const key = company.name.trim().toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-  }, []);
+  const corporateCaterers = CORPORATE_CATERERS;
 
   const counts = useMemo(
     () => ({

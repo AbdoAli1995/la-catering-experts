@@ -19,7 +19,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ } = await import(pathToFileURL(ssrEntry).href);
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, CORPORATE_CATERERS } = await import(
+  pathToFileURL(ssrEntry).href
+);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
 const escapeHtml = (value) =>
@@ -97,49 +99,52 @@ function jsonLdFor(route) {
       }
     );
   } else {
-    graph.push({
-      '@type': 'WebPage',
+    // This site is a directory: it does not cater, so no page here may declare
+    // a catering Service with this site as the provider. A page that lists
+    // businesses is a CollectionPage whose mainEntity is the list itself.
+    const isDirectoryListing = route.path === '/corporate-catering';
+
+    const pageNode = {
+      '@type': isDirectoryListing ? 'CollectionPage' : 'WebPage',
       '@id': `${url}#webpage`,
       url,
       name: route.title,
       description: route.description,
       inLanguage: 'en-US',
       isPartOf: { '@id': `${SITE}/#website` },
-    });
+    };
 
-    if (route.path === '/corporate-catering') {
+    if (isDirectoryListing) {
+      pageNode.publisher = { '@id': `${SITE}/#organization` };
+      pageNode.mainEntity = {
+        '@type': 'ItemList',
+        '@id': `${url}#caterers`,
+        name: 'Corporate caterers listed in the Los Angeles directory',
+        description:
+          'Catering companies compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
+        numberOfItems: CORPORATE_CATERERS.length,
+        itemListOrder: 'https://schema.org/ItemListUnordered',
+        itemListElement: CORPORATE_CATERERS.map((company, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: company.url
+            ? { '@type': 'Organization', name: company.name, url: company.url }
+            : { '@type': 'Organization', name: company.name },
+        })),
+      };
+    }
+
+    graph.push(pageNode);
+
+    if (isDirectoryListing) {
       graph.push(
         {
           '@type': 'Organization',
           '@id': `${SITE}/#organization`,
           name: 'Los Angeles Catering Experts',
           url: `${SITE}/`,
-        },
-        {
-          '@type': 'Service',
-          '@id': `${url}#service`,
-          name: 'Corporate Catering in Los Angeles',
-          serviceType: 'Corporate catering',
-          description: route.description,
-          provider: { '@id': `${SITE}/#organization` },
-          areaServed: [
-            {
-              '@type': 'City',
-              name: 'Los Angeles',
-              containedInPlace: { '@type': 'State', name: 'California' },
-            },
-            { '@type': 'Place', name: 'Downtown LA' },
-            { '@type': 'Place', name: 'Century City' },
-            { '@type': 'Place', name: 'Beverly Hills' },
-            { '@type': 'Place', name: 'West Hollywood' },
-            { '@type': 'Place', name: 'Culver City' },
-            { '@type': 'Place', name: 'Santa Monica' },
-            { '@type': 'Place', name: 'Burbank' },
-            { '@type': 'Place', name: 'Glendale' },
-            { '@type': 'Place', name: 'Pasadena' },
-            { '@type': 'Place', name: 'Inglewood' },
-            { '@type': 'Place', name: 'Long Beach' },
-          ],
+          description:
+            'An independent directory that helps people find and compare caterers in Los Angeles. It does not cater or take bookings.',
         },
         {
           '@type': 'FAQPage',
