@@ -104,7 +104,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'taco-catering-company',
     name: 'The Taco Catering Company',
     categories: ['corporate', 'tacos'],
-    area: 'Central LA & Mid-City',
+    area: 'LA County',
     tags: ['Tacos', 'Corporate', 'Mobile Carts'],
     url: undefined,
     isClaimable: true,
@@ -151,7 +151,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'the-taco-cart',
     name: 'The Taco Cart Catering',
     categories: ['corporate', 'tacos'],
-    area: 'Greater Los Angeles & Valley',
+    area: 'Los Angeles, Westside & San Fernando Valley',
     tags: ['Taco Carts', 'Taco Service', 'Corporate'],
     url: 'https://thetacocartcatering.com/',
     priceLevel: '$$',
@@ -185,13 +185,13 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'unicos-tacos',
     name: 'Unicos Tacos Catering',
     categories: ['tacos'],
-    area: 'San Gabriel Valley & Greater LA',
+    area: 'South LA & Greater LA',
     tags: ['Tacos', 'Community Events', 'Drop-Off'],
     url: undefined,
     isClaimable: true,
     priceLevel: '$',
     description:
-      'Budget-friendly taco bar and tray catering designed for family reunions, youth sports banquets, and community celebrations across the San Gabriel Valley and LA County.'
+      'Budget-friendly taco bar and tray catering designed for family reunions, youth sports banquets, and community celebrations across South LA and LA County.'
   },
   {
     id: 'eastside-tacos',
@@ -396,7 +396,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     tags: ['Tacos', 'Taco Cart', 'Private Events'],
     url: 'https://mamastacosla.com/taco-cart-catering',
     description:
-      'Harbor City and Los Angeles taco cart catering serving grilled taco spreads and sides for events across the South Bay and LA.'
+      'Harbor City and Los Angeles taco cart catering serving grilled taco spreads and sides for events across the South Bay and LA. Published taco cart menus run $10.75 / $11.75 / $12.75 per person at 70+ / 51-69 / 35-50 guests (Menu #2: $11.75 / $12.75 / $13.75), plus the chef ($195) and assistant chef ($150) per 75 guests their taco cart service requires, $3 per person for add-ons, and 9.5% sales tax.'
   },
   {
     id: 'eating-tacos-catering',
@@ -441,19 +441,6 @@ export const CATERING_COMPANIES: CateringCompany[] = [
 ];
 
 export const TACO_PROVIDERS: TacoProvider[] = [
-  {
-    id: 'the-taco-cart-catering',
-    name: 'The Taco Cart Catering',
-    category: ['mobile', 'event'],
-    area: 'Los Angeles, Westside & San Fernando Valley',
-    description:
-      'Full-service live taco cart catering with customizable multi-meat packages, handmade tortillas, and complete salsa bars for weddings, private parties, and corporate events.',
-    url: 'https://thetacocartcatering.com/',
-    specialty: 'Handmade tortillas & custom meat marinades',
-    tags: ['carne-asada-carnitas'],
-    minGuests: 30,
-    startingPrice: '$20/person'
-  },
   {
     id: 'fuego-tacos-catering',
     name: 'Fuego Tacos Catering',
@@ -610,30 +597,4 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     minGuests: 25,
     startingPrice: '$20/person'
   },
-  {
-    id: 'mamas-tacos-la-cart',
-    name: "Mama's Tacos",
-    category: ['mobile', 'event'],
-    area: 'Harbor City (1234 Lomita Blvd) & Los Angeles',
-    description:
-      'Taco cart catering serving Harbor City and Los Angeles with live taco service for private parties and group gatherings.',
-    url: 'https://mamastacosla.com/taco-cart-catering',
-    specialty: 'Taco cart catering in Harbor City & LA',
-    tags: ['carne-asada-carnitas'],
-    minGuests: 30,
-    startingPrice: '$20/person'
-  },
-  {
-    id: 'eating-tacos-catering-bar',
-    name: 'Eating Tacos Catering',
-    category: ['mobile', 'event', 'dropoff'],
-    area: 'Los Angeles & Greater LA',
-    description:
-      'Los Angeles taco catering providing taco bar and event catering options across the city.',
-    url: 'https://www.eatingtacoscatering.com/catering',
-    specialty: 'Taco bar catering across Los Angeles',
-    tags: ['carne-asada-carnitas'],
-    minGuests: 30,
-    startingPrice: '$20/person'
-  }
 ];
