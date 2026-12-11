@@ -239,7 +239,12 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     {provider.description}
                   </p>
 
-                  <PriceTag price={provider.price} />
+                  {/*
+                    A directory per-person figure wins when both exist: a per-taco
+                    or per-item price next to it reads as two competing quotes.
+                    The vendor-published figure stays in the data either way.
+                  */}
+                  <PriceTag price={provider.startingPrice ? undefined : provider.price} />
 
                   {provider.specialty && (
                     <div className="text-[11px] bg-gray-50 p-2.5 rounded-lg border border-gray-100 text-gray-700 mb-3">
