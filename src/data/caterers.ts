@@ -73,7 +73,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'film'],
     area: 'Inglewood, LAX & Westside',
     tags: ['Corporate Events', 'Weddings', 'Cocktail Service'],
-    url: 'https://fundamentalevents.com',
+    url: 'https://www.fundamental-events.com/',
     priceLevel: '$$$',
     description:
       'Modern culinary and beverage catering based in Inglewood delivering polished corporate receptions, passed hors d’oeuvres, and full bar management across LA County.'
