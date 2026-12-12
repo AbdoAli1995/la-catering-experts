@@ -391,7 +391,7 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold transition cursor-pointer"
           >
             <Receipt className="w-4 h-4" aria-hidden="true" />
-            Costs by style and headcount
+            Catering costs by service style and headcount
           </a>
         </div>
       </section>
@@ -410,7 +410,7 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
           >
             <span className="flex items-center gap-2 text-sm font-bold text-gray-900 mb-1">
               <DollarSign className="w-4 h-4 text-amber-700" aria-hidden="true" />
-              What catering costs in LA, by style and headcount
+              Catering costs by service style and headcount
             </span>
             <span className="block text-xs text-gray-600 leading-relaxed">
               Per-guest brackets for every service style, totals for 20 to 200 guests, and the fees that sit on top.

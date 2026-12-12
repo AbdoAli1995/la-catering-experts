@@ -41,9 +41,9 @@ export const SEO: Record<string, RouteSeo> = {
   },
   'catering-costs': {
     path: '/catering-costs',
-    title: 'How Much Does Catering Cost in Los Angeles? (2026 Prices)',
+    title: 'Los Angeles Catering Costs: By Service Style and Headcount',
     description:
-      'Catering in Los Angeles runs $13 to $200 per guest depending on service style. Per-person brackets and totals for 20, 50 and 100 guests, every figure sourced.',
+      'What catering costs in Los Angeles by service style, with totals for 20, 30, 50, 100 and 200 guests. Every bracket comes from a named source and is linked where it is used.',
   },
   'catering-cost-los-angeles': {
     path: '/catering-cost/los-angeles',
