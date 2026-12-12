@@ -170,7 +170,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'LA County',
     tags: ['Tacos', 'Corporate', 'Mobile Carts'],
-    url: undefined,
+    url: 'https://tacocateringcompany.com/',
     isClaimable: true,
     priceLevel: '$',
     description:
@@ -202,7 +202,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'Downtown LA (DTLA) & South Park (90015)',
     tags: ['Tacos', 'Corporate', 'Office Lunches'],
-    url: undefined,
+    url: 'https://www.kotacoscatering.com/',
     isClaimable: true,
     priceLevel: '$',
     description:
@@ -214,7 +214,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['corporate', 'tacos'],
     area: 'Downtown LA & Pico-Union (90015)',
     tags: ['Live Taco Stations', 'Corporate', 'Events'],
-    url: undefined,
+    url: 'https://www.ranchosonsitetacos.com/',
     isClaimable: true,
     priceLevel: '$',
     description:
@@ -255,7 +255,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos'],
     area: 'Jefferson Park & West Adams (90018)',
     tags: ['Tacos', 'Family Parties', 'Backyard Events'],
-    url: undefined,
+    url: 'https://www.tacoboutamazing.com/',
     isClaimable: true,
     priceLevel: '$',
     description:
@@ -267,7 +267,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     categories: ['tacos'],
     area: 'South LA & Greater LA',
     tags: ['Tacos', 'Community Events', 'Drop-Off'],
-    url: undefined,
+    url: 'https://unicostacoscatering.com/',
     isClaimable: true,
     priceLevel: '$',
     description:
