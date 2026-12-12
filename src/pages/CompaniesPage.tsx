@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { CATERING_COMPANIES } from '../data/caterers';
 import { DishList, PriceTag } from '../components/VendorDetails';
 import { Search, MapPin, ExternalLink } from 'lucide-react';
+import { SEO } from '../routes';
 
 interface CompaniesPageProps {
   onNavigate: (view: string) => void;
@@ -11,6 +12,9 @@ interface CompaniesPageProps {
 }
 
 const SITE_URL = 'https://losangelescateringexperts.com/companies';
+
+/** Real URL for a view, from the route table the app already routes with. */
+const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
 
 const CATEGORY_LABELS: Record<string, string> = {
   weddings: 'Wedding Catering',
@@ -319,13 +323,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('list-your-business')}
-                        className="w-full py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold transition cursor-pointer"
+                      <a
+                        href={viewPath('list-your-business')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('list-your-business');
+                        }}
+                        className="block w-full py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold transition cursor-pointer"
                       >
                         Claim or View Listing
-                      </button>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -357,34 +364,46 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           Listed companies cover events across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay, subject to each provider&apos;s service radius and date availability.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          <a
+            href={viewPath('home')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             Use the Catering Cost Calculator &rarr;
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('catering-costs')}
-            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          </a>
+          <a
+            href={viewPath('catering-costs')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-costs');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             What catering costs in Los Angeles, by style and headcount &rarr;
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('corporate-catering')}
-            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          </a>
+          <a
+            href={viewPath('corporate-catering')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('corporate-catering');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             Corporate Catering in Los Angeles: costs &amp; how to choose &rarr;
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('taco-catering')}
-            className="text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          </a>
+          <a
+            href={viewPath('taco-catering')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('taco-catering');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             Explore Taco Catering &amp; Portion Guide &rarr;
-          </button>
+          </a>
         </div>
       </section>
 
@@ -396,13 +415,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         <p className="mb-3">
           Submit your business details to connect with event hosts, corporate coordinators, and wedding planners across LA County.
         </p>
-        <button
-          type="button"
-          onClick={() => onNavigate('list-your-business')}
-          className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold rounded-lg transition cursor-pointer"
+        <a
+          href={viewPath('list-your-business')}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('list-your-business');
+          }}
+          className="inline-block px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold rounded-lg transition cursor-pointer"
         >
           Submit or Claim Your Business &rarr;
-        </button>
+        </a>
       </div>
     </div>
   );

@@ -1,10 +1,32 @@
 import React, { useState, useId } from 'react';
 import { Calculator, CheckCircle2, DollarSign, Users, Calendar, Sparkles } from 'lucide-react';
 import { submitWeb3Form } from '../lib/web3forms';
+import { EXTRA_CHARGES } from '../data/cateringCosts';
+import { SEO } from '../routes';
 
 interface CostEstimatorProps {
   onNavigate: (view: string) => void;
 }
+
+const GUEST_MIN = 10;
+const GUEST_MAX = 2000;
+
+/** Clamp a guest count into the range the estimate supports. */
+const clampGuestCount = (raw: string | number): number => {
+  const parsed = typeof raw === 'number' ? Math.trunc(raw) : Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed)) return GUEST_MIN;
+  return Math.min(GUEST_MAX, Math.max(GUEST_MIN, parsed));
+};
+
+/** Percent range for a fee, read from the cost data so this note cannot drift from it. */
+const feeRange = (label: string, fallback: string): string => {
+  const detail = EXTRA_CHARGES.find((charge) => charge.label === label)?.detail ?? '';
+  const match = detail.match(/(\d+)% to (\d+)%/);
+  return match ? `${match[1]}-${match[2]}%` : fallback;
+};
+
+/** Real URL for a view, from the route table the app already routes with. */
+const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
 
 export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const eventTypeId = useId();
@@ -16,7 +38,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
 
   const [rate, setRate] = useState<number>(35);
   const [eventTypeLabel, setEventTypeLabel] = useState<string>('Corporate Event ($35/guest)');
-  const [guests, setGuests] = useState<number>(50);
+  const [guestInput, setGuestInput] = useState<string>('50');
 
   // Add-ons
   const [includeStaff, setIncludeStaff] = useState<boolean>(false);
@@ -31,6 +53,9 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // The estimate always runs on a clamped count, so the total and the guest count it is based on cannot disagree.
+  const guests = clampGuestCount(guestInput);
 
   // Rates
   const baseFoodTotal = rate * guests;
@@ -47,7 +72,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   };
 
   const handleGuestCountChange = (val: number) => {
-    setGuests(Math.max(10, val));
+    setGuestInput(String(clampGuestCount(val)));
   };
 
   const handleQuoteSubmit = async (e: React.FormEvent) => {
@@ -129,10 +154,11 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
               <input
                 id={guestsId}
                 type="number"
-                min="10"
-                max="2000"
-                value={guests}
-                onChange={(e) => handleGuestCountChange(parseInt(e.target.value, 10) || 10)}
+                min={GUEST_MIN}
+                max={GUEST_MAX}
+                value={guestInput}
+                onChange={(e) => setGuestInput(e.target.value)}
+                onBlur={() => setGuestInput(String(guests))}
                 className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-base font-semibold text-gray-900 focus:ring-2 focus:ring-amber-500 focus:outline-hidden pl-10"
               />
               <Users className="w-4 h-4 text-gray-400 absolute left-3.5 top-4" />
@@ -206,6 +232,20 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
           </div>
           <p className="text-[11px] text-gray-500 mt-2 italic leading-tight">
             This is an estimate for budgeting. Final quotes vary by menu customization, venue kitchen access, and travel distance across LA.
+          </p>
+          <p className="text-[11px] text-gray-500 mt-1 leading-tight">
+            Excludes Los Angeles sales tax, a service charge of roughly {feeRange('Service charge', '15-22%')}, and
+            gratuity of roughly {feeRange('Gratuity', '15-20%')}.{' '}
+            <a
+              href={viewPath('catering-costs')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('catering-costs');
+              }}
+              className="text-amber-700 underline font-medium"
+            >
+              See the full cost breakdown
+            </a>
           </p>
         </div>
 
