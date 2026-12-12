@@ -425,6 +425,16 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
             <Calculator className="w-4 h-4" aria-hidden="true" />
             Back to the estimator
           </button>
+          <a
+            href={(SEO['film-set-catering'] ?? SEO.calculator).path}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('film-set-catering');
+            }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold transition cursor-pointer"
+          >
+            Film set &amp; production catering in Los Angeles
+          </a>
         </div>
       </section>
     </div>

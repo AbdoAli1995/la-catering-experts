@@ -8,6 +8,7 @@ import { CompaniesPage } from './pages/CompaniesPage';
 import { CorporateCateringPage } from './pages/CorporateCateringPage';
 import { CateringCostsPage } from './pages/CateringCostsPage';
 import { CateringCostLosAngelesPage } from './pages/CateringCostLosAngelesPage';
+import { FilmSetCateringPage } from './pages/FilmSetCateringPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { AddBusinessPage } from './pages/AddBusinessPage';
@@ -160,6 +161,8 @@ export function App({ initialPath }: AppProps = {}) {
         {currentView === 'catering-cost-los-angeles' && (
           <CateringCostLosAngelesPage onNavigate={navigateTo} />
         )}
+
+        {currentView === 'film-set-catering' && <FilmSetCateringPage onNavigate={navigateTo} />}
 
         {currentView === 'about' && <AboutPage onNavigate={navigateTo} />}
 

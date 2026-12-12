@@ -8,11 +8,13 @@ import {
   Check,
   DollarSign,
   ExternalLink,
+  Film,
   MapPin,
   Users,
 } from 'lucide-react';
 import { CATERING_COMPANIES } from '../data/caterers';
 import { CORPORATE_CATERERS } from '../data/corporateCaterers';
+import { SEO } from '../routes';
 import type { CateringCompany } from '../types';
 import {
   CORPORATE_FAQ,
@@ -478,6 +480,17 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
             <Users className="w-4 h-4" aria-hidden="true" />
             Open the catering directory
           </button>
+          <a
+            href={SEO['film-set-catering'].path}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('film-set-catering');
+            }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold transition cursor-pointer"
+          >
+            <Film className="w-4 h-4" aria-hidden="true" />
+            Film set &amp; production catering in Los Angeles
+          </a>
         </div>
       </section>
     </div>
