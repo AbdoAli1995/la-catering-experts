@@ -18,7 +18,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   tacos: 'Taco Catering',
   vegan: 'Vegan Catering',
   film: 'Film & TV Sets',
-  charcuterie: 'Charcuterie & Grazing',
 };
 
 const setOrCreateMetaByName = (name: string, content: string) => {
@@ -97,7 +96,6 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     { id: 'tacos', label: 'Tacos' },
     { id: 'vegan', label: 'Vegan' },
     { id: 'film', label: 'Film & TV Sets' },
-    { id: 'charcuterie', label: 'Charcuterie' },
   ];
 
   const filteredCompanies = useMemo(() => {
@@ -115,9 +113,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
       if (loc && !company.area.toLowerCase().includes(loc)) {
         return false;
       }
-
-      if (!q) return true;
-      const haystack = [
+ if (!q) return true;
+  const haystack = [
         company.name,
         company.area,
         company.description || '',
