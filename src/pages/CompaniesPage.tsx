@@ -406,6 +406,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           >
             Explore Taco Catering &amp; Portion Guide &rarr;
           </a>
+          <a
+            href={viewPath('catering-cost-los-angeles')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-cost-los-angeles');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Catering cost in Los Angeles, by event type &rarr;
+          </a>
         </div>
       </section>
 

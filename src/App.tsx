@@ -7,6 +7,7 @@ import { TacoCateringPage } from './pages/TacoCateringPage';
 import { CompaniesPage } from './pages/CompaniesPage';
 import { CorporateCateringPage } from './pages/CorporateCateringPage';
 import { CateringCostsPage } from './pages/CateringCostsPage';
+import { CateringCostLosAngelesPage } from './pages/CateringCostLosAngelesPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { AddBusinessPage } from './pages/AddBusinessPage';
@@ -155,6 +156,10 @@ export function App({ initialPath }: AppProps = {}) {
         )}
 
         {currentView === 'catering-costs' && <CateringCostsPage onNavigate={navigateTo} />}
+
+        {currentView === 'catering-cost-los-angeles' && (
+          <CateringCostLosAngelesPage onNavigate={navigateTo} />
+        )}
 
         {currentView === 'about' && <AboutPage onNavigate={navigateTo} />}
 

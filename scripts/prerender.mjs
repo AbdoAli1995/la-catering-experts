@@ -19,9 +19,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, CORPORATE_CATERERS } = await import(
-  pathToFileURL(ssrEntry).href
-);
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS } =
+  await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
 const escapeHtml = (value) =>
@@ -164,6 +163,39 @@ function jsonLdFor(route) {
               '@type': 'ListItem',
               position: 2,
               name: 'Corporate Catering in Los Angeles',
+              item: url,
+            },
+          ],
+        }
+      );
+    }
+
+    if (route.path === '/catering-cost/los-angeles') {
+      graph.push(
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: COST_LOS_ANGELES_FAQ.map((entry) => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Catering costs in Los Angeles',
+              item: `${SITE}/catering-costs`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Catering cost in Los Angeles',
               item: url,
             },
           ],

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calculator, ArrowRight, ExternalLink, Info, MapPin, Users } from 'lucide-react';
 import { CostEstimator } from '../components/CostEstimator';
+import { SEO } from '../routes';
 import {
   COST_FAQ,
   COST_SOURCES,
@@ -18,6 +19,9 @@ interface CateringCostsPageProps {
 const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
 
 const sourceById = (id: string) => COST_SOURCES.find((source) => source.id === id);
+
+/** Real URL for a view, from the route table the app already routes with. */
+const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
 
 const SourceLink: React.FC<{ id: string }> = ({ id }) => {
   const source = sourceById(id);
@@ -46,8 +50,24 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           Los Angeles catering prices &middot; 2026
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
-          How Much Does Catering Cost in Los Angeles?
+          Catering Costs in Los Angeles, by Service Style and Headcount
         </h1>
+        <p className="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed mb-4">
+          This page is the overview: what each service style costs per guest in Los Angeles, and what that works out to at
+          20 to 200 guests. If you want the question answered by event type instead, with a worked example for 100 guests
+          and the six things that move the price, that lives on its own page:{' '}
+          <a
+            href={viewPath('catering-cost-los-angeles')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-cost-los-angeles');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            per-guest prices by event type, with a worked example for 100 guests
+          </a>
+          .
+        </p>
         <p className="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed mb-4">
           Between about $13 and $200 per guest, and the service style you pick moves that number more than the food does.
           A taco bar costs a fraction of a plated dinner made from the same ingredients, because one arrives with cooks and
@@ -146,6 +166,21 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           Where two sources publish different brackets for the same style, the row shows the wider one and names both.
           Zerocater puts staffed buffets at $42 to $80 and plated service at $80 to $210+, and Kanteen puts buffets at $20
           to $35 and plated at $40 to $70; both are Los Angeles figures for a different mix of events.
+        </p>
+
+        <p className="mt-4 text-xs leading-relaxed text-gray-700">
+          This page answers it by service style and headcount. For the same question answered by event type, with a worked
+          example for 100 guests and the six things that move the price:{' '}
+          <a
+            href={viewPath('catering-cost-los-angeles')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-cost-los-angeles');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            how much does catering cost in Los Angeles, by event type &rarr;
+          </a>
         </p>
       </section>
 
