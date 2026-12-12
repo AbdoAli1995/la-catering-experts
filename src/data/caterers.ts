@@ -297,9 +297,9 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'luxe-bites',
     name: 'Luxe Bites',
-    categories: ['charcuterie'],
+    categories: ['corporate'],
     area: 'Hollywood, Beverly Hills & Westside',
-    tags: ['Charcuterie', 'Grazing Tables', 'Brand Events'],
+    tags: ['Grazing Tables', 'Brand Events'],
     dishes: [
       { name: 'Grazing tables', note: 'Their core catering product, wedding and brunch versions' },
       { name: 'Charcuterie boards, carts, cones and cups', note: 'Multiple published formats' },
@@ -398,9 +398,9 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'the-chef-book-la',
     name: 'The Chef Book LA',
-    categories: ['corporate', 'weddings', 'charcuterie'],
+    categories: ['corporate', 'weddings'],
     area: 'Los Angeles & Greater LA',
-    tags: ['Corporate', 'Weddings', 'Charcuterie'],
+    tags: ['Corporate', 'Weddings'],
     url: 'https://www.thechefbookla.com/',
     description:
       'Chef-led Los Angeles catering team offering full-service and drop-off catering, private chef dining, live chef stations, and charcuterie for corporate and private events.'
@@ -425,9 +425,9 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'chefin-los-angeles',
     name: 'CHEFIN',
-    categories: ['corporate', 'charcuterie'],
+    categories: ['corporate'],
     area: 'Los Angeles & Surrounding Areas',
-    tags: ['Corporate', 'Charcuterie', 'Private Chef'],
+    tags: ['Corporate', 'Private Chef'],
     dishes: [
       { name: 'Beef tenderloin with mirin glaze and scallion oil', note: 'Example 3-course menu' },
       { name: 'Fresh oysters naturale with champagne mignonette', note: 'Example menu' },
@@ -508,9 +508,9 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'seventeen-catering',
     name: '17 Catering',
-    categories: ['corporate', 'film', 'charcuterie', 'weddings'],
+    categories: ['corporate', 'film', 'weddings'],
     area: 'Glendale, Downtown LA, Santa Monica & Burbank',
-    tags: ['Corporate', 'Charcuterie', 'Film & TV'],
+    tags: ['Corporate', 'Film & TV'],
     dishes: [
       { name: 'Continental breakfast and coffee stations', note: 'Named on their corporate page' },
       { name: 'Hot buffet-style lunches', note: 'Named on their corporate page' },
@@ -656,7 +656,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'chaumont-vegan',
     name: 'Chaumont Vegan',
-    categories: ['corporate', 'charcuterie'],
+    categories: ['corporate'],
     area: 'Beverly Hills (145 S. Beverly Dr), Santa Monica & Westside',
     tags: ['Vegan', 'Pastry & Bakery', 'Office Events'],
     dishes: [
@@ -688,6 +688,32 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     url: 'https://catering310.com/special-diets-catering/',
     description:
       'Los Angeles catering provider serving South Bay, Westside, and South LA with dedicated menus for vegan and special dietary guests.'
+  },
+  {
+    id: 'touch-of-paradise',
+    name: 'Touch of Paradise Catering',
+    categories: ['corporate', 'film', 'tacos', 'weddings'],
+    area: 'North Hollywood & Los Angeles County (13346 Saticoy St, Unit K-13)',
+    tags: ['Film & TV Sets', 'Taco Bar', 'Box Lunch', 'BBQ', 'Corporate', 'Weddings'],
+    dishes: [
+      { name: 'Chicken and carne asada street tacos', note: 'Taco bar menu on their film production catering page' },
+      { name: 'Beans and Spanish rice', note: 'Taco bar menu' },
+      { name: 'Hot roast beef sandwiches', note: 'Hot buffet lunch option' },
+      { name: 'Breakfast French toast with sliced bananas and strawberries', note: 'Breakfast menu' },
+      { name: 'Country potatoes with onion and bell peppers', note: 'Breakfast menu' },
+      { name: 'Mini breakfast burritos', note: 'Grab-and-go breakfast menu' },
+      { name: 'Vegan and vegetarian wraps', note: 'Offered in place of the meat option on lunch menus' },
+      { name: 'Assorted bakery muffins and bagels with cream cheese', note: 'Morning grab-and-go menu' },
+    ],
+    price: {
+      amount: 14.5,
+      unit: 'per person',
+      qualifier: 'from',
+      note: 'breakfast and taco bar menus; buffet lunch $15.50, breakfast up to $19.50',
+    },
+    url: 'https://touch-of-paradise.com/',
+    description:
+      'Film crew, corporate and event catering from North Hollywood, publishing per-person breakfast, buffet lunch and taco bar menus for productions and offices across Los Angeles County and Orange County.'
   }
 ];
 
