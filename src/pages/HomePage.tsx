@@ -4,6 +4,7 @@ import { CostEstimator } from '../components/CostEstimator';
 import { TacoCalculator } from '../components/TacoCalculator';
 import { CATERING_COMPANIES } from '../data/caterers';
 import { HelpCircle, DollarSign, ChevronRight, ShieldCheck, MapPin, ExternalLink } from 'lucide-react';
+import { SEO } from '../routes';
 
 interface HomePageProps {
   onNavigate: (view: string) => void;
@@ -12,6 +13,9 @@ interface HomePageProps {
 }
 
 const SITE_URL = 'https://losangelescateringexperts.com/';
+
+/** Real URL for a view, from the route table the app already routes with. */
+const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
 
 const CATEGORY_LABELS: Record<string, string> = {
   weddings: 'Weddings',
@@ -136,14 +140,17 @@ export const HomePage: React.FC<HomePageProps> = ({
             <h2 className="text-xl font-bold text-gray-900">Featured Los Angeles Caterers</h2>
             <p className="text-xs text-gray-600">Independent culinary providers across Greater LA</p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('companies')}
+          <a
+            href={viewPath('companies')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('companies');
+            }}
             className="text-xs font-semibold text-amber-800 hover:text-amber-900 inline-flex items-center gap-1 cursor-pointer"
           >
             <span>View all directory listings</span>
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -198,13 +205,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('list-your-business')}
-                      className="w-full py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold transition cursor-pointer"
+                    <a
+                      href={viewPath('list-your-business')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('list-your-business');
+                      }}
+                      className="block w-full py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold transition cursor-pointer"
                     >
                       Claim Listing
-                    </button>
+                    </a>
                   )}
                 </div>
               </article>
@@ -285,34 +295,46 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('catering-costs')}
-                className="px-5 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
+              <a
+                href={viewPath('catering-costs')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('catering-costs');
+                }}
+                className="inline-block px-5 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
               >
                 Full Catering Cost Breakdown &rarr;
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('companies')}
-                className="px-6 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
+              </a>
+              <a
+                href={viewPath('companies')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('companies');
+                }}
+                className="inline-block px-6 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
               >
                 Browse Full Los Angeles Catering Directory &rarr;
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('corporate-catering')}
-                className="px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
+              </a>
+              <a
+                href={viewPath('corporate-catering')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('corporate-catering');
+                }}
+                className="inline-block px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
               >
                 Corporate Catering Guide &rarr;
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('taco-catering')}
-                className="px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
+              </a>
+              <a
+                href={viewPath('taco-catering')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('taco-catering');
+                }}
+                className="inline-block px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
               >
                 Explore Taco Catering &rarr;
-              </button>
+              </a>
             </div>
           </div>
         </div>
