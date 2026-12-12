@@ -31,7 +31,7 @@ export const SEO: Record<string, RouteSeo> = {
     path: '/companies',
     title: 'LA Catering Companies Directory | Los Angeles Catering Experts',
     description:
-      'Browse Los Angeles caterers for weddings, corporate events, tacos and film sets across Culver City, Beverly Hills, West Hollywood, Inglewood, Long Beach, and Greater LA.',
+      'Browse Los Angeles caterers for weddings, corporate events, breakfast and brunch, tacos and film sets across Culver City, Beverly Hills, West Hollywood, Inglewood, Long Beach, and Greater LA.',
   },
   'corporate-catering': {
     path: '/corporate-catering',

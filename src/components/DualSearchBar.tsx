@@ -25,6 +25,7 @@ export const DualSearchBar: React.FC<DualSearchBarProps> = ({
   const quickPills = [
     { label: '💍 Weddings', tag: 'weddings' },
     { label: '💼 Corporate', tag: 'corporate' },
+    { label: '🥐 Breakfast', tag: 'breakfast' },
     { label: '🌮 Taco Bar', tag: 'tacos' },
     { label: '🥗 Vegan', tag: 'vegan' },
     { label: '👨‍🍳 Private Chef', tag: 'private-chef' },
