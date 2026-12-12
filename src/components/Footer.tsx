@@ -10,6 +10,7 @@ const VIEW_PATHS: Record<string, string> = {
   companies: '/companies',
   'corporate-catering': '/corporate-catering',
   'catering-costs': '/catering-costs',
+  'catering-cost-los-angeles': '/catering-cost/los-angeles',
   'list-your-business': '/list-your-business',
   about: '/about',
   contact: '/contact',
@@ -60,6 +61,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="text-gray-600 hover:text-amber-700 text-left"
                 >
                   What Catering Costs in LA
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getHref('catering-cost-los-angeles')}
+                  onClick={(e) => handleLinkClick(e, 'catering-cost-los-angeles')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
+                  Catering Cost in Los Angeles
                 </a>
               </li>
               <li>

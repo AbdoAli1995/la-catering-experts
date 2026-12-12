@@ -3,6 +3,7 @@ import { TACO_PROVIDERS } from '../data/caterers';
 import { DishList, PriceTag } from '../components/VendorDetails';
 import type { TacoProvider } from '../types';
 import { Search, Flame, Truck, Utensils, MapPin, ExternalLink } from 'lucide-react';
+import { SEO } from '../routes';
 
 interface TacoCateringPageProps {
   onNavigate: (view: string) => void;
@@ -342,6 +343,16 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
           >
             Corporate catering in Los Angeles &rarr;
           </button>
+          <a
+            href={(SEO['catering-cost-los-angeles'] ?? SEO.calculator).path}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-cost-los-angeles');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline"
+          >
+            Catering cost in Los Angeles, by event type &rarr;
+          </a>
         </div>
 
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">

@@ -11,6 +11,7 @@ import App from './App';
 export { SEO, PRERENDER_ROUTES, SITE } from './routes';
 export { CORPORATE_FAQ } from './data/corporateCatering';
 export { COST_FAQ } from './data/cateringCosts';
+export { COST_LOS_ANGELES_FAQ } from './data/cateringCostLosAngeles';
 export { CORPORATE_CATERERS } from './data/corporateCaterers';
 
 export function render(pathname: string): string {

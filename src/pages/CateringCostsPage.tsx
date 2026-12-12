@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calculator, ArrowRight, ExternalLink, Info, MapPin, Users } from 'lucide-react';
 import { CostEstimator } from '../components/CostEstimator';
+import { SEO } from '../routes';
 import {
   COST_FAQ,
   COST_SOURCES,
@@ -18,6 +19,9 @@ interface CateringCostsPageProps {
 const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
 
 const sourceById = (id: string) => COST_SOURCES.find((source) => source.id === id);
+
+/** Real URL for a view, from the route table the app already routes with. */
+const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
 
 const SourceLink: React.FC<{ id: string }> = ({ id }) => {
   const source = sourceById(id);
@@ -146,6 +150,21 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           Where two sources publish different brackets for the same style, the row shows the wider one and names both.
           Zerocater puts staffed buffets at $42 to $80 and plated service at $80 to $210+, and Kanteen puts buffets at $20
           to $35 and plated at $40 to $70; both are Los Angeles figures for a different mix of events.
+        </p>
+
+        <p className="mt-4 text-xs leading-relaxed text-gray-700">
+          Want the same question answered by event type, with a worked example for 100 guests and the six things that
+          move the price?{' '}
+          <a
+            href={viewPath('catering-cost-los-angeles')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-cost-los-angeles');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            Catering cost in Los Angeles, by event type &rarr;
+          </a>
         </p>
       </section>
 

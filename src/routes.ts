@@ -45,6 +45,12 @@ export const SEO: Record<string, RouteSeo> = {
     description:
       'Catering in Los Angeles runs $13 to $200 per guest depending on service style. Per-person brackets and totals for 20, 50 and 100 guests, every figure sourced.',
   },
+  'catering-cost-los-angeles': {
+    path: '/catering-cost/los-angeles',
+    title: 'Catering Cost in Los Angeles | Per-Guest Prices by Event Type',
+    description:
+      'Catering in Los Angeles runs $13 to $200 per guest, and the service style decides most of it. Per-guest prices by event type, a worked example for 100 guests, and the six things that move the price.',
+  },
   about: {
     path: '/about',
     title: 'About Us | Los Angeles Catering Experts',
@@ -93,6 +99,10 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'catering-costs': 'catering-costs',
   'catering-costs.html': 'catering-costs',
   'catering-cost': 'catering-costs',
+  'catering-cost/los-angeles': 'catering-cost-los-angeles',
+  'catering-cost/los-angeles.html': 'catering-cost-los-angeles',
+  'catering-cost-los-angeles': 'catering-cost-los-angeles',
+  'catering-cost-los-angeles.html': 'catering-cost-los-angeles',
   'catering-prices': 'catering-costs',
   'how-much-does-catering-cost': 'catering-costs',
   about: 'about',
@@ -128,6 +138,7 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO.companies,
   SEO['corporate-catering'],
   SEO['catering-costs'],
+  SEO['catering-cost-los-angeles'],
   SEO['taco-catering'],
   SEO['list-your-business'],
   SEO.about,
