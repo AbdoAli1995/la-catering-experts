@@ -19,9 +19,36 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ } =
   await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
+
+/**
+ * Pages whose body is a list of directory businesses. Each one is a
+ * CollectionPage whose mainEntity is the list, gets the organization node,
+ * a FAQPage built from its own data file, and its own breadcrumb trail.
+ */
+const DIRECTORY_PAGES = {
+  '/corporate-catering': {
+    caterers: CORPORATE_CATERERS,
+    faq: CORPORATE_FAQ,
+    listName: 'Corporate caterers listed in the Los Angeles directory',
+    listDescription:
+      'Catering companies compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
+    breadcrumb: [{ name: 'Corporate Catering in Los Angeles', path: '/corporate-catering' }],
+  },
+  '/film-set-catering': {
+    caterers: FILM_CATERERS,
+    faq: FILM_FAQ,
+    listName: 'Film and TV caterers listed in the Los Angeles directory',
+    listDescription:
+      'Catering companies tagged film in the directory, compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
+    breadcrumb: [
+      { name: 'Corporate catering in Los Angeles', path: '/corporate-catering' },
+      { name: 'Film set catering in Los Angeles', path: '/film-set-catering' },
+    ],
+  },
+};
 
 const escapeHtml = (value) =>
   value
@@ -101,7 +128,8 @@ function jsonLdFor(route) {
     // This site is a directory: it does not cater, so no page here may declare
     // a catering Service with this site as the provider. A page that lists
     // businesses is a CollectionPage whose mainEntity is the list itself.
-    const isDirectoryListing = route.path === '/corporate-catering';
+    const directoryPage = DIRECTORY_PAGES[route.path];
+    const isDirectoryListing = Boolean(directoryPage);
 
     const pageNode = {
       '@type': isDirectoryListing ? 'CollectionPage' : 'WebPage',
@@ -113,17 +141,16 @@ function jsonLdFor(route) {
       isPartOf: { '@id': `${SITE}/#website` },
     };
 
-    if (isDirectoryListing) {
+    if (directoryPage) {
       pageNode.publisher = { '@id': `${SITE}/#organization` };
       pageNode.mainEntity = {
         '@type': 'ItemList',
         '@id': `${url}#caterers`,
-        name: 'Corporate caterers listed in the Los Angeles directory',
-        description:
-          'Catering companies compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
-        numberOfItems: CORPORATE_CATERERS.length,
+        name: directoryPage.listName,
+        description: directoryPage.listDescription,
+        numberOfItems: directoryPage.caterers.length,
         itemListOrder: 'https://schema.org/ItemListUnordered',
-        itemListElement: CORPORATE_CATERERS.map((company, index) => ({
+        itemListElement: directoryPage.caterers.map((company, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           item: company.url
@@ -135,7 +162,7 @@ function jsonLdFor(route) {
 
     graph.push(pageNode);
 
-    if (isDirectoryListing) {
+    if (directoryPage) {
       graph.push(
         {
           '@type': 'Organization',
@@ -148,7 +175,7 @@ function jsonLdFor(route) {
         {
           '@type': 'FAQPage',
           '@id': `${url}#faq`,
-          mainEntity: CORPORATE_FAQ.map((entry) => ({
+          mainEntity: directoryPage.faq.map((entry) => ({
             '@type': 'Question',
             name: entry.question,
             acceptedAnswer: { '@type': 'Answer', text: entry.answer },
@@ -159,12 +186,12 @@ function jsonLdFor(route) {
           '@id': `${url}#breadcrumb`,
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-            {
+            ...directoryPage.breadcrumb.map((crumb, index) => ({
               '@type': 'ListItem',
-              position: 2,
-              name: 'Corporate Catering in Los Angeles',
-              item: url,
-            },
+              position: index + 2,
+              name: crumb.name,
+              item: `${SITE}${crumb.path}`,
+            })),
           ],
         }
       );

@@ -4,6 +4,7 @@ import {
   Calculator,
   DollarSign,
   ExternalLink,
+  Film,
   Info,
   MapPin,
   Receipt,
@@ -446,6 +447,22 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
             </span>
             <span className="block text-xs text-gray-600 leading-relaxed">
               Office lunches, client dinners and crew meals: drop-off against full service, and what changes.
+            </span>
+          </a>
+          <a
+            href={viewPath('film-set-catering')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('film-set-catering');
+            }}
+            className="group rounded-xl border border-gray-200 p-4 hover:border-amber-300 hover:bg-amber-50/40 transition"
+          >
+            <span className="flex items-center gap-2 text-sm font-bold text-gray-900 mb-1">
+              <Film className="w-4 h-4 text-amber-700" aria-hidden="true" />
+              Film set catering in Los Angeles
+            </span>
+            <span className="block text-xs text-gray-600 leading-relaxed">
+              What a shoot day costs per meal and per crew size, and the LA caterers who list production work.
             </span>
           </a>
           <a

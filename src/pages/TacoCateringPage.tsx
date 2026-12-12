@@ -353,6 +353,16 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
           >
             Catering cost in Los Angeles, by event type &rarr;
           </a>
+          <a
+            href={(SEO['film-set-catering'] ?? SEO.calculator).path}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('film-set-catering');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline"
+          >
+            Film set and production catering in Los Angeles &rarr;
+          </a>
         </div>
 
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">

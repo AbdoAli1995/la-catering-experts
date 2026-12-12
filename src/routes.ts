@@ -51,6 +51,12 @@ export const SEO: Record<string, RouteSeo> = {
     description:
       'Catering in Los Angeles runs $13 to $200 per guest, and the service style decides most of it. Per-guest prices by event type, a worked example for 100 guests, and the six things that move the price.',
   },
+  'film-set-catering': {
+    path: '/film-set-catering',
+    title: 'Film Set Catering in Los Angeles | Los Angeles Catering Experts',
+    description:
+      'What film and TV set catering costs in Los Angeles: per-meal ranges from a 2026 crew guide, all-in estimates by crew size, and the LA caterers who list production work.',
+  },
   about: {
     path: '/about',
     title: 'About Us | Los Angeles Catering Experts',
@@ -104,6 +110,13 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'catering-cost-los-angeles': 'catering-cost-los-angeles',
   'catering-cost-los-angeles.html': 'catering-cost-los-angeles',
   'catering-prices': 'catering-costs',
+  'film-set-catering': 'film-set-catering',
+  'film-set-catering.html': 'film-set-catering',
+  'film-catering': 'film-set-catering',
+  'film-catering.html': 'film-set-catering',
+  'film-production-catering': 'film-set-catering',
+  'production-catering': 'film-set-catering',
+  'crew-catering': 'film-set-catering',
   'how-much-does-catering-cost': 'catering-costs',
   about: 'about',
   'about.html': 'about',
@@ -140,6 +153,7 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO['catering-costs'],
   SEO['catering-cost-los-angeles'],
   SEO['taco-catering'],
+  SEO['film-set-catering'],
   SEO['list-your-business'],
   SEO.about,
   SEO.contact,

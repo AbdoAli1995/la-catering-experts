@@ -9,6 +9,7 @@ const VIEW_PATHS: Record<string, string> = {
   'taco-catering': '/taco-catering',
   companies: '/companies',
   'corporate-catering': '/corporate-catering',
+  'film-set-catering': '/film-set-catering',
   'catering-costs': '/catering-costs',
   'catering-cost-los-angeles': '/catering-cost/los-angeles',
   'list-your-business': '/list-your-business',
@@ -79,6 +80,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="text-gray-600 hover:text-amber-700 text-left"
                 >
                   Corporate Catering in Los Angeles
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getHref('film-set-catering')}
+                  onClick={(e) => handleLinkClick(e, 'film-set-catering')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
+                  Film Set Catering in Los Angeles
                 </a>
               </li>
               <li>

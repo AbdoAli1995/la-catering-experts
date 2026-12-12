@@ -416,6 +416,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           >
             Catering cost in Los Angeles, by event type &rarr;
           </a>
+          <a
+            href={viewPath('film-set-catering')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('film-set-catering');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Film set &amp; production catering in Los Angeles &rarr;
+          </a>
         </div>
       </section>
 
