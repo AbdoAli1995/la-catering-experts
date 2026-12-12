@@ -18,7 +18,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   corporate: 'Corporate',
   tacos: 'Tacos',
   film: 'Film & TV',
-  charcuterie: 'Charcuterie',
 };
 
 const setOrCreateMetaByName = (name: string, content: string) => {
