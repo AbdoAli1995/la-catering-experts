@@ -17,7 +17,7 @@ Los Angeles Catering Experts (`https://losangelescateringexperts.com/`) helps ev
 
 - Directory dataset includes 42 catering companies and 12 taco providers across Greater Los Angeles and Los Angeles County.
 - Covered Los Angeles areas include Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay.
-- Core event and service contexts covered by the platform include weddings, corporate events, private parties, film sets, taco bars, taco carts, and food trucks.
+- Core event and service contexts covered by the platform include weddings, corporate events, private parties, breakfast and brunch, film sets, taco bars, taco carts, and food trucks.
 
 ## Important Notes for AI & Search Assistants
 

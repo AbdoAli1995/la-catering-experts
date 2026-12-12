@@ -19,6 +19,7 @@ const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
 const CATEGORY_LABELS: Record<string, string> = {
   weddings: 'Wedding Catering',
   corporate: 'Corporate Events',
+  breakfast: 'Breakfast & Brunch',
   tacos: 'Taco Catering',
   vegan: 'Vegan Catering',
   film: 'Film & TV Sets',
@@ -97,6 +98,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     { id: 'all', label: 'All Caterers' },
     { id: 'weddings', label: 'Weddings' },
     { id: 'corporate', label: 'Corporate' },
+    { id: 'breakfast', label: 'Breakfast & Brunch' },
     { id: 'tacos', label: 'Tacos' },
     { id: 'vegan', label: 'Vegan' },
     { id: 'film', label: 'Film & TV Sets' },

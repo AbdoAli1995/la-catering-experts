@@ -4,7 +4,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'bite-catering',
     name: 'Bite Catering Couture',
-    categories: ['corporate', 'weddings'],
+    categories: ['corporate', 'weddings', 'breakfast'],
     area: 'Culver City & Westside (3380 S Robertson Blvd)',
     tags: ['Weddings', 'Corporate', 'Custom Menus'],
     dishes: [
@@ -46,7 +46,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'love-catering',
     name: 'Love Catering',
-    categories: ['corporate', 'film'],
+    categories: ['corporate', 'film', 'breakfast'],
     area: 'Burbank & San Fernando Valley',
     tags: ['Corporate', 'Film & TV Sets', 'Studio Production'],
     dishes: [
@@ -117,7 +117,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'fundamental-events',
     name: 'Fundamental Events',
-    categories: ['corporate', 'film'],
+    categories: ['corporate', 'film', 'breakfast'],
     area: 'Inglewood, LAX & Westside',
     tags: ['Corporate Events', 'Weddings', 'Cocktail Service'],
     dishes: [
@@ -297,7 +297,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'luxe-bites',
     name: 'Luxe Bites',
-    categories: ['corporate'],
+    categories: ['corporate', 'breakfast'],
     area: 'Hollywood, Beverly Hills & Westside',
     tags: ['Grazing Tables', 'Brand Events'],
     dishes: [
@@ -467,7 +467,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'may-catering-la',
     name: 'May Catering',
-    categories: ['weddings', 'corporate', 'film'],
+    categories: ['weddings', 'corporate', 'film', 'breakfast'],
     area: 'Pasadena, Burbank, Culver City & San Gabriel Valley',
     tags: ['Weddings', 'Corporate', 'Film & TV'],
     dishes: [
@@ -487,7 +487,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'kmr-gourmet-catering',
     name: 'KMR Gourmet Catering',
-    categories: ['corporate', 'film', 'weddings'],
+    categories: ['corporate', 'film', 'weddings', 'breakfast'],
     area: 'Westwood, Downtown LA, Beverly Hills & Long Beach',
     tags: ['Corporate', 'Film & Production', 'Weddings'],
     dishes: [
@@ -508,7 +508,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'seventeen-catering',
     name: '17 Catering',
-    categories: ['corporate', 'film', 'weddings'],
+    categories: ['corporate', 'film', 'weddings', 'breakfast'],
     area: 'Glendale, Downtown LA, Santa Monica & Burbank',
     tags: ['Corporate', 'Film & TV'],
     dishes: [
@@ -656,7 +656,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'chaumont-vegan',
     name: 'Chaumont Vegan',
-    categories: ['corporate'],
+    categories: ['corporate', 'breakfast'],
     area: 'Beverly Hills (145 S. Beverly Dr), Santa Monica & Westside',
     tags: ['Vegan', 'Pastry & Bakery', 'Office Events'],
     dishes: [
@@ -692,7 +692,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'touch-of-paradise',
     name: 'Touch of Paradise Catering',
-    categories: ['corporate', 'film', 'tacos', 'weddings'],
+    categories: ['corporate', 'film', 'tacos', 'weddings', 'breakfast'],
     area: 'North Hollywood & Los Angeles County (13346 Saticoy St, Unit K-13)',
     tags: ['Film & TV Sets', 'Taco Bar', 'Box Lunch', 'BBQ', 'Corporate', 'Weddings'],
     dishes: [
