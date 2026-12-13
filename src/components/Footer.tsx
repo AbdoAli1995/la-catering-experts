@@ -1,4 +1,5 @@
 import React from 'react';
+import { AREA_LINKS } from '../data/areaPages';
 
 interface FooterProps {
   onNavigate: (view: string) => void;
@@ -171,6 +172,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
             </ul>
           </div>
+        </div>
+
+        <div className="pt-6 border-t border-gray-100">
+          <h4 className="font-semibold text-gray-900 text-xs uppercase tracking-wider mb-3">Catering by area</h4>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            {AREA_LINKS.map((area) => (
+              <li key={area.id}>
+                <a
+                  href={area.path}
+                  onClick={(e) => handleLinkClick(e, area.id)}
+                  className="text-gray-600 hover:text-amber-700"
+                >
+                  Catering in {area.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">

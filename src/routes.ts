@@ -5,6 +5,8 @@
  * entry (src/entry-server.tsx), so the HTML written to disk and the tags the
  * client applies after hydration can never drift apart.
  */
+import { AREA_PAGES } from './data/areaPages';
+import { DIRECTORY_STATS } from './data/companiesDirectory';
 
 export const SITE = 'https://losangelescateringexperts.com';
 
@@ -29,9 +31,11 @@ export const SEO: Record<string, RouteSeo> = {
   },
   companies: {
     path: '/companies',
-    title: 'LA Catering Companies Directory | Los Angeles Catering Experts',
-    description:
-      'Browse Los Angeles caterers for weddings, corporate events, breakfast and brunch, tacos and film sets across Culver City, Beverly Hills, West Hollywood, Inglewood, Long Beach, and Greater LA.',
+    // Written for the query this page actually earns impressions on: people
+    // searching for catering companies in Los Angeles, not for a "directory".
+    // The count comes from the data so the description cannot go stale.
+    title: 'Catering Companies in Los Angeles | Los Angeles Catering Experts',
+    description: `The ${DIRECTORY_STATS.companies} catering companies in this Los Angeles directory, each with its area, dishes and published price, plus what catering costs in LA by service style.`,
   },
   'corporate-catering': {
     path: '/corporate-catering',
@@ -90,6 +94,15 @@ export const SEO: Record<string, RouteSeo> = {
     title: 'Do Not Sell or Share My Personal Information | Los Angeles Catering Experts',
     description: 'Opt-out of personal information sharing under CCPA/CPRA guidelines.',
   },
+  // One entry per area page, built from the page definitions in
+  // src/data/areaPages.ts so a new area cannot ship with a missing title or a
+  // duplicated path.
+  ...(Object.fromEntries(
+    AREA_PAGES.map((page) => [
+      page.id,
+      { path: page.path, title: page.title, description: page.description },
+    ])
+  ) as Record<string, RouteSeo>),
 };
 
 export const ROUTE_ALIASES: Record<string, string> = {
@@ -133,6 +146,17 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'terms.html': 'terms',
   'do-not-sell': 'do-not-sell',
   'do-not-sell.html': 'do-not-sell',
+  // Area pages: /catering/<area>, its .html variant, and the view key itself.
+  ...(Object.fromEntries(
+    AREA_PAGES.flatMap((page) => {
+      const key = page.path.replace(/^\/+/, '');
+      return [
+        [key, page.id],
+        [`${key}.html`, page.id],
+        [page.id, page.id],
+      ];
+    })
+  ) as Record<string, string>),
 };
 
 export const resolvePathname = (rawPathname: string): { view: string; cleanPath: string } => {
@@ -160,4 +184,5 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO.privacy,
   SEO.terms,
   SEO['do-not-sell'],
+  ...AREA_PAGES.map((page) => SEO[page.id]),
 ];

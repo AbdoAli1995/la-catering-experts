@@ -1,7 +1,14 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { CATERING_COMPANIES } from '../data/caterers';
+import { STYLE_BANDS } from '../data/cateringCosts';
+import {
+  COMPANIES_FAQ,
+  DIRECTORY_INTRO,
+  DIRECTORY_STATS,
+  READING_THE_LISTINGS,
+} from '../data/companiesDirectory';
 import { DishList, PriceTag } from '../components/VendorDetails';
-import { Search, MapPin, ExternalLink } from 'lucide-react';
+import { ArrowRight, Flame, Search, MapPin, ExternalLink, Users } from 'lucide-react';
 import { SEO } from '../routes';
 
 interface CompaniesPageProps {
@@ -10,8 +17,6 @@ interface CompaniesPageProps {
   searchQuery?: string;
   locationQuery?: string;
 }
-
-const SITE_URL = 'https://losangelescateringexperts.com/companies';
 
 /** Real URL for a view, from the route table the app already routes with. */
 const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
@@ -25,46 +30,22 @@ const CATEGORY_LABELS: Record<string, string> = {
   film: 'Film & TV Sets',
 };
 
-const setOrCreateMetaByName = (name: string, content: string) => {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute('name', name);
-    document.head.appendChild(el);
-  }
-  el.setAttribute('content', content);
-};
-
-const setOrCreateMetaByProperty = (property: string, content: string) => {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute('property', property);
-    document.head.appendChild(el);
-  }
-  el.setAttribute('content', content);
-};
-
-const setOrCreateCanonical = (href: string) => {
-  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!el) {
-    el = document.createElement('link');
-    el.setAttribute('rel', 'canonical');
-    document.head.appendChild(el);
-  }
-  el.setAttribute('href', href);
-};
-
 export const CompaniesPage: React.FC<CompaniesPageProps> = ({
   onNavigate,
   activeFilter = 'all',
   searchQuery = '',
   locationQuery = '',
 }) => {
+  // Title, description, canonical and robots are applied once per route by App
+  // (see applyRouteSeo in src/App.tsx), which reads them from src/routes.ts.
+  // This page used to rewrite them on mount with different wording, so the
+  // hydrated page and the prerendered HTML disagreed. It no longer touches them.
   const [filter, setFilter] = useState<string>(activeFilter);
   const [search, setSearch] = useState<string>(searchQuery);
   const [location, setLocation] = useState<string>(locationQuery);
 
+  // The homepage search bar and category chips hand their values in as props;
+  // these keep the page in step when that happens without a remount.
   useEffect(() => {
     setFilter(activeFilter);
   }, [activeFilter]);
@@ -77,31 +58,14 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     setLocation(locationQuery);
   }, [locationQuery]);
 
-  useEffect(() => {
-    const activeLabel = CATEGORY_LABELS[filter] || 'Catering Companies';
-    const nextTitle =
-      filter === 'all'
-        ? 'Los Angeles Catering Companies Directory | Weddings, Corporate & Events'
-        : `${activeLabel} in Los Angeles | Verified LA Caterers Directory`;
-    const nextDescription =
-      'Browse independent Los Angeles catering companies for weddings, corporate events, taco bars, and film production sets across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay.';
-
-    document.title = nextTitle;
-    setOrCreateMetaByName('description', nextDescription);
-    setOrCreateMetaByProperty('og:title', nextTitle);
-    setOrCreateMetaByProperty('og:description', nextDescription);
-    setOrCreateMetaByProperty('og:url', SITE_URL);
-    setOrCreateCanonical(SITE_URL);
-  }, [filter]);
-
   const filterTabs = [
-    { id: 'all', label: 'All Caterers' },
-    { id: 'weddings', label: 'Weddings' },
-    { id: 'corporate', label: 'Corporate' },
-    { id: 'breakfast', label: 'Breakfast & Brunch' },
-    { id: 'tacos', label: 'Tacos' },
-    { id: 'vegan', label: 'Vegan' },
-    { id: 'film', label: 'Film & TV Sets' },
+    { id: 'all', label: 'All Caterers', count: DIRECTORY_STATS.companies },
+    { id: 'weddings', label: 'Weddings', count: DIRECTORY_STATS.weddings },
+    { id: 'corporate', label: 'Corporate', count: DIRECTORY_STATS.corporate },
+    { id: 'breakfast', label: 'Breakfast & Brunch', count: DIRECTORY_STATS.breakfast },
+    { id: 'tacos', label: 'Tacos', count: DIRECTORY_STATS.tacos },
+    { id: 'vegan', label: 'Vegan', count: 0 },
+    { id: 'film', label: 'Film & TV Sets', count: DIRECTORY_STATS.film },
   ];
 
   const filteredCompanies = useMemo(() => {
@@ -119,8 +83,9 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
       if (loc && !company.area.toLowerCase().includes(loc)) {
         return false;
       }
- if (!q) return true;
-  const haystack = [
+
+      if (!q) return true;
+      const haystack = [
         company.name,
         company.area,
         company.description || '',
@@ -143,19 +108,46 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Hero */}
-      <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-xs text-center">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
-          Los Angeles Catering Companies Directory
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 mb-3">
+          <Users className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
+          {DIRECTORY_STATS.companies} caterers &middot; Los Angeles County
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+          Catering Companies in Los Angeles
         </h1>
-        <p className="text-sm sm:text-base text-gray-700 max-w-2xl mx-auto leading-relaxed mb-6">
-          Compare independent caterers for weddings, corporate events, live taco bars, and film production crews across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay.
-        </p>
+        <p className="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed mb-6">{DIRECTORY_INTRO}</p>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Companies listed</p>
+            <p className="text-lg font-extrabold text-gray-900">{DIRECTORY_STATS.companies}</p>
+            <p className="text-[11px] text-gray-600">all with a website</p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Corporate / weddings</p>
+            <p className="text-lg font-extrabold text-gray-900">
+              {DIRECTORY_STATS.corporate} / {DIRECTORY_STATS.weddings}
+            </p>
+            <p className="text-[11px] text-gray-600">companies listing each</p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Publish a price</p>
+            <p className="text-lg font-extrabold text-gray-900">{DIRECTORY_STATS.withPublishedPrice}</p>
+            <p className="text-[11px] text-gray-600">per-person figures, from {DIRECTORY_STATS.lowestPrice !== null ? `$${DIRECTORY_STATS.lowestPrice}` : '—'}</p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Taco carts</p>
+            <p className="text-lg font-extrabold text-gray-900">{DIRECTORY_STATS.tacoProviders}</p>
+            <p className="text-[11px] text-gray-600">listed on the taco page</p>
+          </div>
+        </div>
 
         {/* Filter buttons */}
         <div
           role="group"
           aria-label="Filter catering companies by category"
-          className="flex flex-wrap items-center justify-center gap-2 mb-6"
+          className="flex flex-wrap items-center gap-2 mb-4"
         >
           {filterTabs.map((tab) => {
             const isActive = filter === tab.id;
@@ -172,13 +164,14 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 }`}
               >
                 {tab.label}
+                {tab.count > 0 && <span className="ml-1 opacity-70">({tab.count})</span>}
               </button>
             );
           })}
         </div>
 
         {/* Search controls */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl text-left">
           <div className="relative">
             <label htmlFor="companies-search-input" className="sr-only">
               Search by caterer name or cuisine
@@ -210,14 +203,15 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         </div>
 
         <p className="text-xs text-gray-600 mt-4 italic">
-          Listings are independently compiled and not ranked by paid placement. Contact providers directly to confirm availability, menus, and permits.
+          Listings are independently compiled and not ranked by paid placement. Contact providers directly to confirm
+          availability, menus, and permits.
         </p>
       </div>
 
       {/* Results Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800">
-          Showing {filteredCompanies.length} Catering Compan{filteredCompanies.length === 1 ? 'y' : 'ies'}
+          {`Showing ${filteredCompanies.length} Catering ${filteredCompanies.length === 1 ? 'Company' : 'Companies'}`}
         </h2>
         {(search || location || filter !== 'all') && (
           <button
@@ -234,8 +228,6 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
       {filteredCompanies.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredCompanies.map((company) => {
-            const primaryCategory =
-              CATEGORY_LABELS[company.categories[0]] || 'Event Catering';
             const verifiedDishes = Array.isArray(
               (company as { signatureDishes?: string[] }).signatureDishes
             )
@@ -249,12 +241,19 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between scroll-mt-24"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200">
-                      {primaryCategory}
-                    </span>
+                  <div className="flex items-start justify-between gap-2 mb-2.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {company.categories.map((category) => (
+                        <span
+                          key={category}
+                          className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200"
+                        >
+                          {CATEGORY_LABELS[category] ?? category}
+                        </span>
+                      ))}
+                    </div>
                     {company.priceLevel && (
-                      <span className="text-xs font-bold text-gray-700 bg-gray-100 px-2 py-0.5 rounded-sm">
+                      <span className="shrink-0 text-xs font-bold text-gray-700 bg-gray-100 px-2 py-0.5 rounded-sm">
                         {company.priceLevel}
                       </span>
                     )}
@@ -344,9 +343,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         </div>
       ) : (
         <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-          <p className="text-gray-700 text-sm mb-4">
-            No caterers found matching the selected criteria.
-          </p>
+          <p className="text-gray-700 text-sm mb-4">No caterers found matching the selected criteria.</p>
           <button
             type="button"
             onClick={resetAllFilters}
@@ -357,34 +354,151 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         </div>
       )}
 
+      {/* What catering costs */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          What catering costs in Los Angeles, by service style
+        </h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          Most people arrive at a directory with a budget and no names. These are the planning ranges this site
+          publishes, compiled from named sources on the cost pages, and the service style is what moves the number more
+          than the guest count does.
+        </p>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-gray-200">
+                <th scope="col" className="py-2 pr-4 font-bold text-gray-900">
+                  Service style
+                </th>
+                <th scope="col" className="py-2 pr-4 font-bold text-gray-900 whitespace-nowrap">
+                  Per guest
+                </th>
+                <th scope="col" className="py-2 font-bold text-gray-900">
+                  What that buys
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {STYLE_BANDS.map((entry) => (
+                <tr key={entry.id} className="border-b border-gray-100 align-top">
+                  <td className="py-3 pr-4 font-semibold text-gray-900">{entry.style}</td>
+                  <td className="py-3 pr-4 whitespace-nowrap">
+                    <span className="inline-flex items-center rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-xs font-bold text-amber-950">
+                      {`$${entry.low} to $${entry.high}${entry.openEnded ? '+' : ''}`}
+                    </span>
+                  </td>
+                  <td className="py-3 text-gray-700 leading-relaxed">{entry.includes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-[11px] text-gray-500 mt-4 leading-relaxed">
+          Planning ranges, not quotes. They exclude tax, service charge and gratuity, and a real caterer will quote a
+          different number once they know your menu, venue and date.
+        </p>
+
+        <div className="flex flex-wrap gap-4 mt-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('calculator')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Estimate a total for your guest count
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('catering-costs')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Catering costs by style and headcount, with sources
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('catering-cost-los-angeles')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Per-guest prices by event type
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </section>
+
+      {/* How to read a listing */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">How to read a listing on this page</h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          Four fields decide whether a listing is worth a call, and each one means less than it looks like it means.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {READING_THE_LISTINGS.map((point) => (
+            <div key={point.question} className="rounded-xl border border-gray-200 bg-gray-50/60 p-5">
+              <h3 className="text-sm font-bold text-gray-900 mb-2">{point.question}</h3>
+              <p className="text-xs text-gray-700 leading-relaxed">{point.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Taco carts */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          Taco carts and food trucks are on a separate list
+        </h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-4 max-w-3xl">
+          {DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are listed on the taco catering page, with
+          the minimum guest count and starting price each one publishes. {DIRECTORY_STATS.tacos} of the companies above
+          also list taco work, so the two lists overlap rather than compete. If your event is a backyard party or a crew
+          lunch with a fixed headcount, the taco page is the shorter path.
+        </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('taco-catering')}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold transition cursor-pointer"
+        >
+          <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+          Taco catering in Los Angeles: {DIRECTORY_STATS.tacoProviders} operators
+        </button>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">
+          Catering companies in Los Angeles: questions
+        </h2>
+        <div className="space-y-5">
+          {COMPANIES_FAQ.map((entry) => (
+            <div key={entry.question} className="border-b border-gray-100 pb-5 last:border-0 last:pb-0">
+              <h3 className="text-sm font-bold text-gray-900 mb-2">{entry.question}</h3>
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{entry.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Local planning & navigation context */}
       <section className="bg-white rounded-2xl p-6 border border-gray-200 shadow-xs space-y-3">
-        <h2 className="text-base font-bold text-gray-900">
-          Planning Catering Across Greater Los Angeles
-        </h2>
+        <h2 className="text-base font-bold text-gray-900">Planning Catering Across Greater Los Angeles</h2>
         <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-          Listed companies cover events across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay, subject to each provider&apos;s service radius and date availability.
+          Listed companies cover events across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica,
+          Burbank, Glendale, Pasadena, Inglewood, Long Beach, East Los Angeles, Silver Lake, and the South Bay, subject to
+          each provider&apos;s service radius and date availability.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <a
-            href={viewPath('home')}
+            href={viewPath('calculator')}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('home');
+              onNavigate('calculator');
             }}
             className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             Use the Catering Cost Calculator &rarr;
-          </a>
-          <a
-            href={viewPath('catering-costs')}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('catering-costs');
-            }}
-            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
-          >
-            What catering costs in Los Angeles, by style and headcount &rarr;
           </a>
           <a
             href={viewPath('corporate-catering')}
@@ -407,16 +521,6 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
             Explore Taco Catering &amp; Portion Guide &rarr;
           </a>
           <a
-            href={viewPath('catering-cost-los-angeles')}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('catering-cost-los-angeles');
-            }}
-            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
-          >
-            Catering cost in Los Angeles, by event type &rarr;
-          </a>
-          <a
             href={viewPath('film-set-catering')}
             onClick={(e) => {
               e.preventDefault();
@@ -435,7 +539,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           Are you a licensed Los Angeles caterer or taco truck owner?
         </p>
         <p className="mb-3">
-          Submit your business details to connect with event hosts, corporate coordinators, and wedding planners across LA County.
+          Submit your business details to connect with event hosts, corporate coordinators, and wedding planners across
+          LA County.
         </p>
         <a
           href={viewPath('list-your-business')}

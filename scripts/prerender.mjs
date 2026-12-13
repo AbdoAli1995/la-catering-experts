@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, CATERING_COMPANIES, COMPANIES_FAQ } =
   await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
@@ -29,6 +29,17 @@ const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
  * a FAQPage built from its own data file, and its own breadcrumb trail.
  */
 const DIRECTORY_PAGES = {
+  // The full directory. This page carries the site's heaviest impressions, and
+  // until now it was the only listing page with no ItemList: it was typed as a
+  // plain WebPage while the smaller pages had CollectionPage + ItemList + FAQ.
+  '/companies': {
+    caterers: CATERING_COMPANIES,
+    faq: COMPANIES_FAQ,
+    listName: 'Catering companies listed in the Los Angeles directory',
+    listDescription:
+      'Catering companies compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
+    breadcrumb: [{ name: 'Catering companies in Los Angeles', path: '/companies' }],
+  },
   '/corporate-catering': {
     caterers: CORPORATE_CATERERS,
     faq: CORPORATE_FAQ,
@@ -48,6 +59,22 @@ const DIRECTORY_PAGES = {
       { name: 'Film set catering in Los Angeles', path: '/film-set-catering' },
     ],
   },
+  // Area pages under /catering/: the same CollectionPage + FAQPage +
+  // BreadcrumbList treatment, with the list generated from the directory
+  // listings whose own coverage line names the area.
+  ...Object.fromEntries(
+    AREA_PAGES.map((area) => [
+      area.path,
+      {
+        caterers: area.listings,
+        faq: area.faqResolved,
+        listName: `Caterers listed in the Los Angeles directory that name ${area.name} in their coverage`,
+        listDescription:
+          'Companies compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
+        breadcrumb: [{ name: `Catering in ${area.name}`, path: area.path }],
+      },
+    ])
+  ),
 };
 
 const escapeHtml = (value) =>

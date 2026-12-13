@@ -15,6 +15,8 @@ import { AddBusinessPage } from './pages/AddBusinessPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { DoNotSellPage } from './pages/DoNotSellPage';
+import { AreaCateringPage } from './pages/AreaCateringPage';
+import { AREA_PAGE_BY_ID } from './data/areaPages';
 import { SEO, SITE, resolvePathname } from './routes';
 
 const setMeta = (name: string, content: string) => {
@@ -175,6 +177,12 @@ export function App({ initialPath }: AppProps = {}) {
         {currentView === 'terms' && <TermsPage onNavigate={navigateTo} />}
 
         {currentView === 'do-not-sell' && <DoNotSellPage onNavigate={navigateTo} />}
+
+        {/* Area pages under /catering/. One definition in src/data/areaPages.ts
+            is all a new area needs; this block picks it up automatically. */}
+        {AREA_PAGE_BY_ID[currentView] && (
+          <AreaCateringPage area={AREA_PAGE_BY_ID[currentView]} onNavigate={navigateTo} />
+        )}
       </main>
 
       <Footer onNavigate={navigateTo} />
