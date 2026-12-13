@@ -1,12 +1,7 @@
 User-agent: *
 Allow: /
 
-# Explicitly allow AI crawlers and search agents to index the website
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: Google-Extended
-User-agent: ClaudeBot
-User-agent: PerplexityBot
-Allow: /
+# AI training crawlers are blocked by the Cloudflare-managed rules above.
+# Search engines and user-requested AI fetchers stay allowed.
 
 Sitemap: https://losangelescateringexperts.com/sitemap.xml
