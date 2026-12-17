@@ -4,3 +4,6 @@
 /companies.html /companies 301
 /taco-catering-los-angeles /taco-catering 301
 /taco-catering-los-angeles.html /taco-catering 301
+# Malformed absolute URLs crawled as paths (/https://host, /http://host).
+# Splat rules must come after all static rules in _redirects.
+/http*  /  301
