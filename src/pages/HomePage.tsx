@@ -277,6 +277,18 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="p-4 bg-gray-50 rounded-xl">
                 <h3 className="font-semibold text-gray-900 text-sm mb-1">
+                  How do I get a catering quote in Los Angeles?
+                </h3>
+                <p className="text-xs text-gray-700 leading-relaxed">
+                  Pick two or three caterers from the directory and send each of them the same five things: the date and serving
+                  time, the venue name and full address, the headcount with your guarantee deadline, the service style you want,
+                  and your dietary counts and budget. Ask for per-guest price, staffing, service charge and gratuity as separate
+                  lines so the quotes can be compared.
+                </p>
+              </div>
+
+              <div className="p-4 bg-gray-50 rounded-xl">
+                <h3 className="font-semibold text-gray-900 text-sm mb-1">
                   Do you provide the food or catering directly?
                 </h3>
                 <p className="text-xs text-gray-700 leading-relaxed">
@@ -292,6 +304,41 @@ export const HomePage: React.FC<HomePageProps> = ({
                   Confirm per-person pricing, minimum guest counts, staffing fees, rental dinnerware, travel or parking fees, deposit and cancellation terms, and dietary or allergy accommodations.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-6 pt-6 border-t border-gray-100">
+              <h2 className="text-xl font-bold text-gray-900 mb-3">Getting a Catering Quote in Los Angeles</h2>
+              <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                The calculator gives you a planning number. A caterer&rsquo;s quote is a different document, and it comes back more
+                accurate the more you put in the first message. Send these five things to every caterer you shortlist:
+              </p>
+              <ul className="space-y-2.5 text-sm text-gray-700 mb-3">
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gray-900 shrink-0">&bull; Date and serving time:</span>
+                  <span>A Saturday in June is a different price from a Tuesday in February, and the serving window sets the staffing.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gray-900 shrink-0">&bull; Venue name and full address:</span>
+                  <span>The address sets the travel fee, and the venue sets the loading access and what cooking is allowed indoors.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gray-900 shrink-0">&bull; Headcount and guarantee deadline:</span>
+                  <span>Most contracts charge for the guaranteed number whether or not everyone attends, so ask for a small overage instead of inflating it.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gray-900 shrink-0">&bull; Service style:</span>
+                  <span>Drop-off, buffet, a live taco cart, or plated with servers. Each one is priced on a different basis.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-gray-900 shrink-0">&bull; Dietary counts and your budget per person:</span>
+                  <span>Vegetarian and vegan counts, allergies, and the number you are actually working to.</span>
+                </li>
+              </ul>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Then ask each caterer for the same four lines back, per-guest price, staffing, service charge and gratuity, so the
+                quotes can be compared on equal terms. Two quotes that look $30 apart per head are often the same price once only
+                one of them includes the last two.
+              </p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

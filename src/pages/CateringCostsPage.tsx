@@ -401,6 +401,44 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
         </p>
       </section>
 
+      {/* From brackets to a written quote */}
+      <section className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">From these brackets to a written quote</h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-3">
+          A bracket is what a style of catering costs. A quote is what one caterer will charge you on one date. Send every
+          caterer on your shortlist the same five things: the date and serving time, the venue name and full address, the
+          headcount with your guarantee deadline, the service style you want, and your dietary counts and budget. Ask for the
+          same four lines back, per-guest price, staffing, service charge and gratuity, so two quotes can be compared on equal
+          terms instead of one being $30 per head cheaper by leaving two of them out.
+        </p>
+        <p className="text-sm text-gray-700 leading-relaxed">
+          For a conference or convention, the venue&rsquo;s rules on open flame and its dock schedule decide the format before the
+          menu does. See{' '}
+          <a
+            href={viewPath('taco-catering')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('taco-catering');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            taco catering for conventions and conferences
+          </a>
+          , and pick the caterers themselves from the{' '}
+          <a
+            href={viewPath('companies')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('companies');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            Los Angeles catering directory
+          </a>
+          .
+        </p>
+      </section>
+
       {/* Next steps */}
       <section className="bg-gray-900 rounded-2xl p-6 sm:p-8 text-white">
         <h2 className="text-lg sm:text-xl font-bold mb-2">Next step</h2>
