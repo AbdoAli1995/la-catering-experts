@@ -409,38 +409,49 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             different from a party. The corporate catering guide covers drop-off versus full service, what the extra
             charges are, and the questions to ask before booking.
           </p>
-          <button
-            onClick={() => onNavigate('catering-costs')}
-            className="text-xs font-bold text-amber-800 hover:underline"
-          >
-            What taco catering costs per guest &rarr;
-          </button>
-          <button
-            onClick={() => onNavigate('corporate-catering')}
-            className="text-xs font-bold text-amber-800 hover:underline"
-          >
-            Corporate catering in Los Angeles &rarr;
-          </button>
-          <a
-            href={(SEO['catering-cost-los-angeles'] ?? SEO.calculator).path}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('catering-cost-los-angeles');
-            }}
-            className="inline-block text-xs font-bold text-amber-800 hover:underline"
-          >
-            Catering cost in Los Angeles, by event type &rarr;
-          </a>
-          <a
-            href={(SEO['film-set-catering'] ?? SEO.calculator).path}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('film-set-catering');
-            }}
-            className="inline-block text-xs font-bold text-amber-800 hover:underline"
-          >
-            Film set and production catering in Los Angeles &rarr;
-          </a>
+          {/* Real links, and spaced: these four used to run together on one line. */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href={(SEO['catering-costs'] ?? SEO.calculator).path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('catering-costs');
+              }}
+              className="text-xs font-bold text-amber-800 hover:underline"
+            >
+              What taco catering costs per guest &rarr;
+            </a>
+            <a
+              href={(SEO['corporate-catering'] ?? SEO.calculator).path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('corporate-catering');
+              }}
+              className="text-xs font-bold text-amber-800 hover:underline"
+            >
+              Corporate catering in Los Angeles &rarr;
+            </a>
+            <a
+              href={(SEO['catering-cost-los-angeles'] ?? SEO.calculator).path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('catering-cost-los-angeles');
+              }}
+              className="text-xs font-bold text-amber-800 hover:underline"
+            >
+              Catering cost in Los Angeles, by event type &rarr;
+            </a>
+            <a
+              href={(SEO['film-set-catering'] ?? SEO.calculator).path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('film-set-catering');
+              }}
+              className="text-xs font-bold text-amber-800 hover:underline"
+            >
+              Film set and production catering in Los Angeles &rarr;
+            </a>
+          </div>
         </div>
 
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
