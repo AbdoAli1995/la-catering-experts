@@ -491,6 +491,17 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
             <Film className="w-4 h-4" aria-hidden="true" />
             Film set &amp; production catering in Los Angeles
           </a>
+          <a
+            href={SEO['taco-catering'].path}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('taco-catering');
+            }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold transition cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Taco catering for conventions &amp; conferences
+          </a>
         </div>
       </section>
     </div>

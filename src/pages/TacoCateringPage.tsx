@@ -316,6 +316,84 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
           </p>
         </div>
 
+        <div id="conventions" className="pt-4 border-t border-gray-100">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Taco Catering for Conventions and Conferences in Los Angeles
+          </h2>
+          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            Convention and conference catering is a throughput problem before it is a menu problem. A plated lunch for 400
+            delegates needs 60 to 90 minutes and a room nobody is using in between. A taco cart can serve the same 400 inside
+            a 45-minute break, in the hallway outside the session room, if the setup is right. Three things decide whether it
+            works in an LA venue.
+          </p>
+          <ul className="space-y-2.5 text-sm text-gray-700 mb-3">
+            <li className="flex items-start gap-2">
+              <span className="font-bold text-gray-900 shrink-0">&bull; Open flame and propane:</span>
+              <span>
+                Many Los Angeles convention centers and hotel ballrooms forbid open flame and propane indoors. Ask the venue
+                for its cooking rules before you pick a cart. Propaneless and self-contained carts exist for exactly this, and
+                a caterer who cannot work without a flame needs an outdoor dock or a different format.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="font-bold text-gray-900 shrink-0">&bull; Service flow:</span>
+              <span>
+                One line serves roughly 300 guests an hour. For a delegate lunch over 500, ask for two or three stations, or
+                tableside service that brings the food to the table so nobody queues between sessions.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="font-bold text-gray-900 shrink-0">&bull; Loading and access:</span>
+              <span>
+                Convention venues schedule the freight dock and the service elevator, and they charge for the window whether
+                you use it or not. Confirm the load-in time, how long hot food can hold, and where the cart is allowed to park.
+              </span>
+            </li>
+          </ul>
+          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            What it costs: a taco bar runs $13 to $25 per person in Los Angeles on the published brackets behind this guide,
+            before tax, service charge and gratuity. A 500-delegate lunch works out to $6,500 to $12,500 of food, plus staffing
+            and the venue&rsquo;s service charge. The full breakdown is on the catering costs page.
+          </p>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            What to send a convention caterer: the date and session times, the delegate count with the guarantee deadline, the
+            venue name and dock access, whether the venue requires a certificate of insurance, and dietary counts. Most staffed
+            events need two to four weeks&rsquo; notice, and a multi-day conference needs more.
+          </p>
+          <h3 className="text-base font-bold text-gray-900 mt-5 mb-2">
+            Convention and conference taco catering questions
+          </h3>
+          <div className="space-y-3">
+            <div className="p-4 bg-gray-50 rounded-xl">
+              <h4 className="font-semibold text-gray-900 text-sm mb-1">
+                Can you serve taco catering inside a convention center or hotel ballroom?
+              </h4>
+              <p className="text-xs text-gray-700 leading-relaxed">
+                It depends on the venue&rsquo;s rules on open flame, not on the caterer. Ask the venue for its cooking policy and
+                its list of approved caterers first, then ask the caterer whether the cart runs without propane.
+              </p>
+            </div>
+            <div className="p-4 bg-gray-50 rounded-xl">
+              <h4 className="font-semibold text-gray-900 text-sm mb-1">
+                How much is taco catering for a 500-person conference?
+              </h4>
+              <p className="text-xs text-gray-700 leading-relaxed">
+                Between $13 and $25 per person on the published Los Angeles brackets, so roughly $6,500 to $12,500 before tax,
+                service charge and gratuity. Staffing, the venue&rsquo;s service charge and rentals sit on top.
+              </p>
+            </div>
+            <div className="p-4 bg-gray-50 rounded-xl">
+              <h4 className="font-semibold text-gray-900 text-sm mb-1">
+                How long does it take to serve tacos to 500 people?
+              </h4>
+              <p className="text-xs text-gray-700 leading-relaxed">
+                About an hour on a single line. For a 45-minute break that means two or three stations, or tableside service,
+                planned into the run sheet before the day rather than discovered on it.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="pt-4 border-t border-gray-100">
           <h3 className="text-lg font-bold text-gray-900 mb-2">Areas Served Across LA County</h3>
           <p className="text-sm text-gray-600 leading-relaxed">

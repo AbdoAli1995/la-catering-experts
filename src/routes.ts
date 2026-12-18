@@ -20,14 +20,18 @@ export const SEO: Record<string, RouteSeo> = {
   calculator: {
     path: '/',
     title: 'LA Catering Cost Calculator | Los Angeles Catering Experts',
+    // "quote" was overpromising: the estimator is a planning estimate, and the
+    // page itself says so. Both terms now appear, each where it belongs.
     description:
-      'Get an instant catering quote for your Los Angeles event. Weddings, corporate events, private parties and taco bars across Downtown LA, Beverly Hills, Santa Monica, and Pasadena.',
+      'Get an instant catering estimate for your Los Angeles event, and see what a formal quote has to include. Weddings, corporate events and taco bars across LA.',
   },
   'taco-catering': {
     path: '/taco-catering',
-    title: 'Taco Catering in Los Angeles | Los Angeles Catering Experts',
+    // Written for the two queries this page already earns impressions on:
+    // convention and conference taco catering, plus the plain local term.
+    title: 'Taco Catering in Los Angeles | Conventions & Conferences',
     description:
-      'Compare taco carts, food trucks and taco bar catering services across Downtown LA, East Los Angeles, Silver Lake, West Hollywood, Burbank, Glendale, Pasadena, and the South Bay.',
+      'Taco catering for LA conventions, conferences, weddings and office events. Compare taco carts, trucks and taco bars across Los Angeles, Pasadena and the South Bay.',
   },
   companies: {
     path: '/companies',
