@@ -94,8 +94,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-12">
       {/* Hero Section */}
-      <section className="relative bg-linear-to-b from-amber-500/10 via-amber-500/5 to-transparent pt-12 pb-16 px-4 sm:px-6 lg:px-8 border-b border-gray-200">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative bg-linear-to-b from-amber-500/10 via-amber-500/5 to-transparent pt-10 pb-0 px-4 sm:px-6 lg:px-8 border-b border-gray-200 overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center pb-8 sm:pb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 mb-4">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
             Independent Greater LA Catering Guide &amp; Estimator
@@ -104,7 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
             Los Angeles Catering Cost Calculator
           </h1>
-          <p className="text-base sm:text-lg text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-700 mb-6 max-w-2xl mx-auto leading-relaxed">
             Estimate what catering costs per guest for your headcount, then search the directory of independent caterers, private chefs and taco bars across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach and the South Bay.
           </p>
 
@@ -113,6 +113,27 @@ export const HomePage: React.FC<HomePageProps> = ({
             onFilterClick={handleFilterClick}
           />
         </div>
+
+        {/*
+          One photograph, two crops. The phone crop is a tighter band of the same
+          table so the spread still reads at 390px; the desktop crop is wider. Both
+          are the same picture, loaded eagerly because this is the first thing on
+          the page, and the aspect ratio is fixed in CSS so nothing shifts as it
+          loads. Photo: Pexels #25916392, Jonathan Borba, Pexels License.
+        */}
+        <picture className="block -mx-4 sm:-mx-6 lg:-mx-8">
+          <source media="(max-width: 639px)" srcSet="/images/hero-table-780.jpg" />
+          <img
+            src="/images/hero-table-2400.jpg"
+            alt="Overhead view of a long catering spread on a wooden table: sliced cured meats, cheese cubes, bread rolls, olives, strawberries, grapes and, in the middle, a glass bowl of shaved cheese and radish."
+            width={2400}
+            height={675}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="block w-full h-auto object-cover object-center aspect-[2.6/1] sm:aspect-[3.56/1] max-h-[380px]"
+          />
+        </picture>
       </section>
 
       {/* Main Estimator Section */}
