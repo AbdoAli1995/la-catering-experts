@@ -57,7 +57,7 @@ export const DoNotSellPage: React.FC<DoNotSellPageProps> = ({ onNavigate }) => {
             Do Not Sell or Share My Personal Information
           </h1>
           <p className="text-sm text-gray-600 leading-relaxed">
-            California residents can opt out of the sale or sharing of their personal information, and can ask to access, correct, or delete it. Fill in the form and we will respond to your request within 30 days. See our{' '}
+            California residents can opt out of the sale or sharing of their personal information, and can ask to access, correct, or delete it. Fill in the form and we will respond to your request within 45 days. See our{' '}
             <button onClick={() => onNavigate('privacy')} className="text-amber-700 underline font-medium">
               Privacy Policy
             </button>{' '}
@@ -147,7 +147,7 @@ export const DoNotSellPage: React.FC<DoNotSellPageProps> = ({ onNavigate }) => {
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
             <h3 className="text-lg font-bold text-gray-900 mb-1">Request Recorded</h3>
             <p className="text-xs text-gray-600 mb-6 max-w-md mx-auto">
-              Your CCPA request ({request}) for <strong>{email}</strong> was sent to Los Angeles Catering Experts, and a reply goes to that address. We respond to privacy requests within 30 days.
+              Your CCPA request ({request}) for <strong>{email}</strong> was sent to Los Angeles Catering Experts, and a reply goes to that address. We respond to privacy requests within 45 days.
             </p>
             <button
               onClick={() => onNavigate('calculator')}

@@ -19,66 +19,104 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         <header className="border-b border-gray-100 pb-6 mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gray-100 text-gray-800 mb-2">
             <Shield className="w-3.5 h-3.5 text-amber-600" />
-            Compliance & Privacy
+            Compliance &amp; Privacy
           </div>
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-1">
             Privacy Policy
           </h1>
-          <p className="text-xs text-gray-500">Effective Date: October 31, 2026</p>
+          <p className="text-xs text-gray-500">Effective Date: December 19, 2026</p>
         </header>
 
         <p>
           At <strong>Los Angeles Catering Experts</strong> (accessible from https://losangelescateringexperts.com),
-          one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Los Angeles Catering Experts and how we use it.
+          one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information
+          the site collects and how it is used.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
           1. Information We Collect
         </h2>
         <p>
-          We do not require users to create accounts or submit personal information to browse our site, use our catering calculator, explore event menus, or view catering directory listings. However, like most websites, we automatically collect certain non-personally identifiable information through server logs and analytics tools, such as IP addresses, browser types, Internet Service Providers (ISP), date/time stamps, and referring pages.
+          You do not need an account to browse the site, use the catering calculator, or read the directory
+          listings. Our hosting provider, Cloudflare, records a standard server log for each request: IP address,
+          browser type, the page requested, the date and time, and the referring page. We do not run a
+          third-party analytics service, and we do not build a profile of individual visitors.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
-          2. Cookies and Web Beacons
+          2. Cookies and Local Storage
         </h2>
         <p>
-          Los Angeles Catering Experts uses 'cookies' to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.
+          This site sets no analytics or advertising cookies today. It stores one item in your browser: your
+          answer to the cookie banner, so that we do not ask you again. That answer is kept in your browser, not
+          on our server. You can clear it at any time by clearing your browser data. If we add analytics or
+          advertising later, this section will name the provider and you will be asked again.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
-          3. Third-Party Advertising & Cookie Management
+          3. Third-Party Advertising
         </h2>
         <p>
-          Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on Los Angeles Catering Experts. They automatically receive your IP address when this occurs.
+          We do not run third-party advertising today. If we add Google AdSense, Google and its partners will use
+          cookies to serve ads based on your visits to this and other websites. You will be able to opt out of
+          personalised advertising in Google&rsquo;s Ads Settings, and this section will link to it before any ads
+          appear.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
-          4. CCPA Privacy Rights (Do Not Sell My Personal Information)
+          4. Information You Send Us
         </h2>
         <p>
-          Under the CCPA, California consumers have the right to request that a business disclose the categories and specific pieces of personal data collected, or request that a business delete or not sell their personal data. If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please visit our{' '}
+          The estimate form, the contact form, the listing request form and the privacy request form send what you
+          type to Web3Forms, a form-delivery service, which emails it to{' '}
+          <a href="mailto:contact@losangelescateringexperts.com" className="text-amber-700 underline font-medium">
+            contact@losangelescateringexperts.com
+          </a>
+          . That is the only personal information this site collects: the details you choose to type. We use it to
+          reply to you and to prepare the estimate you asked for. We do not sell it, we do not use it for
+          advertising, and we do not add you to a mailing list. You can ask us to delete it at any time through
+          the Do Not Sell or Share My Personal Information page.
+        </p>
+
+        <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
+          5. CCPA Privacy Rights (Do Not Sell My Personal Information)
+        </h2>
+        <p>
+          Under the California Consumer Privacy Act, California consumers have the right to ask a business to
+          disclose the categories and specific pieces of personal data it has collected, to delete it, and to stop
+          selling or sharing it. We do not sell personal information. To make a request, use the{' '}
           <button
             onClick={() => onNavigate('do-not-sell')}
             className="text-amber-700 underline font-semibold"
           >
-            Do Not Sell My Personal Information page
+            Do Not Sell or Share My Personal Information page
           </button>
-          .
+          . We respond within 45 days.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
-          5. GDPR Data Protection Rights
+          6. GDPR Data Protection Rights
         </h2>
         <p>
-          Every user is entitled to access, rectification, erasure, restrict processing, and data portability rights in accordance with global data regulations.
+          If you are in the European Economic Area or the United Kingdom, you have the right to access the
+          personal data we hold about you, to have it corrected, to have it erased, to restrict how it is
+          processed, to object to processing, and to receive it in a portable format. The site is aimed at people
+          planning events in Los Angeles, and the only personal data it holds is what you type into a form. To
+          exercise any of these rights, use the{' '}
+          <button
+            onClick={() => onNavigate('do-not-sell')}
+            className="text-amber-700 underline font-semibold"
+          >
+            Do Not Sell or Share My Personal Information page
+          </button>
+          , or email us, and we respond within 45 days.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
-          6. Contact Us
+          7. Contact Us
         </h2>
         <p>
-          If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at{' '}
+          If you have questions about this Privacy Policy, or want to know what we hold about you, email{' '}
           <a href="mailto:contact@losangelescateringexperts.com" className="text-amber-700 underline font-medium">
             contact@losangelescateringexperts.com
           </a>
