@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ALL_COMPANIES } from '../data/caterers';
+import { tagLabel } from '../data/tagLabels';
 import { PriceTag } from '../components/VendorDetails';
 import { FILM_GROUPS_WITH_CATERERS } from '../data/filmCaterers';
 import {
@@ -495,7 +496,7 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
                             key={tag}
                             className="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-amber-50 text-amber-950 border border-amber-200/80"
                           >
-                            {tag}
+                            {tagLabel(tag)}
                           </span>
                         ))}
                       </div>

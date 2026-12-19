@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Calculator, ExternalLink, Flame, MapPin, Tag, Users } from 'lucide-react';
 import { DishList, PriceTag } from '../components/VendorDetails';
 import { AREA_PAGES, type AreaPage } from '../data/areaPages';
+import { tagLabel } from '../data/tagLabels';
 import { SEO } from '../routes';
 
 interface AreaCateringPageProps {
@@ -180,7 +181,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
                       key={tag}
                       className="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-amber-50 text-amber-950 border border-amber-200/80"
                     >
-                      {tag}
+                      {tagLabel(tag)}
                     </span>
                   ))}
                 </div>

@@ -11,6 +11,7 @@ import { DishList, PriceTag } from '../components/VendorDetails';
 import { CompanyPhotoFigure } from '../components/CompanyPhoto';
 import { photoFor } from '../data/companyPhotos';
 import { CATEGORY_LABELS, companyPath } from '../data/companyPages';
+import { tagLabel } from '../data/tagLabels';
 import { ArrowRight, Flame, Search, MapPin, ExternalLink, Users } from 'lucide-react';
 import { SEO } from '../routes';
 
@@ -84,6 +85,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         company.area,
         company.description || '',
         ...company.tags,
+        ...company.tags.map(tagLabel),
         ...company.categories,
       ]
         .join(' ')
@@ -300,7 +302,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                         key={tag}
                         className="px-2 py-0.5 rounded-sm text-xs font-medium bg-amber-50 text-amber-950 border border-amber-200/80"
                       >
-                        {tag}
+                        {tagLabel(tag)}
                       </span>
                     ))}
                   </div>

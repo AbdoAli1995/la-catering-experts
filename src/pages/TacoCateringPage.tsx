@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { TACO_PROVIDERS } from '../data/caterers';
+import { tagLabel } from '../data/tagLabels';
 import { DishList, PriceTag } from '../components/VendorDetails';
 import type { TacoProvider } from '../types';
 import { Search, Flame, Truck, Utensils, MapPin, ExternalLink } from 'lucide-react';
@@ -20,15 +21,17 @@ const SERVICE_TYPES = [
 type ServiceId = (typeof SERVICE_TYPES)[number]['id'];
 
 // التخصص: ماذا يقدّم المزود
+// التسميات تأتي من مصدر واحد مشترك مع بقية الصفحات، حتى لا يظهر الوسم
+// بصيغتين مختلفتين في مكانين
 const SPECIALTIES = [
-  { id: 'birria', label: 'Birria & Quesabirria' },
-  { id: 'al-pastor', label: 'Al Pastor & Trompo' },
-  { id: 'carne-asada-carnitas', label: 'Carne Asada & Carnitas' },
-  { id: 'seafood-baja', label: 'Seafood & Baja' },
-  { id: 'vegan', label: 'Vegan & Vegetarian' },
-  { id: 'breakfast', label: 'Breakfast Tacos' },
-  { id: 'gourmet-fusion', label: 'Gourmet & Fusion' },
-];
+  'birria',
+  'al-pastor',
+  'carne-asada-carnitas',
+  'seafood-baja',
+  'vegan',
+  'breakfast',
+  'gourmet-fusion',
+].map((id) => ({ id, label: tagLabel(id) }));
 
 // لا يظهر زر تخصص إلا إذا ضم هذا العدد من المزودين على الأقل
 const MIN_PROVIDERS_FOR_CHIP = 3;

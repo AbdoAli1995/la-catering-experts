@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ALL_COMPANIES } from '../data/caterers';
+import { tagLabel } from '../data/tagLabels';
 import { CORPORATE_CATERERS } from '../data/corporateCaterers';
 import { SEO } from '../routes';
 import type { CateringCompany } from '../types';
@@ -377,7 +378,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
                       key={tag}
                       className="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-amber-50 text-amber-950 border border-amber-200/80"
                     >
-                      {tag}
+                      {tagLabel(tag)}
                     </span>
                   ))}
                 </div>

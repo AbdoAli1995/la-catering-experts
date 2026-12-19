@@ -3,6 +3,7 @@ import { DualSearchBar } from '../components/DualSearchBar';
 import { CostEstimator } from '../components/CostEstimator';
 import { TacoCalculator } from '../components/TacoCalculator';
 import { ALL_COMPANIES } from '../data/caterers';
+import { tagLabel } from '../data/tagLabels';
 import { HelpCircle, DollarSign, ChevronRight, ShieldCheck, MapPin, ExternalLink } from 'lucide-react';
 import { SEO } from '../routes';
 
@@ -190,7 +191,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         key={tag}
                         className="px-2 py-0.5 rounded-sm text-xs font-medium bg-amber-50 text-amber-950 border border-amber-200/70"
                       >
-                        {tag}
+                        {tagLabel(tag)}
                       </span>
                     ))}
                   </div>
