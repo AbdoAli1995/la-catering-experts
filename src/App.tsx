@@ -133,7 +133,7 @@ export function App({ initialPath }: AppProps = {}) {
         onNavigate={navigateTo}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {currentView === 'calculator' && (
           <HomePage
             onNavigate={navigateTo}

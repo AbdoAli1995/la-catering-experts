@@ -30,7 +30,7 @@ export const SEO: Record<string, RouteSeo> = {
     path: '/taco-catering',
     // Written for the two queries this page already earns impressions on:
     // convention and conference taco catering, plus the plain local term.
-    title: 'Taco Catering in Los Angeles | Conventions & Conferences',
+    title: 'Taco Catering in Los Angeles | Carts, Trucks & Taco Bars',
     description:
       'Taco catering for LA conventions, conferences, weddings and office events. Compare taco carts, trucks and taco bars across Los Angeles, Pasadena and the South Bay.',
   },

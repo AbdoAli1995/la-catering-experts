@@ -59,9 +59,15 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
 
   // Rates
   const baseFoodTotal = rate * guests;
-  const staffEstimate = includeStaff ? Math.max(1, Math.ceil(guests / 35)) * 250 : 0;
-  const barEstimate = includeBar ? guests * 12 : 0;
-  const rentalsEstimate = includeRentals ? guests * 8 : 0;
+  // What each enhancement costs at this guest count, whether or not it is switched on.
+  // The label shows the price so an unchecked box never reads as "free"; only the
+  // checked ones are added to the total.
+  const staffPrice = Math.max(1, Math.ceil(guests / 35)) * 250;
+  const barPrice = guests * 12;
+  const rentalsPrice = guests * 8;
+  const staffEstimate = includeStaff ? staffPrice : 0;
+  const barEstimate = includeBar ? barPrice : 0;
+  const rentalsEstimate = includeRentals ? rentalsPrice : 0;
   const grandTotal = baseFoodTotal + staffEstimate + barEstimate + rentalsEstimate;
 
   const handleEventTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -196,7 +202,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
                 onChange={(e) => setIncludeStaff(e.target.checked)}
                 className="mr-2 accent-amber-600"
               />
-              <span>Waitstaff (+${staffEstimate})</span>
+              <span>Waitstaff (+${staffPrice})</span>
             </label>
             <label className={`flex items-center p-2 rounded-lg border text-xs cursor-pointer transition ${includeBar ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
               <input
@@ -205,7 +211,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
                 onChange={(e) => setIncludeBar(e.target.checked)}
                 className="mr-2 accent-amber-600"
               />
-              <span>Bar Setup (+${barEstimate})</span>
+              <span>Bar Setup (+${barPrice})</span>
             </label>
             <label className={`flex items-center p-2 rounded-lg border text-xs cursor-pointer transition ${includeRentals ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
               <input
@@ -214,7 +220,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
                 onChange={(e) => setIncludeRentals(e.target.checked)}
                 className="mr-2 accent-amber-600"
               />
-              <span>Rentals (+${rentalsEstimate})</span>
+              <span>Rentals (+${rentalsPrice})</span>
             </label>
           </div>
         </div>

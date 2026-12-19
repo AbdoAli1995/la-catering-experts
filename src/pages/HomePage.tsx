@@ -236,17 +236,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               The calculator above uses planning benchmarks by event type so you can budget before requesting formal quotes.
             </p>
             <ul className="space-y-2.5 text-sm text-gray-700">
-              <li className="flex items-start gap-2">
+              <li className="flex items-start gap-2 min-w-0">
                 <span className="font-bold text-gray-900 shrink-0">&bull; Guest count:</span>
-                <span>Larger groups often adjust the per-person structure, and many caterers set minimum guest thresholds.</span>
+                <span className="flex-1 min-w-0">Larger groups often adjust the per-person structure, and many caterers set minimum guest thresholds.</span>
               </li>
-              <li className="flex items-start gap-2">
+              <li className="flex items-start gap-2 min-w-0">
                 <span className="font-bold text-gray-900 shrink-0">&bull; Menu &amp; service style:</span>
-                <span>Drop-off food trays differ substantially from live taco bars, interactive stations, or multi-course plated dinners with servers.</span>
+                <span className="flex-1 min-w-0">Drop-off food trays differ substantially from live taco bars, interactive stations, or multi-course plated dinners with servers.</span>
               </li>
-              <li className="flex items-start gap-2">
+              <li className="flex items-start gap-2 min-w-0">
                 <span className="font-bold text-gray-900 shrink-0">&bull; Los Angeles logistics:</span>
-                <span>Venue kitchen facilities, bar permits, travel across Greater LA corridors, and setup or breakdown fees affect final totals.</span>
+                <span className="flex-1 min-w-0">Venue kitchen facilities, bar permits, travel across Greater LA corridors, and setup or breakdown fees affect final totals.</span>
               </li>
             </ul>
           </div>
@@ -313,23 +313,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                 accurate the more you put in the first message. Send these five things to every caterer you shortlist:
               </p>
               <ul className="space-y-2.5 text-sm text-gray-700 mb-3">
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Date and serving time:</span>
                   <span>A Saturday in June is a different price from a Tuesday in February, and the serving window sets the staffing.</span>
                 </li>
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Venue name and full address:</span>
                   <span>The address sets the travel fee, and the venue sets the loading access and what cooking is allowed indoors.</span>
                 </li>
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Headcount and guarantee deadline:</span>
                   <span>Most contracts charge for the guaranteed number whether or not everyone attends, so ask for a small overage instead of inflating it.</span>
                 </li>
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Service style:</span>
                   <span>Drop-off, buffet, a live taco cart, or plated with servers. Each one is priced on a different basis.</span>
                 </li>
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Dietary counts and your budget per person:</span>
                   <span>Vegetarian and vegan counts, allergies, and the number you are actually working to.</span>
                 </li>
