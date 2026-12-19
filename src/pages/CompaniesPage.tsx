@@ -64,7 +64,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     { id: 'corporate', label: 'Corporate', count: DIRECTORY_STATS.corporate },
     { id: 'breakfast', label: 'Breakfast & Brunch', count: DIRECTORY_STATS.breakfast },
     { id: 'tacos', label: 'Tacos', count: DIRECTORY_STATS.tacos },
-    { id: 'vegan', label: 'Vegan', count: 0 },
+    { id: 'vegan', label: 'Vegan', count: DIRECTORY_STATS.vegan },
     { id: 'film', label: 'Film & TV Sets', count: DIRECTORY_STATS.film },
   ];
 

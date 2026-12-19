@@ -48,6 +48,7 @@ export const DIRECTORY_STATS = {
   tacos: ALL_COMPANIES.filter((company) => company.categories.includes('tacos')).length,
   film: ALL_COMPANIES.filter((company) => company.categories.includes('film')).length,
   breakfast: ALL_COMPANIES.filter((company) => company.categories.includes('breakfast')).length,
+  vegan: ALL_COMPANIES.filter((company) => company.categories.includes('vegan')).length,
   withWebsite: ALL_COMPANIES.filter((company) => Boolean(company.url)).length,
   withDishes: ALL_COMPANIES.filter((company) => (company.dishes?.length ?? 0) > 0).length,
   withPriceLevel: ALL_COMPANIES.filter((company) => Boolean(company.priceLevel)).length,
