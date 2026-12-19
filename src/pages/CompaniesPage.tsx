@@ -296,7 +296,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                     </p>
                   )}
 
-                  <DishList dishes={company.dishes} />
+                  <DishList dishes={company.dishes} preview={3} />
 
                   {verifiedDishes.length > 0 && (
                     <p className="text-xs text-gray-700 mb-4 leading-relaxed">
