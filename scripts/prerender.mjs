@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, CATERING_COMPANIES, COMPANIES_FAQ } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, CATERING_COMPANIES, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ } =
   await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
@@ -294,6 +294,49 @@ function jsonLdFor(route) {
               name: 'Catering costs in Los Angeles',
               item: url,
             },
+          ],
+        }
+      );
+    }
+    // Editorial guide: Article + FAQPage + breadcrumb. The author and publisher
+    // are the site's Organization node, never a person: the owner does not want
+    // his name published anywhere on the site.
+    if (route.path === GUIDE_TACOS.path) {
+      graph.push(
+        {
+          '@type': 'Article',
+          '@id': `${url}#article`,
+          headline: 'How Many Tacos Per Person? A Los Angeles Taco Catering Guide',
+          description: GUIDE_TACOS.description,
+          datePublished: GUIDE_TACOS.published,
+          dateModified: GUIDE_TACOS.updated,
+          author: { '@id': `${SITE}/#organization` },
+          publisher: { '@id': `${SITE}/#organization` },
+          image: {
+            '@type': 'ImageObject',
+            url: `${SITE}/og-image.jpg`,
+            width: 1200,
+            height: 630,
+          },
+          isPartOf: { '@id': `${SITE}/#website` },
+          mainEntityOfPage: { '@id': `${url}#webpage` },
+          inLanguage: 'en-US',
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: GUIDE_TACOS_FAQ.map((entry) => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'How many tacos per person', item: url },
           ],
         }
       );

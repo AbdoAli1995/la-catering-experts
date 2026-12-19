@@ -16,6 +16,7 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { DoNotSellPage } from './pages/DoNotSellPage';
 import { AreaCateringPage } from './pages/AreaCateringPage';
+import { GuideTacosPerPersonPage } from './pages/GuideTacosPerPersonPage';
 import { AREA_PAGE_BY_ID } from './data/areaPages';
 import { SEO, SITE, resolvePathname } from './routes';
 
@@ -165,6 +166,10 @@ export function App({ initialPath }: AppProps = {}) {
         )}
 
         {currentView === 'film-set-catering' && <FilmSetCateringPage onNavigate={navigateTo} />}
+
+        {currentView === 'guide-tacos-per-person' && (
+          <GuideTacosPerPersonPage onNavigate={navigateTo} />
+        )}
 
         {currentView === 'about' && <AboutPage onNavigate={navigateTo} />}
 
