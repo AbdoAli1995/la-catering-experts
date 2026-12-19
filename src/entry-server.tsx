@@ -10,7 +10,7 @@ import App from './App';
 
 export { SEO, PRERENDER_ROUTES, SITE } from './routes';
 export { AREA_PAGES } from './data/areaPages';
-export { ALL_COMPANIES } from './data/caterers';
+export { ALL_COMPANIES, TACO_PROVIDERS } from './data/caterers';
 export { COMPANY_PAGES } from './data/companyPages';
 export { photoFor } from './data/companyPhotos';
 export { formatPrice } from './components/VendorDetails';
@@ -22,6 +22,7 @@ export { CORPORATE_CATERERS } from './data/corporateCaterers';
 export { FILM_CATERERS } from './data/filmCaterers';
 export { FILM_FAQ } from './data/filmSetCatering';
 export { GUIDE_TACOS, GUIDE_TACOS_FAQ } from './data/guideTacosPerPerson';
+export { TACO_PAGE_FAQ } from './data/tacoPageFaq';
 
 export function render(pathname: string): string {
   return renderToString(
