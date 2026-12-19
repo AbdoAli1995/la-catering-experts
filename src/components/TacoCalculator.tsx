@@ -58,10 +58,14 @@ export const TacoCalculator: React.FC<TacoCalculatorProps> = ({ onExploreTacoCat
         {/* Controls */}
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+            <label
+              htmlFor="taco-guest-count"
+              className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1"
+            >
               Guest Count: <span className="text-amber-700 text-sm font-extrabold">{guestCount}</span>
             </label>
             <input
+              id="taco-guest-count"
               type="range"
               min="15"
               max="250"
