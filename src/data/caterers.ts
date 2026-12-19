@@ -613,7 +613,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     price: { amount: 10.75, unit: 'per person', qualifier: 'from', note: 'taco cart menus, at 70+ guests' },
     url: 'https://mamastacosla.com/taco-cart-catering',
     description:
-      'Harbor City and Los Angeles taco cart catering serving grilled taco spreads and sides for events across the South Bay and LA. Published taco cart menus run $10.75 / $11.75 / $12.75 per person at 70+ / 51-69 / 35-50 guests (Menu #2: $11.75 / $12.75 / $13.75), plus the chef ($195) and assistant chef ($150) per 75 guests their taco cart service requires, $3 per person for add-ons, and 9.5% sales tax.'
+      'Harbor City and Los Angeles taco cart catering serving grilled taco spreads and sides for events across the South Bay and LA. The taco cart service requires a chef and assistant chef per 75 guests.'
   },
   {
     id: 'eating-tacos-catering',
@@ -709,7 +709,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
       amount: 14.5,
       unit: 'per person',
       qualifier: 'from',
-      note: 'breakfast and taco bar menus; buffet lunch $15.50, breakfast up to $19.50',
+      note: 'breakfast and taco bar menus',
     },
     url: 'https://touch-of-paradise.com/',
     description:
@@ -898,7 +898,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
       { name: 'Pollo (chicken) tacos', note: 'Listed meat option' },
       { name: 'Al pastor / Hawaiian pork', note: 'Listed meat option' },
       { name: 'Chorizo', note: 'Listed meat option' },
-      { name: 'Chicken or steak fajitas', note: 'Add-on, +$2 / +$3 per person' },
+      { name: 'Chicken or steak fajitas', note: 'Add-on' },
       { name: 'Grilled veggies', note: 'Listed meat-free option' },
       { name: 'Rice and beans', note: 'Included free with all taco packages' },
     ],
