@@ -315,23 +315,23 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ul className="space-y-2.5 text-sm text-gray-700 mb-3">
                 <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Date and serving time:</span>
-                  <span>A Saturday in June is a different price from a Tuesday in February, and the serving window sets the staffing.</span>
+                  <span className="flex-1 min-w-0">A Saturday in June is a different price from a Tuesday in February, and the serving window sets the staffing.</span>
                 </li>
                 <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Venue name and full address:</span>
-                  <span>The address sets the travel fee, and the venue sets the loading access and what cooking is allowed indoors.</span>
+                  <span className="flex-1 min-w-0">The address sets the travel fee, and the venue sets the loading access and what cooking is allowed indoors.</span>
                 </li>
                 <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Headcount and guarantee deadline:</span>
-                  <span>Most contracts charge for the guaranteed number whether or not everyone attends, so ask for a small overage instead of inflating it.</span>
+                  <span className="flex-1 min-w-0">Most contracts charge for the guaranteed number whether or not everyone attends, so ask for a small overage instead of inflating it.</span>
                 </li>
                 <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Service style:</span>
-                  <span>Drop-off, buffet, a live taco cart, or plated with servers. Each one is priced on a different basis.</span>
+                  <span className="flex-1 min-w-0">Drop-off, buffet, a live taco cart, or plated with servers. Each one is priced on a different basis.</span>
                 </li>
                 <li className="flex items-start gap-2 min-w-0">
                   <span className="font-bold text-gray-900 shrink-0">&bull; Dietary counts and your budget per person:</span>
-                  <span>Vegetarian and vegan counts, allergies, and the number you are actually working to.</span>
+                  <span className="flex-1 min-w-0">Vegetarian and vegan counts, allergies, and the number you are actually working to.</span>
                 </li>
               </ul>
               <p className="text-sm text-gray-700 leading-relaxed">
