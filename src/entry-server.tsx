@@ -18,6 +18,7 @@ export { COST_LOS_ANGELES_FAQ } from './data/cateringCostLosAngeles';
 export { CORPORATE_CATERERS } from './data/corporateCaterers';
 export { FILM_CATERERS } from './data/filmCaterers';
 export { FILM_FAQ } from './data/filmSetCatering';
+export { GUIDE_TACOS, GUIDE_TACOS_FAQ } from './data/guideTacosPerPerson';
 
 export function render(pathname: string): string {
   return renderToString(

@@ -7,6 +7,7 @@
  */
 import { AREA_PAGES } from './data/areaPages';
 import { DIRECTORY_STATS } from './data/companiesDirectory';
+import { GUIDE_TACOS } from './data/guideTacosPerPerson';
 
 export const SITE = 'https://losangelescateringexperts.com';
 
@@ -58,6 +59,11 @@ export const SEO: Record<string, RouteSeo> = {
     title: 'Catering Cost in Los Angeles | Per-Guest Prices by Event Type',
     description:
       'Catering in Los Angeles runs $13 to $200 per guest, and the service style decides most of it. Per-guest prices by event type, a worked example for 100 guests, and the six things that move the price.',
+  },
+  'guide-tacos-per-person': {
+    path: GUIDE_TACOS.path,
+    title: GUIDE_TACOS.title,
+    description: GUIDE_TACOS.description,
   },
   'film-set-catering': {
     path: '/film-set-catering',
@@ -135,6 +141,10 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'production-catering': 'film-set-catering',
   'crew-catering': 'film-set-catering',
   'how-much-does-catering-cost': 'catering-costs',
+  'guides/how-many-tacos-per-person': 'guide-tacos-per-person',
+  'guides/how-many-tacos-per-person.html': 'guide-tacos-per-person',
+  'how-many-tacos-per-person': 'guide-tacos-per-person',
+  'guide-tacos-per-person': 'guide-tacos-per-person',
   about: 'about',
   'about.html': 'about',
   contact: 'contact',
@@ -182,6 +192,7 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO['catering-cost-los-angeles'],
   SEO['taco-catering'],
   SEO['film-set-catering'],
+  SEO['guide-tacos-per-person'],
   SEO['list-your-business'],
   SEO.about,
   SEO.contact,
