@@ -7,3 +7,6 @@
 # Malformed absolute URLs crawled as paths (/https://host, /http://host).
 # Splat rules must come after all static rules in _redirects.
 /http*  /  301
+# /404 is the file Cloudflare serves for not-found requests, so requesting it
+# directly returned a 200 soft 404. Send it to a path that really does not exist.
+/404  /page-not-found  301
