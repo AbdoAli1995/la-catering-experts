@@ -53,8 +53,8 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onViewPrivacy }) => 
         <div className="flex items-center gap-2">
           <Cookie className="w-5 h-5 text-amber-400 shrink-0" />
           <p className="text-gray-200">
-            We use cookies to enhance your experience and analyze event inquiry traffic in Greater Los Angeles.
-            By continuing, you agree to our{' '}
+            We use cookies to understand how the site is used and to improve it. You can accept them or
+            decline them, and either choice works the same way. Read our{' '}
             <button
               onClick={onViewPrivacy}
               className="text-amber-400 underline hover:text-amber-300 font-medium"
