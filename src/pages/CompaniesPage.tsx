@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { CATERING_COMPANIES } from '../data/caterers';
+import { ALL_COMPANIES } from '../data/caterers';
 import { STYLE_BANDS } from '../data/cateringCosts';
 import {
   COMPANIES_FAQ,
@@ -72,7 +72,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     const q = search.trim().toLowerCase();
     const loc = location.trim().toLowerCase();
 
-    return CATERING_COMPANIES.filter((company) => {
+    return ALL_COMPANIES.filter((company) => {
       const matchesCategory =
         filter === 'all' ||
         company.categories.includes(filter) ||

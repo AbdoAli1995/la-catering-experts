@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { DualSearchBar } from '../components/DualSearchBar';
 import { CostEstimator } from '../components/CostEstimator';
 import { TacoCalculator } from '../components/TacoCalculator';
-import { CATERING_COMPANIES } from '../data/caterers';
+import { ALL_COMPANIES } from '../data/caterers';
 import { HelpCircle, DollarSign, ChevronRight, ShieldCheck, MapPin, ExternalLink } from 'lucide-react';
 import { SEO } from '../routes';
 
@@ -88,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
   };
 
-  const featuredCaterers = CATERING_COMPANIES.slice(0, 4);
+  const featuredCaterers = ALL_COMPANIES.slice(0, 4);
 
   return (
     <div className="space-y-12">

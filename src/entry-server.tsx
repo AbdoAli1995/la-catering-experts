@@ -10,7 +10,7 @@ import App from './App';
 
 export { SEO, PRERENDER_ROUTES, SITE } from './routes';
 export { AREA_PAGES } from './data/areaPages';
-export { CATERING_COMPANIES } from './data/caterers';
+export { ALL_COMPANIES } from './data/caterers';
 export { COMPANIES_FAQ } from './data/companiesDirectory';
 export { CORPORATE_FAQ } from './data/corporateCatering';
 export { COST_FAQ } from './data/cateringCosts';

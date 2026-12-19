@@ -946,3 +946,31 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     startingPrice: '$20/person'
   },
 ];
+
+/**
+ * The taco providers, as directory records.
+ *
+ * The taco page keeps the richer TacoProvider shape because it shows dishes and
+ * guest minimums, but every one of them is a caterer in Los Angeles and belongs
+ * in the directory too. Deriving the records here rather than keeping a second
+ * hand-written list is what stops the two pages drifting apart: a provider added
+ * to TACO_PROVIDERS appears in the directory at the same slug its links use.
+ */
+const toCompany = (provider: TacoProvider): CateringCompany => ({
+  id: provider.id,
+  name: provider.name,
+  categories: ['tacos'],
+  area: provider.area,
+  tags: provider.tags ?? [],
+  url: provider.url,
+  description: provider.description,
+  dishes: provider.dishes,
+  price: provider.price,
+  tacoSpecialist: true,
+});
+
+/** Every caterer on the site: the directory companies plus the taco specialists. */
+export const ALL_COMPANIES: CateringCompany[] = [
+  ...CATERING_COMPANIES,
+  ...TACO_PROVIDERS.map(toCompany),
+];

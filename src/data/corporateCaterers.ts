@@ -1,4 +1,4 @@
-import { CATERING_COMPANIES } from './caterers';
+import { ALL_COMPANIES } from './caterers';
 import type { CateringCompany } from '../types';
 
 /**
@@ -10,7 +10,7 @@ import type { CateringCompany } from '../types';
  */
 export const CORPORATE_CATERERS: CateringCompany[] = (() => {
   const seen = new Set<string>();
-  return CATERING_COMPANIES.filter((company) => {
+  return ALL_COMPANIES.filter((company) => {
     if (!company.categories.includes('corporate')) return false;
     const key = company.name.trim().toLowerCase();
     if (seen.has(key)) return false;
