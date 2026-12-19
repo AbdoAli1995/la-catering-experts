@@ -110,6 +110,29 @@ function jsonLdFor(route) {
       description:
         'Free Los Angeles catering cost calculator and local caterer directory for weddings, corporate events, private parties, and taco bars across Greater Los Angeles.',
       inLanguage: 'en-US',
+      publisher: { '@id': `${SITE}/#organization` },
+    },
+    // One organization node for the whole site, in every page's graph, so the
+    // site itself is described as an entity on pages that are not directory
+    // listings too (home, about, contact, the cost pages).
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#organization`,
+      name: 'Los Angeles Catering Experts',
+      url: `${SITE}/`,
+      description:
+        'An independent directory that helps people find and compare caterers in Los Angeles. It does not cater or take bookings.',
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Los Angeles',
+        containedInPlace: { '@type': 'State', name: 'California' },
+      },
     },
   ];
 
@@ -166,10 +189,10 @@ function jsonLdFor(route) {
       description: route.description,
       inLanguage: 'en-US',
       isPartOf: { '@id': `${SITE}/#website` },
+      publisher: { '@id': `${SITE}/#organization` },
     };
 
     if (directoryPage) {
-      pageNode.publisher = { '@id': `${SITE}/#organization` };
       pageNode.mainEntity = {
         '@type': 'ItemList',
         '@id': `${url}#caterers`,
@@ -191,14 +214,6 @@ function jsonLdFor(route) {
 
     if (directoryPage) {
       graph.push(
-        {
-          '@type': 'Organization',
-          '@id': `${SITE}/#organization`,
-          name: 'Los Angeles Catering Experts',
-          url: `${SITE}/`,
-          description:
-            'An independent directory that helps people find and compare caterers in Los Angeles. It does not cater or take bookings.',
-        },
         {
           '@type': 'FAQPage',
           '@id': `${url}#faq`,

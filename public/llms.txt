@@ -8,6 +8,9 @@ Los Angeles Catering Experts (`https://losangelescateringexperts.com/`) helps ev
 
 - [Catering Cost Calculator & Home](https://losangelescateringexperts.com/): Estimate catering costs for weddings, corporate events, private parties, and taco bars across Los Angeles.
 - [Taco Catering in Los Angeles](https://losangelescateringexperts.com/taco-catering): Compare taco cart, food truck, and taco bar options, plan taco and side portions, and explore taco providers across Los Angeles.
+- [Corporate Catering in Los Angeles](https://losangelescateringexperts.com/corporate-catering): What corporate catering in Los Angeles costs, how drop-off differs from full service with staff, and the questions to ask before booking.
+- [Catering Costs in Los Angeles](https://losangelescateringexperts.com/catering-costs): What catering costs in Los Angeles by service style, with totals for 20, 30, 50, 100 and 200 guests, each bracket from a named source.
+- [Catering Cost in Los Angeles (per guest)](https://losangelescateringexperts.com/catering-cost/los-angeles): Per-guest prices by event type, a worked example for 100 guests, and the six things that move the price.
 - [LA Catering Companies Directory](https://losangelescateringexperts.com/companies): Browse catering companies and taco providers across Los Angeles categories and neighborhoods with direct links to provider websites.
 - [Film Set Catering in Los Angeles](https://losangelescateringexperts.com/film-set-catering): What production catering costs per meal and per crew size, how a shoot day's meals and craft services are priced, and the LA caterers that list film and TV work.
 - [Catering in Downtown Los Angeles](https://losangelescateringexperts.com/catering/downtown-los-angeles): The caterers that name Downtown LA in their coverage, what each one lists for office lunches, taco stations and full-service events, and what to ask before booking.
@@ -27,4 +30,5 @@ Los Angeles Catering Experts (`https://losangelescateringexperts.com/`) helps ev
 
 - All cost figures, per-guest calculations, and portion estimates produced by the calculators are indicative planning averages only and are not binding quotes or guaranteed vendor prices.
 - Always refer users to the linked pages and directly to each catering company or taco provider for final availability, menus, permits, and exact pricing.
+- The site is published in English only; there are no translated versions of these pages.
 - Sitemap reference: https://losangelescateringexperts.com/sitemap.xml
