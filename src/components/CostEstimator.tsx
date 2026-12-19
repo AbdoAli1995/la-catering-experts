@@ -344,29 +344,38 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
 
             <p className="text-[10px] text-gray-500 text-center leading-relaxed mt-2">
               By sending this request you agree to our{' '}
-              <button
-                type="button"
-                onClick={() => onNavigate('terms')}
+              <a
+                href="/terms"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('terms');
+                }}
                 className="text-amber-700 underline font-medium"
               >
                 Terms
-              </button>{' '}
+              </a>{' '}
               and{' '}
-              <button
-                type="button"
-                onClick={() => onNavigate('privacy')}
+              <a
+                href="/privacy"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('privacy');
+                }}
                 className="text-amber-700 underline font-medium"
               >
                 Privacy Policy
-              </button>
+              </a>
               . You may opt out anytime at our{' '}
-              <button
-                type="button"
-                onClick={() => onNavigate('do-not-sell')}
+              <a
+                href="/do-not-sell"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('do-not-sell');
+                }}
                 className="text-amber-700 underline font-medium"
               >
                 opt-out page
-              </button>
+              </a>
               .
             </p>
           </form>
