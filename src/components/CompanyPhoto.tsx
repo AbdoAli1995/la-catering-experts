@@ -1,0 +1,76 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Utensils } from 'lucide-react';
+import type { CompanyPhoto } from '../data/companyPhotos';
+
+interface CompanyPhotoFigureProps {
+  photo?: CompanyPhoto;
+  companyName: string;
+  /** Above-the-fold cards load straight away; everything below them waits. */
+  eager?: boolean;
+}
+
+/**
+ * The photo on a directory card, with the credit that goes with it.
+ *
+ * The box is a fixed 4:3 with the intrinsic width and height on the <img>, so
+ * the card reserves the space before the file arrives and the grid never jumps.
+ * The image fades in on load; if it was already cached, the ref check below
+ * marks it loaded on mount so it is never left invisible.
+ *
+ * A company whose own site had no usable photo gets a neutral placeholder at
+ * the same size, so the grid stays even and nothing is padded out with a
+ * borrowed or repeated picture.
+ */
+export const CompanyPhotoFigure: React.FC<CompanyPhotoFigureProps> = ({
+  photo,
+  companyName,
+  eager = false,
+}) => {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) setLoaded(true);
+  }, []);
+
+  if (!photo) {
+    return (
+      <div
+        className="aspect-[4/3] w-full bg-gray-50 border-b border-gray-100 flex flex-col items-center justify-center gap-1.5"
+        role="img"
+        aria-label={`No photo of ${companyName} dishes available yet`}
+      >
+        <Utensils className="w-6 h-6 text-gray-300" aria-hidden="true" />
+        <span className="text-[11px] font-medium text-gray-400">Photo not available</span>
+      </div>
+    );
+  }
+
+  return (
+    <figure className="m-0">
+      <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100">
+        <img
+          ref={imgRef}
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          className={`h-full w-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      </div>
+      <figcaption className="px-5 pt-2 text-[11px] text-gray-500">
+        <a
+          href={photo.creditUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          className="hover:text-amber-800 hover:underline"
+        >
+          Photo: {companyName}
+        </a>
+      </figcaption>
+    </figure>
+  );
+};

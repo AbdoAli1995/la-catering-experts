@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://losangelescateringexperts.com/</loc>
     <lastmod>2026-12-19</lastmod>
@@ -32,9 +33,234 @@
   </url>
   <url>
     <loc>https://losangelescateringexperts.com/companies</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/caprese-skewers-catering-south-bay.webp</image:loc>
+      <image:title>Caprese skewers with balsamic</image:title>
+      <image:caption>Caprese skewers with balsamic from 310 Catering in the South Bay.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/carnitas-plate-catering-encino.webp</image:loc>
+      <image:title>Carnitas plate</image:title>
+      <image:caption>Carnitas plate from Acasa Food Truck in Encino.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/adens-taco-catering-los-angeles.webp</image:loc>
+      <image:title>Aden's Taco Catering catering</image:title>
+      <image:caption>Aden's Taco Catering in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/mini-bbq-bacon-cheeseburgers-catering-culver-city.webp</image:loc>
+      <image:title>Mini BBQ bacon cheeseburgers on brioche buns</image:title>
+      <image:caption>Mini BBQ bacon cheeseburgers on brioche buns from Bite Catering Couture in Culver City.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/braised-korean-short-rib-catering-lomita.webp</image:loc>
+      <image:title>Braised Korean short rib</image:title>
+      <image:caption>Braised Korean short rib from Bites &amp; Bashes Catering in Lomita.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/border-grill-catering-spread-downtown-la.webp</image:loc>
+      <image:title>Border Grill Catering catering</image:title>
+      <image:caption>Border Grill Catering in Downtown Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/vegan-pepperoni-pocket-catering-beverly-hills.webp</image:loc>
+      <image:title>Vegan pepper jack pepperoni pocket</image:title>
+      <image:caption>Vegan pepper jack pepperoni pocket from Chaumont Vegan in Beverly Hills.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/modern-main-dish-catering-los-angeles.webp</image:loc>
+      <image:title>Modern main dish</image:title>
+      <image:caption>Modern main dish from CHEFIN in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/baked-brie-en-croute-catering-beverly-hills.webp</image:loc>
+      <image:title>Baked brie en croute</image:title>
+      <image:caption>Baked brie en croute from Contemporary Catering in Beverly Hills.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/plated-dish-catering-west-hollywood.webp</image:loc>
+      <image:title>Crateful Catering Los Angeles catering</image:title>
+      <image:caption>Crateful Catering Los Angeles in West Hollywood.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/handmade-tortillas-catering-arts-district.webp</image:loc>
+      <image:title>Handmade tortillas on the comal</image:title>
+      <image:caption>Handmade tortillas on the comal from Eastside Tacos in the Arts District.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/eating-tacos-catering-los-angeles.webp</image:loc>
+      <image:title>Eating Tacos Catering catering</image:title>
+      <image:caption>Eating Tacos Catering in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/fernandos-catering-buffet-los-angeles.webp</image:loc>
+      <image:title>Fernando's Catering catering</image:title>
+      <image:caption>Fernando's Catering in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/lamb-tacos-catering-central-la.webp</image:loc>
+      <image:title>Lamb tacos</image:title>
+      <image:caption>Lamb tacos from Fuego Tacos Catering in Central LA.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/short-rib-small-plate-catering-inglewood.webp</image:loc>
+      <image:title>Short rib small plate</image:title>
+      <image:caption>Short rib small plate from Fundamental Events in Inglewood.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/roasted-chicken-moroccan-spices-catering-silver-lake.webp</image:loc>
+      <image:title>Roasted chicken with Moroccan spices</image:title>
+      <image:caption>Roasted chicken with Moroccan spices from Hungry Bear Catering in Silver Lake.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/trinidad-style-chicken-entree-catering-westwood.webp</image:loc>
+      <image:title>Trinidad-style chicken entree</image:title>
+      <image:caption>Trinidad-style chicken entree from KMR Gourmet Catering in Westwood.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/shrimp-tacos-catering-downtown-la.webp</image:loc>
+      <image:title>Shrimp tacos</image:title>
+      <image:caption>Shrimp tacos from KO Tacos Catering in Downtown Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/latelier-catering-los-angeles.webp</image:loc>
+      <image:title>LA'telier catering</image:title>
+      <image:caption>LA'telier in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/asada-tacos-catering-los-angeles.webp</image:loc>
+      <image:title>Asada tacos</image:title>
+      <image:caption>Asada tacos from Leo's Tacos Truck in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/hors-doeuvres-catering-burbank.webp</image:loc>
+      <image:title>Hors d oeuvres with panna cotta</image:title>
+      <image:caption>Hors d oeuvres with panna cotta from Love Catering in Burbank.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/charcuterie-board-catering-hollywood.webp</image:loc>
+      <image:title>Party charcuterie board</image:title>
+      <image:caption>Party charcuterie board from Luxe Bites in Hollywood.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/short-rib-entree-catering-south-bay.webp</image:loc>
+      <image:title>Short rib entree</image:title>
+      <image:caption>Short rib entree from Made by Meg Catering in the South Bay.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/mamas-tacos-catering-los-angeles.webp</image:loc>
+      <image:title>Mama's Tacos catering</image:title>
+      <image:caption>Mama's Tacos in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/grazing-table-catering-pasadena.webp</image:loc>
+      <image:title>Grazing spread on the reception table</image:title>
+      <image:caption>Grazing spread on the reception table from May Catering in Pasadena.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/pink-taquiza-catering-west-hollywood.webp</image:loc>
+      <image:title>Pink Taquiza catering</image:title>
+      <image:caption>Pink Taquiza in West Hollywood.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/ranchos-onsite-tacos-catering-downtown-la.webp</image:loc>
+      <image:title>Ranchos Onsite Tacos catering</image:title>
+      <image:caption>Ranchos Onsite Tacos in Downtown Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/17-catering-sandwich-platters-glendale.webp</image:loc>
+      <image:title>17 Catering catering</image:title>
+      <image:caption>17 Catering in Glendale.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/bbq-ribs-catering-santa-fe-springs.webp</image:loc>
+      <image:title>BBQ ribs on the grill</image:title>
+      <image:caption>BBQ ribs on the grill from Summit Event Catering in Santa Fe Springs.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/taco-bout-amazing-catering-jefferson-park.webp</image:loc>
+      <image:title>Taco Bout Amazing catering</image:title>
+      <image:caption>Taco Bout Amazing in Jefferson Park.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/taco-cart-catering-westchester.webp</image:loc>
+      <image:title>Taco Cart catering</image:title>
+      <image:caption>Taco Cart in Westchester.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/the-taco-catering-company-los-angeles.webp</image:loc>
+      <image:title>The Taco Catering Company catering</image:title>
+      <image:caption>The Taco Catering Company in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/pollo-chicken-tacos-catering-los-angeles.webp</image:loc>
+      <image:title>Pollo chicken tacos</image:title>
+      <image:caption>Pollo chicken tacos from Taco Genius in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/carne-asada-taco-catering-san-fernando-valley.webp</image:loc>
+      <image:title>Carne asada taco</image:title>
+      <image:caption>Carne asada taco from Taco Maco Catering in the San Fernando Valley.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/tacos-mexla-catering-setup-downtown-la.webp</image:loc>
+      <image:title>Tacos MexLA catering</image:title>
+      <image:caption>Tacos MexLA in Downtown Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/al-pastor-tacos-catering-downtown-la.webp</image:loc>
+      <image:title>Al pastor tacos</image:title>
+      <image:caption>Al pastor tacos from Tacos Tamix in Downtown Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/pasta-station-catering-long-beach.webp</image:loc>
+      <image:title>Pasta served from a cheese wheel</image:title>
+      <image:caption>Pasta served from a cheese wheel from TGIS Catering Services in Long Beach.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/appetizers-catering-los-angeles.webp</image:loc>
+      <image:title>Appetizers</image:title>
+      <image:caption>Appetizers from The Chef Book LA in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/the-original-taco-man-catering-los-angeles.webp</image:loc>
+      <image:title>The Original Taco-Man catering</image:title>
+      <image:caption>The Original Taco-Man in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/the-taco-cart-catering-los-angeles.webp</image:loc>
+      <image:title>The Taco Cart Catering catering</image:title>
+      <image:caption>The Taco Cart Catering in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/touch-of-paradise-catering-north-hollywood.webp</image:loc>
+      <image:title>Touch of Paradise Catering catering</image:title>
+      <image:caption>Touch of Paradise Catering in North Hollywood.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/winter-citrus-salad-catering-burbank.webp</image:loc>
+      <image:title>Winter citrus salad</image:title>
+      <image:caption>Winter citrus salad from Whoa Nelly Catering in Burbank.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/vegan-margherita-pizza-catering-los-angeles.webp</image:loc>
+      <image:title>Vegan margherita pizza</image:title>
+      <image:caption>Vegan margherita pizza from Wild Love Vegan in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/spring-menu-entree-catering-los-angeles.webp</image:loc>
+      <image:title>Spring menu entree</image:title>
+      <image:caption>Spring menu entree from Wolfgang Puck Catering in Los Angeles.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://losangelescateringexperts.com/images/dishes/pasta-with-caviar-catering-los-angeles.webp</image:loc>
+      <image:title>Fresh pasta with caviar</image:title>
+      <image:caption>Fresh pasta with caviar from Yes, Chef Marco in Los Angeles.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://losangelescateringexperts.com/catering/downtown-los-angeles</loc>

@@ -8,6 +8,8 @@ import {
   READING_THE_LISTINGS,
 } from '../data/companiesDirectory';
 import { DishList, PriceTag } from '../components/VendorDetails';
+import { CompanyPhotoFigure } from '../components/CompanyPhoto';
+import { photoFor } from '../data/companyPhotos';
 import { ArrowRight, Flame, Search, MapPin, ExternalLink, Users } from 'lucide-react';
 import { SEO } from '../routes';
 
@@ -227,7 +229,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
       {/* Grid of Company Cards */}
       {filteredCompanies.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredCompanies.map((company) => {
+          {filteredCompanies.map((company, index) => {
             const verifiedDishes = Array.isArray(
               (company as { signatureDishes?: string[] }).signatureDishes
             )
@@ -238,8 +240,14 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
               <article
                 key={company.id}
                 id={company.id}
-                className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between scroll-mt-24"
+                className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden scroll-mt-24"
               >
+                <CompanyPhotoFigure
+                  photo={photoFor(company.id)}
+                  companyName={company.name}
+                  eager={index < 3}
+                />
+                <div className="p-5 flex flex-1 flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2.5">
                     <div className="flex flex-wrap gap-1.5">
@@ -336,6 +344,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                       </a>
                     )}
                   </div>
+                </div>
                 </div>
               </article>
             );
