@@ -4,9 +4,10 @@ import { tagLabel } from '../data/tagLabels';
 import { DishList, PriceTag } from '../components/VendorDetails';
 import { CompanyPhotoFigure } from '../components/CompanyPhoto';
 import { photoFor } from '../data/companyPhotos';
+import { COMPANY_PAGES } from '../data/companyPages';
 import { TACO_PAGE_FAQ } from '../data/tacoPageFaq';
 import type { TacoProvider } from '../types';
-import { Search, Flame, Truck, Utensils, MapPin, ExternalLink } from 'lucide-react';
+import { Search, Flame, Truck, Utensils, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import { SEO } from '../routes';
 
 interface TacoCateringPageProps {
@@ -48,6 +49,14 @@ const SPECIALTY_BY_ID: Record<string, string[]> = {
   'tacos-tamix': ['al-pastor'],
   'soho-taco': ['gourmet-fusion'],
 };
+
+/**
+ * The directory profile of each taco provider, keyed by the same id.
+ *
+ * The profile path comes from the company pages rather than being rebuilt from
+ * the id, so a card can never point at a slug that does not exist.
+ */
+const PROFILE_PATH_BY_ID = new Map(COMPANY_PAGES.map((page) => [page.company.id, page.path]));
 
 const getSpecialties = (provider: TacoProvider): string[] =>
   provider.tags ?? SPECIALTY_BY_ID[provider.id] ?? [];
@@ -214,6 +223,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
       {filteredProviders.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredProviders.map(({ provider, specialties }, index) => {
+            const profilePath = PROFILE_PATH_BY_ID.get(provider.id);
             const { label, Icon } = provider.category.includes('truck')
               ? { label: 'Taco Truck', Icon: Truck }
               : provider.category.includes('mobile')
@@ -225,7 +235,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             return (
               <article
                 key={provider.id}
-                className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden"
+                className="company-card relative isolate bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden"
               >
                 <CompanyPhotoFigure
                   photo={photoFor(provider.id)}
@@ -246,8 +256,21 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     )}
                   </div>
 
+                  {/* The card opens this provider's page on this site, the same way
+                      every card on /companies does: the whole card is the link, and
+                      the provider's own website is the second stop. */}
                   <h3 className="text-lg font-bold text-gray-900 mb-2 leading-tight">
-                    {provider.name}
+                    {profilePath ? (
+                      <a
+                        href={profilePath}
+                        className="company-card__profile-link inline-flex items-start gap-1 hover:text-amber-800 hover:underline"
+                      >
+                        <span>{provider.name}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-gray-500 mt-1" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      provider.name
+                    )}
                   </h3>
 
                   <p className="text-xs text-gray-600 mb-3 leading-relaxed">
@@ -284,7 +307,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                 </div>
 
                 <div>
-                  <div className="flex items-start gap-1 text-xs text-gray-500 mb-4 pt-2 border-t border-gray-100">
+                  <div className="flex items-start gap-1 text-xs text-gray-500 mb-3 pt-2 border-t border-gray-100">
                     <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
                     <span className="text-[11px]">{provider.area}</span>
                   </div>
@@ -293,10 +316,10 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     href={provider.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs transition"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-amber-800 hover:underline"
                   >
-                    <span>Visit Official Website</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Visit their official website</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                 </div>
                 </div>
