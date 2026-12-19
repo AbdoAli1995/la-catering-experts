@@ -442,6 +442,16 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
               Catering cost in Los Angeles, by event type &rarr;
             </a>
             <a
+              href={(SEO['guide-tacos-per-person'] ?? SEO.calculator).path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('guide-tacos-per-person');
+              }}
+              className="text-xs font-bold text-amber-800 hover:underline"
+            >
+              How many tacos per person &rarr;
+            </a>
+            <a
               href={(SEO['film-set-catering'] ?? SEO.calculator).path}
               onClick={(e) => {
                 e.preventDefault();
