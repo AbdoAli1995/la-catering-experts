@@ -212,7 +212,7 @@ export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = (
           <h2 className="text-xl font-bold text-gray-900">What this costs in Los Angeles</h2>
           <p className="text-sm text-gray-700 leading-relaxed">
             On the published prices behind our directory, a taco bar in Los Angeles runs{' '}
-            <strong>$13 to $25 per person</strong> before tax, service charge and gratuity, and the individual taco
+            <strong>$11 to $25 per person</strong> before tax, service charge and gratuity, and the individual taco
             carts and trucks we list currently start between <strong>$18 and $25 per person</strong>. The full per-guest
             breakdown by service style is on our{' '}
             <button

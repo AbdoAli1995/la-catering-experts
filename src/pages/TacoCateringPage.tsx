@@ -351,7 +351,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             </li>
           </ul>
           <p className="text-sm text-gray-600 leading-relaxed mb-3">
-            What it costs: a taco bar runs $13 to $25 per person in Los Angeles on the published brackets behind this guide,
+            What it costs: a taco bar runs $11 to $25 per person in Los Angeles on the published brackets behind this guide,
             before tax, service charge and gratuity. A 500-delegate lunch works out to $6,500 to $12,500 of food, plus staffing
             and the venue&rsquo;s service charge. The full breakdown is on the catering costs page.
           </p>
@@ -378,7 +378,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                 How much is taco catering for a 500-person conference?
               </h4>
               <p className="text-xs text-gray-700 leading-relaxed">
-                Between $13 and $25 per person on the published Los Angeles brackets, so roughly $6,500 to $12,500 before tax,
+                Between $11 and $25 per person on the published Los Angeles brackets, so roughly $5,500 to $12,500 before tax,
                 service charge and gratuity. Staffing, the venue&rsquo;s service charge and rentals sit on top.
               </p>
             </div>

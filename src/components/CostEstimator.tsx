@@ -234,7 +234,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
             This is an estimate for budgeting. Final quotes vary by menu customization, venue kitchen access, and travel distance across LA.
           </p>
           <p className="text-[11px] text-gray-500 mt-1 leading-tight">
-            Excludes Los Angeles sales tax, a service charge of roughly {feeRange('Service charge', '15-22%')}, and
+            Excludes Los Angeles sales tax, a service charge of roughly {feeRange('Service charge', '18-22%')}, and
             gratuity of roughly {feeRange('Gratuity', '15-20%')}.{' '}
             <a
               href={viewPath('catering-costs')}

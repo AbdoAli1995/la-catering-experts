@@ -4,8 +4,8 @@
  * Every figure on the page comes from one of three places, and the page names
  * which one next to the number:
  *
- *  - a caterer publishing its own production prices (Carthage Kitchen, Oui Oui
- *    French Catering, Yummy Creations, Touch of Paradise), linked by name;
+ *  - a caterer publishing its own production prices (Oui Oui French Catering,
+ *    Yummy Creations, Touch of Paradise), linked by name;
  *  - a published 2026 crew catering guide (Tools for Film), linked where the
  *    bracket is used;
  *  - the estimator on this site, whose rates are the four event types in
@@ -27,12 +27,6 @@ export interface FilmSource {
 }
 
 export const FILM_SOURCES: FilmSource[] = [
-  {
-    id: 'carthage-film',
-    name: 'Carthage Kitchen, film production catering, Los Angeles',
-    url: 'https://carthagekitchen.com/services/film-production-catering',
-    note: 'An LA caterer publishing all-in production estimates by crew count, from 15 guests, with an 8 day lead time.',
-  },
   {
     id: 'toolsforfilm',
     name: 'Tools for Film, How to Estimate Crew Catering Costs (July 2026)',
@@ -94,17 +88,19 @@ export const MEAL_RATES: MealRate[] = [
 ];
 
 export interface CrewEstimate {
-  crew: number;
+  /** The shooting day the example describes, e.g. "20 crew, 2 meals". */
+  crew: string;
   total: string;
   perGuest: string;
 }
 
-/** Carthage Kitchen's own published all-in estimate by crew count. */
+/**
+ * Two worked examples the guide publishes itself, kept as they printed them so a
+ * reader can see the per-person figure move with the length of the shooting day.
+ */
 export const CREW_ESTIMATES: CrewEstimate[] = [
-  { crew: 25, total: '$575 to $1,350', perGuest: '$23 to $54' },
-  { crew: 50, total: '$1,100 to $4,750', perGuest: '$22 to $95' },
-  { crew: 100, total: '$2,200 to $8,200', perGuest: '$22 to $82' },
-  { crew: 150, total: '$3,300 to $11,550', perGuest: '$22 to $77' },
+  { crew: '20 crew, 2 meals', total: '$740 a day', perGuest: '$37 a person' },
+  { crew: '60 crew, 3 meals', total: '$4,080 a day', perGuest: '$68 a person' },
 ];
 
 export interface VendorPackageRow {
@@ -121,17 +117,6 @@ export interface VendorGroup {
 
 /** Production and craft prices the caterers publish themselves. */
 export const VENDOR_GROUPS: VendorGroup[] = [
-  {
-    vendor: 'Carthage Kitchen',
-    sourceId: 'carthage-film',
-    rows: [
-      {
-        what: 'Production packages, all-in: food, staff, delivery and setup',
-        price: 'from $25 a guest',
-        terms: '15 guest minimum, 8 days minimum lead time, before California sales tax',
-      },
-    ],
-  },
   {
     vendor: 'Oui Oui French Catering',
     sourceId: 'ouioui',
@@ -198,14 +183,6 @@ export interface PriceFactor {
 
 export const PRICE_FACTORS: PriceFactor[] = [
   {
-    id: 'crew-size',
-    name: 'How many people the call sheet puts on set',
-    figure: '$25 a guest down to $22',
-    detail:
-      'Carthage Kitchen starts its production packages at $25 a guest and publishes $22 a guest at 50 crew and above, because staff, delivery and setup are shared across the room. On the same table the ceiling moves far more than the floor: $54 a guest at the top of a 25 crew order, $95 at the top of a 50 crew order, where the menu is the expensive part rather than the headcount.',
-    sourceIds: ['carthage-film'],
-  },
-  {
     id: 'meal-count',
     name: 'How many meals the day needs',
     figure: '$18 to $28 per person for the second meal',
@@ -235,16 +212,16 @@ export const PRICE_FACTORS: PriceFactor[] = [
     figure: '$100 to $350 a day',
     detail:
       'Caterers add a distance surcharge beyond 30 to 45 miles from their base, typically $100 to $350 a day. A location that has no power, water or parking also changes what the caterer brings: heat, coolers and ice, tables, service ware and waste removal, planned around where base camp really is.',
-    sourceIds: ['toolsforfilm', 'carthage-film'],
+    sourceIds: ['toolsforfilm'],
   },
 ];
 
 /** Charges that sit outside the per-person price on a production quote. */
 export const NOT_IN_QUOTE: string[] = [
-  'California sales tax. Carthage Kitchen publishes its production prices before tax, with no service charge.',
+  'California sales tax, which is charged on top of a production catering invoice.',
   'A contingency. Tools for Film advises 15 to 20% on a standard urban or suburban shoot, and 25 to 35% on a remote location.',
   'Meal penalties. The same guide reports the SAG-AFTRA penalty at $25 per performer for the first half hour, $35 for the second and $50 for each half hour after that, with IATSE penalties of $7.50, $10 and $12.50.',
-  'Rentals, add-on services and a bar, which Carthage Kitchen lists as the only additions to its all-in price.',
+  'Rentals, add-on services and a bar, which production caterers usually price separately from the meal.',
 ];
 
 export interface CheckGroup {
@@ -296,12 +273,12 @@ export const FILM_FAQ: FaqEntry[] = [
   {
     question: 'How much does film set catering cost in Los Angeles?',
     answer:
-      'One LA caterer, Carthage Kitchen, publishes all-in production estimates of $22 to $95 a guest across a 25 to 150 crew order, and starts its packages at $25 a guest from 15 guests. Per meal, Tools for Film puts breakfast at $18, lunch at $22 and a dinner or second meal at $28 a head in Los Angeles and New York, with craft services at $5 a person a day. Those are ranges to budget against, not quotes for your shoot.',
+      'Per meal, Tools for Film puts breakfast at $12 to $18, lunch at $14 to $20 and a dinner or second meal at $18 to $28 a head, with the top of each range in the high-cost column that covers Los Angeles and New York, plus craft services at $3 to $5 a person a day. Oui Oui French Catering publishes $28 a person for a half day with one hot meal and the craft table, and $52 a person for a 12 hour day with chefs on set. Those are ranges to budget against, not quotes for your shoot.',
   },
   {
     question: 'What is the difference between catering and craft services on a set?',
     answer:
-      'Catering is the hot meals served at a break. Craft services is the table of snacks, fruit, coffee and drinks that stays open all day. Tools for Film budgets craft at $3 to $5 a person a day on top of the meals, and Carthage Kitchen covers the meals plus grazing and walking food for units that cannot sit down.',
+      'Catering is the hot meals served at a break. Craft services is the table of snacks, fruit, coffee and drinks that stays open all day. Tools for Film budgets craft at $3 to $5 a person a day on top of the meals, and Yummy Creations publishes $12.95 to $20.95 a person for a refreshment table for units that cannot sit down.',
   },
   {
     question: 'Do I need a second meal on a 12 hour day?',
@@ -311,7 +288,7 @@ export const FILM_FAQ: FaqEntry[] = [
   {
     question: 'How far ahead should a production book a caterer?',
     answer:
-      'Carthage Kitchen asks for 8 days minimum on standard crew service, and on a running production it asks for each shoot day to be confirmed 10 days ahead. Oui Oui French Catering carries a 20 crew minimum on its live station packages and a 15 crew minimum on drop-off boxes, so a small unit has fewer caterers to choose from.',
+      'Production caterers usually want a firm headcount a week or more ahead so they can buy and prep. Oui Oui French Catering carries a 20 crew minimum on its live station packages and a 15 crew minimum on drop-off boxes, so a small unit has fewer caterers to choose from.',
   },
   {
     question: 'Can a taco cart feed a film crew?',

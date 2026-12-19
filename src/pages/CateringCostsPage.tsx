@@ -69,7 +69,7 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           .
         </p>
         <p className="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed mb-4">
-          Between about $13 and $200 per guest, and the service style you pick moves that number more than the food does.
+          Between about $11 and $210 per guest, and the service style you pick moves that number more than the food does.
           A taco bar costs a fraction of a plated dinner made from the same ingredients, because one arrives with cooks and
           paper plates and the other arrives with captains, china and a clearing crew.
         </p>
@@ -83,7 +83,7 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Per guest, all styles</p>
-            <p className="text-lg font-extrabold text-gray-900">$13 to $200+</p>
+            <p className="text-lg font-extrabold text-gray-900">$11 to $210+</p>
             <p className="text-[11px] text-gray-600">taco bar to plated full service</p>
           </div>
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
@@ -93,7 +93,7 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           </div>
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">On top of the food</p>
-            <p className="text-lg font-extrabold text-gray-900">15% to 22%</p>
+            <p className="text-lg font-extrabold text-gray-900">18% to 22%</p>
             <p className="text-[11px] text-gray-600">service charge, before tax and tip</p>
           </div>
         </div>

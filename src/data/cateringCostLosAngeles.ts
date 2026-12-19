@@ -37,8 +37,8 @@ export const EVENT_TYPE_PRICES: EventTypePrice[] = [
     name: 'Corporate event, office lunch or client dinner',
     estimatorRate: 35,
     estimatorCovers: 'A buffet or drop-off spread with one server per 35 guests if you switch staffing on.',
-    publishedBracket: '$15 to $40 per guest for drop-off trays and boxed lunches',
-    publishedSourceIds: ['carthage', 'zerocater', 'kanteen'],
+    publishedBracket: '$12 to $48 per guest for drop-off trays and boxed lunches',
+    publishedSourceIds: ['zerocater', 'kanteen'],
     caveat:
       'The $35 rate sits in the upper half of the drop-off bracket, which is where a labeled, set-up office lunch lands.',
   },
@@ -47,8 +47,8 @@ export const EVENT_TYPE_PRICES: EventTypePrice[] = [
     name: 'Wedding reception',
     estimatorRate: 65,
     estimatorCovers: 'A plated or staffed buffet dinner for a seated guest list.',
-    publishedBracket: '$30 to $80 per guest for a staffed buffet, $70 to $200+ for plated full service',
-    publishedSourceIds: ['carthage', 'zerocater', 'kanteen'],
+    publishedBracket: '$20 to $80 per guest for a staffed buffet, $70 to $210+ for plated full service',
+    publishedSourceIds: ['zerocater', 'kanteen'],
     caveat:
       'The $65 rate is below the published plated bracket, which starts at $70. Read it as a buffet reception with some staff, not a plated dinner with captains.',
   },
@@ -57,8 +57,8 @@ export const EVENT_TYPE_PRICES: EventTypePrice[] = [
     name: 'Private party, birthday or anniversary',
     estimatorRate: 45,
     estimatorCovers: 'A buffet or live stations for a mixed guest list, with staffing if you want it.',
-    publishedBracket: '$13 to $25 per guest for a taco bar, $30 to $80 for a buffet or chef stations',
-    publishedSourceIds: ['tacomell', 'tacoman', 'carthage', 'zerocater'],
+    publishedBracket: '$11 to $25 per guest for a taco bar, $20 to $80 for a buffet or chef stations',
+    publishedSourceIds: ['tacomell', 'tacoman', 'zerocater'],
     caveat:
       'The span between those two brackets is the widest on this page, and it is the format, not the headcount, that decides which one you land in.',
   },
@@ -67,7 +67,7 @@ export const EVENT_TYPE_PRICES: EventTypePrice[] = [
     name: 'Taco bar or casual party',
     estimatorRate: 25,
     estimatorCovers: 'A taco cart or taco bar set up on site, self-serve or with taqueros.',
-    publishedBracket: '$13 to $25 per guest',
+    publishedBracket: '$11 to $25 per guest',
     publishedSourceIds: ['tacomell', 'tacoman'],
     caveat:
       'The $25 rate is the top of the published bracket, which is full service with cooks on site rather than a self-serve bar.',
@@ -92,11 +92,11 @@ export const COST_DRIVERS: CostDriver[] = [
   {
     id: 'service-style',
     name: 'The service style you pick',
-    figure: '$13 to $200+ per guest',
+    figure: '$11 to $210+ per guest',
     detail:
-      'A taco bar starts at $13 per guest and plated full service runs past $200. That is a wider spread than any other decision on this page, and it is decided before the menu is.',
-    source: 'Carthage Kitchen, Taco Mell, Taco Man, Zerocater, Kanteen',
-    sourceIds: ['carthage', 'tacomell', 'tacoman', 'zerocater', 'kanteen'],
+      'A taco bar starts at $11 per guest and plated full service runs past $210. That is a wider spread than any other decision on this page, and it is decided before the menu is.',
+    source: 'Taco Mell, Taco Man, Zerocater, Kanteen',
+    sourceIds: ['tacomell', 'tacoman', 'zerocater', 'kanteen'],
   },
   {
     id: 'headcount',
@@ -110,29 +110,29 @@ export const COST_DRIVERS: CostDriver[] = [
   {
     id: 'staff',
     name: 'Whether staff stay on site',
-    figure: '$35 to $60 an hour',
+    figure: '$40 to $60 an hour',
     detail:
-      'Per person, for service and cleanup, usually with a four hour minimum. Our estimator models it as one server per 35 guests at about $250 a server, so 100 guests adds roughly $750 if you switch staffing on.',
-    source: 'Tastefully Yours, and the estimator on this site',
-    sourceIds: ['tastefully'],
+      'Per person, for service and cleanup, with a four hour minimum being typical and one server per 20 to 25 guests on a buffet. Our estimator models it as one server per 35 guests at about $250 a server, so 100 guests adds roughly $750 if you switch staffing on.',
+    source: 'Zerocater, and the estimator on this site',
+    sourceIds: ['zerocater'],
   },
   {
     id: 'service-charge',
     name: 'Service charge and gratuity',
-    figure: '15% to 22%, plus 15% to 20%',
+    figure: '18% to 22%',
     detail:
-      'Both are charged on the food and beverage subtotal when staff are involved. Together they can add more than 40% to the food line, and two quotes that look far apart are often the same price with only one of them carrying these lines.',
-    source: 'Tastefully Yours',
-    sourceIds: ['tastefully'],
+      'A service charge is charged on the food subtotal when staff are involved, and gratuity is often the same line again or folded into it. Together they can add more than 40% to the food line, and two quotes that look far apart are often the same price with only one of them carrying these lines.',
+    source: 'Zerocater',
+    sourceIds: ['zerocater'],
   },
   {
     id: 'delivery',
     name: 'Delivery and distance',
-    figure: '$50 to $200+',
+    figure: '$20 to $200',
     detail:
-      'A delivery or fuel fee to move food anywhere in LA County, higher outside the caterer radius. Food trucks are usually free within 20 to 30 miles, then $1.50 to $3 a mile or a flat $100 to $300.',
-    source: 'Tastefully Yours, SavorCity',
-    sourceIds: ['tastefully', 'savorcity'],
+      'A delivery or fuel fee to move food anywhere in LA County, higher outside the caterer radius. Local drops run $20 to $60, cross-zone runs add $30 to $60, and $50 to $200 is typical once setup and distance are counted.',
+    source: 'Zerocater, Kanteen',
+    sourceIds: ['zerocater', 'kanteen'],
   },
   {
     id: 'bar-rentals',
@@ -162,44 +162,36 @@ export const WORKED_GUESTS = 100;
 export const WORKED_LINES: WorkedLine[] = [
   {
     label: 'Food, staffed buffet or chef stations',
-    basis: '100 guests × $30 to $80 per guest',
-    low: 3000,
+    basis: '100 guests × $20 to $80 per guest',
+    low: 2000,
     high: 8000,
-    source: 'Carthage Kitchen, Zerocater, Kanteen',
-    sourceIds: ['carthage', 'zerocater', 'kanteen'],
+    source: 'Zerocater, Kanteen',
+    sourceIds: ['zerocater', 'kanteen'],
   },
   {
     label: 'Service charge',
-    basis: '15% to 22% of the food line',
-    low: 450,
+    basis: '18% to 22% of the food line',
+    low: 360,
     high: 1760,
-    source: 'Tastefully Yours',
-    sourceIds: ['tastefully'],
-  },
-  {
-    label: 'Gratuity',
-    basis: '15% to 20% of the food line',
-    low: 450,
-    high: 1600,
-    source: 'Tastefully Yours',
-    sourceIds: ['tastefully'],
+    source: 'Zerocater',
+    sourceIds: ['zerocater'],
   },
   {
     label: 'On-site staff',
-    basis: '3 servers × a 4 hour minimum × $35 to $60 an hour',
-    low: 420,
+    basis: '3 servers × a 4 hour minimum × $40 to $60 an hour',
+    low: 480,
     high: 720,
-    source: 'Tastefully Yours, at the estimator’s one-server-per-35-guests ratio',
-    sourceIds: ['tastefully'],
+    source: 'Zerocater, at the estimator’s one-server-per-35-guests ratio',
+    sourceIds: ['zerocater'],
     sourceNote: 'at the one-server-per-35-guests ratio the estimator uses',
   },
   {
     label: 'Delivery',
     basis: 'one drop inside the caterer radius',
-    low: 50,
+    low: 20,
     high: 200,
-    source: 'Tastefully Yours',
-    sourceIds: ['tastefully'],
+    source: 'Zerocater, Kanteen',
+    sourceIds: ['zerocater', 'kanteen'],
   },
 ];
 
@@ -224,7 +216,7 @@ export const COST_LOS_ANGELES_FAQ: CostFaq[] = [
   {
     question: 'How far off is a planning estimate from the real quote?',
     answer:
-      'Usually the food line is close and the lines around it are not. Service charge of 15% to 22% and gratuity of 15% to 20% are charged on the food subtotal when staff are involved, delivery runs $50 to $200+, staff runs $35 to $60 an hour per person, and sales tax is on top. Those lines alone can put a written quote 30% to 40% above the per-guest bracket you started from.',
+      'Usually the food line is close and the lines around it are not. A service charge of 18% to 22% is charged on the food subtotal when staff are involved, gratuity is often the same line again, delivery runs $20 to $200, staff runs $40 to $60 an hour per person, and sales tax is on top. Those lines alone can put a written quote 30% to 40% above the per-guest bracket you started from.',
   },
   {
     question: 'Why do two caterers quote the same menu so differently?',

@@ -171,12 +171,12 @@ export const COST_COMPONENTS: CostComponent[] = [
   {
     label: 'Service charge',
     detail:
-      'When staff are involved, a service charge is usually added to the food and beverage subtotal, commonly in the 15% to 22% range. It is not the same thing as gratuity, though some caterers bundle both into one line. Ask which one you are looking at.',
+      'When staff are involved, a service charge is usually added to the food and beverage subtotal, commonly in the 18% to 22% range. It is not the same thing as gratuity, though some caterers bundle both into one line. Ask which one you are looking at.',
   },
   {
     label: 'Gratuity',
     detail:
-      'Commonly 15% to 20% when the caterer\u2019s own staff serve, and sometimes left to your discretion. Two quotes can look 20% apart and be the same price because only one of them includes it.',
+      'Often folded into the service charge as a single line, and sometimes left to your discretion. Two quotes can look 20% apart and be the same price because only one of them includes it.',
   },
   {
     label: 'Sales tax',

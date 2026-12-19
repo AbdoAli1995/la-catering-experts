@@ -19,12 +19,6 @@ export interface CostSource {
 
 export const COST_SOURCES: CostSource[] = [
   {
-    id: 'carthage',
-    name: 'Carthage Kitchen, Los Angeles',
-    url: 'https://carthagekitchen.com/resources/how-much-does-catering-cost-in-los-angeles',
-    note: 'An LA caterer publishing per-guest brackets by service style for 2026.',
-  },
-  {
     id: 'zerocater',
     name: 'Zerocater, Los Angeles office catering',
     url: 'https://zerocater.com/blog/office-catering-cost-los-angeles/',
@@ -37,10 +31,10 @@ export const COST_SOURCES: CostSource[] = [
     note: 'LA corporate pricing with per-person rates that fall as headcount rises.',
   },
   {
-    id: 'tastefully',
-    name: 'Tastefully Yours, Los Angeles',
-    url: 'https://tastefullyyours.com/catering-prices-service-fees-estimates-los-angeles/',
-    note: 'An LA caterer publishing the fees that sit on top of the per-person price.',
+    id: 'cdtfa',
+    name: 'California Department of Tax and Fee Administration, tax rates by city',
+    url: 'https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx',
+    note: 'The state publisher of the sales tax rate that applies at the delivery address.',
   },
   {
     id: 'tacomell',
@@ -59,12 +53,6 @@ export const COST_SOURCES: CostSource[] = [
     name: 'Best Food Trucks (2,613 real bookings)',
     url: 'https://www.bestfoodtrucks.com/blog/how-much-does-it-cost-to-hire-a-food-truck-2026',
     note: 'Food truck booking data: median booking, middle 50% and per-person range.',
-  },
-  {
-    id: 'savorcity',
-    name: 'SavorCity food truck guide',
-    url: 'https://savorcity.co/guide/food-truck-catering-cost',
-    note: 'Food truck minimums, travel fees and a worked per-guest example.',
   },
   {
     id: 'cateringfinder',
@@ -92,42 +80,42 @@ export const STYLE_BANDS: StyleBand[] = [
   {
     id: 'taco-bar',
     style: 'Taco bar or taco cart',
-    low: 13,
+    low: 11,
     high: 25,
     includes:
       'Meats, tortillas, salsas, rice and beans, set up on site. Self-service sits at the bottom, on-site taqueros at the top.',
     sourceIds: ['tacomell', 'tacoman'],
     caveat:
-      'The cheapest catering format in Los Angeles. Self-service taco bars start around $13 per guest, full service with cooks on site around $17 to $19.',
+      'The cheapest catering format in Los Angeles. Taco Man publishes $11 per guest for pickup, $13 for buffet delivery and $14 with cooks on site; Taco Mell\u2019s self-service bar works out to $11 per guest at 50 guests, full service to about $15.',
   },
   {
     id: 'drop-off',
     style: 'Drop-off trays and boxed lunches',
-    low: 15,
-    high: 40,
+    low: 12,
+    high: 48,
     includes:
       'Food delivered in trays or boxes, set down and labeled, with disposables. No staff stay on site.',
-    sourceIds: ['carthage', 'zerocater', 'kanteen'],
+    sourceIds: ['zerocater', 'kanteen'],
     caveat:
       'Office lunch orders usually land at the bottom of this band; a labeled, set-up drop-off buffet with chafing dishes lands at the top.',
   },
   {
     id: 'buffet',
     style: 'Buffet and chef stations',
-    low: 30,
+    low: 20,
     high: 80,
     includes:
       'Self-serve buffet or attended live stations, service equipment, chafing dishes and some staff on site.',
-    sourceIds: ['carthage', 'zerocater', 'kanteen'],
+    sourceIds: ['zerocater', 'kanteen'],
   },
   {
     id: 'food-truck',
     style: 'Food truck',
-    low: 15,
+    low: 22,
     high: 38,
     includes:
       'A truck parked at your venue serving a set menu for two to three hours, usually with a guest minimum.',
-    sourceIds: ['savorcity', 'bestfoodtrucks'],
+    sourceIds: ['bestfoodtrucks'],
     caveat:
       'Trucks are usually priced as a minimum spend rather than per head. Across 2,613 real bookings the middle 50% ran $1,500 to $2,800, with a median of $1,900.',
   },
@@ -135,11 +123,11 @@ export const STYLE_BANDS: StyleBand[] = [
     id: 'plated',
     style: 'Plated, full service',
     low: 70,
-    high: 200,
+    high: 210,
     openEnded: true,
     includes:
       'Courses served to seats by captains and servers, usually with china, glassware and linen, plus setup and clearing.',
-    sourceIds: ['carthage', 'zerocater', 'kanteen'],
+    sourceIds: ['zerocater', 'kanteen'],
     caveat:
       'The ceiling is open. Awards-season and studio events in LA regularly clear $200 per guest all-in.',
   },
@@ -190,33 +178,23 @@ export const PUBLISHED_TABLES: PublishedTable[] = [
 export const EXTRA_CHARGES: { label: string; detail: string; sourceId: string }[] = [
   {
     label: 'Delivery or fuel fee',
-    detail: '$50 to $200+ to move food anywhere in LA County, higher for venues outside the caterer\u2019s radius.',
-    sourceId: 'tastefully',
+    detail: '$20 to $200 to move food anywhere in LA County: local drops run $20 to $60 and cross-zone runs add $30 to $60, with $50 to $200 typical once setup and distance are counted. Higher for venues outside the caterer\u2019s radius.',
+    sourceId: 'zerocater',
   },
   {
     label: 'On-site staff',
-    detail: '$35 to $60 per hour per person for service and cleanup, often with a four-hour minimum.',
-    sourceId: 'tastefully',
+    detail: '$40 to $60 per hour per server for service and cleanup, with a four-hour minimum being typical. One server per 20 to 25 guests on a buffet.',
+    sourceId: 'zerocater',
   },
   {
     label: 'Service charge',
-    detail: 'Typically 15% to 22% of the food and beverage subtotal when staff are involved. Ask whether it is the same line as gratuity.',
-    sourceId: 'tastefully',
-  },
-  {
-    label: 'Gratuity',
-    detail: 'Commonly 15% to 20%, and sometimes left to your discretion. Two quotes can look 20% apart and be the same price because only one includes it.',
-    sourceId: 'tastefully',
+    detail: '18% to 22% of the food subtotal when staff are involved. Ask whether it is the same line as gratuity, because two quotes can look 20% apart and be the same price when only one includes both.',
+    sourceId: 'zerocater',
   },
   {
     label: 'Sales tax',
-    detail: 'Charged at the rate for the delivery address in Los Angeles County. Rates differ between cities.',
-    sourceId: 'tastefully',
-  },
-  {
-    label: 'Truck travel, power and permits',
-    detail: 'Truck travel is often free within 20 to 30 miles, then $1.50 to $3 a mile or a flat $100 to $300. Generators run $100 to $250 without a 50-amp hookup, park permits $50 to $300, and extra time $150 to $400 an hour.',
-    sourceId: 'savorcity',
+    detail: 'Charged at the rate for the delivery address in Los Angeles County, and the rate differs between cities. The California Department of Tax and Fee Administration publishes the current rate for each city.',
+    sourceId: 'cdtfa',
   },
   {
     label: 'Package minimums',
@@ -253,7 +231,7 @@ export const COST_FAQ: CostFaq[] = [
   {
     question: 'How much does catering cost per person in Los Angeles?',
     answer:
-      'Between about $13 and $200 per guest, and the service style decides most of it. A taco bar runs $13 to $25 per guest, drop-off trays and boxed lunches $15 to $40, a buffet or chef stations $30 to $80, a food truck $15 to $38, and plated full service $70 to $200 or more. Those are the brackets Los Angeles caterers publish for 2026, not quotes.',
+      'Between about $11 and $210 per guest, and the service style decides most of it. A taco bar runs $11 to $25 per guest, drop-off trays and boxed lunches $12 to $48, a buffet or chef stations $20 to $80, a food truck $22 to $38, and plated full service $70 to $210 or more. Those are the brackets Los Angeles caterers publish for 2026, not quotes.',
   },
   {
     question: 'How much does catering cost for 50 people?',
@@ -263,12 +241,12 @@ export const COST_FAQ: CostFaq[] = [
   {
     question: 'Is drop-off catering cheaper than full service?',
     answer:
-      'Yes, usually by half or more. Drop-off is $15 to $40 per guest because nobody stays to serve or clear. Plated full service is $70 to $200+ because you are paying for servers, captains, china, linen and clearing on top of the food.',
+      'Yes, usually by half or more. Drop-off is $12 to $48 per guest because nobody stays to serve or clear. Plated full service is $70 to $210+ because you are paying for servers, captains, china, linen and clearing on top of the food.',
   },
   {
     question: 'Why do two catering quotes for the same event differ so much?',
     answer:
-      'Because the per-person number is rarely the whole price. Staffing runs $35 to $60 an hour per person, delivery $50 to $200, and service charge plus gratuity commonly add 30% or more between them, on top of sales tax. Two quotes that look $30 apart per head are often the same price once those lines are counted on one side and not the other.',
+      'Because the per-person number is rarely the whole price. Staffing runs $40 to $60 an hour per person, delivery $20 to $200, and a service charge of 18% to 22% plus gratuity commonly add 30% or more between them, on top of sales tax. Two quotes that look $30 apart per head are often the same price once those lines are counted on one side and not the other.',
   },
   {
     question: 'Does the price per person go down for bigger events?',
