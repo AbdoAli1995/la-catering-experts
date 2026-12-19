@@ -55,7 +55,7 @@ const SourceLink: React.FC<{ id: string; comma?: boolean }> = ({ id, comma }) =>
 const workedLow = WORKED_LINES.reduce((total, line) => total + line.low, 0);
 const workedHigh = WORKED_LINES.reduce((total, line) => total + line.high, 0);
 
-const USED_SOURCE_IDS = ['carthage', 'zerocater', 'kanteen', 'tastefully', 'tacomell', 'tacoman', 'savorcity'];
+const USED_SOURCE_IDS = ['zerocater', 'kanteen', 'tacomell', 'tacoman', 'bestfoodtrucks', 'cateringfinder', 'cdtfa'];
 
 export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProps> = ({ onNavigate }) => {
   return (

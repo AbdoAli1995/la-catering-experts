@@ -57,7 +57,7 @@ const SourceLink: React.FC<{ id: string }> = ({ id }) => {
   );
 };
 
-const USED_SOURCE_IDS = ['carthage-film', 'toolsforfilm', 'ouioui', 'yummy', 'touchofparadise'];
+const USED_SOURCE_IDS = ['toolsforfilm', 'ouioui', 'yummy', 'touchofparadise'];
 
 export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavigate }) => {
   const filmCatererCount = FILM_GROUPS_WITH_CATERERS.reduce((total, group) => total + group.caterers.length, 0);
@@ -258,9 +258,9 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
       <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">What it costs by crew size</h2>
         <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
-          This is one Los Angeles caterer&rsquo;s published estimate for a production order, all-in: food, staff,
-          delivery and setup, before California sales tax. It is here because it is the only table we found that prices a
-          crew meal by headcount, not because it is the market average.
+          Two worked examples from the Tools for Film crew catering guide, kept as that guide prints them: a 20 person
+          crew on a two meal day, and a 60 person commercial on a three meal day, each before contingency and sales tax.
+          They are here to show how far the per-person figure moves with the length of the day.
         </p>
 
         <div className="overflow-x-auto">
@@ -292,10 +292,9 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
           </table>
         </div>
         <p className="mt-3 text-xs text-gray-700 leading-relaxed">
-          Read from <SourceLink id="carthage-film" /> on 12 December 2026. Their packages start at $25 a guest from 15
-          guests, with 8 days minimum lead time, and the per-guest floor falls to about $22 as the crew grows because
-          staff, delivery and setup are shared across the room. The ceiling is the menu, not the headcount: $54 a guest
-          at the top of a 25 crew order against $95 at the top of a 50 crew order.
+          Read from <SourceLink id="toolsforfilm" /> on 19 December 2026. The guide builds each day from per-head meal
+          rates (breakfast $12 to $18, lunch $14 to $20, dinner or a second meal $18 to $28 in the high-cost column that
+          covers Los Angeles) plus craft services at $3 to $5 a head, then adds a 15% contingency.
         </p>
 
         <div className="mt-8">
