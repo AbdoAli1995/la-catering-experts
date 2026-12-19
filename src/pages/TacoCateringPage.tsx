@@ -2,8 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { TACO_PROVIDERS } from '../data/caterers';
 import { tagLabel } from '../data/tagLabels';
 import { DishList, PriceTag } from '../components/VendorDetails';
+import { CompanyPhotoFigure } from '../components/CompanyPhoto';
+import { photoFor } from '../data/companyPhotos';
+import { COMPANY_PAGES } from '../data/companyPages';
+import { TACO_PAGE_FAQ } from '../data/tacoPageFaq';
 import type { TacoProvider } from '../types';
-import { Search, Flame, Truck, Utensils, MapPin, ExternalLink } from 'lucide-react';
+import { Search, Flame, Truck, Utensils, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import { SEO } from '../routes';
 
 interface TacoCateringPageProps {
@@ -45,6 +49,14 @@ const SPECIALTY_BY_ID: Record<string, string[]> = {
   'tacos-tamix': ['al-pastor'],
   'soho-taco': ['gourmet-fusion'],
 };
+
+/**
+ * The directory profile of each taco provider, keyed by the same id.
+ *
+ * The profile path comes from the company pages rather than being rebuilt from
+ * the id, so a card can never point at a slug that does not exist.
+ */
+const PROFILE_PATH_BY_ID = new Map(COMPANY_PAGES.map((page) => [page.company.id, page.path]));
 
 const getSpecialties = (provider: TacoProvider): string[] =>
   provider.tags ?? SPECIALTY_BY_ID[provider.id] ?? [];
@@ -120,7 +132,8 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
           Find Taco Catering in Los Angeles
         </h1>
         <p className="text-sm sm:text-base text-gray-600 max-w-3xl leading-relaxed mb-6">
-          Compare mobile taco carts, taco trucks, on-site taco bars and authentic Mexican event catering services across Southern California.
+          Compare mobile taco cart catering, taco trucks, on-site taco bars and authentic Mexican event catering services across Southern California
+          for corporate events, large-scale company parties, weddings and private celebrations.
           Explore verified providers and contact them directly for custom menus, availability, and quotes.
         </p>
 
@@ -209,7 +222,8 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
       {/* Grid of Providers */}
       {filteredProviders.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredProviders.map(({ provider, specialties }) => {
+          {filteredProviders.map(({ provider, specialties }, index) => {
+            const profilePath = PROFILE_PATH_BY_ID.get(provider.id);
             const { label, Icon } = provider.category.includes('truck')
               ? { label: 'Taco Truck', Icon: Truck }
               : provider.category.includes('mobile')
@@ -221,8 +235,14 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             return (
               <article
                 key={provider.id}
-                className="bg-white rounded-xl border border-gray-200 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between"
+                className="company-card relative isolate bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden"
               >
+                <CompanyPhotoFigure
+                  photo={photoFor(provider.id)}
+                  companyName={provider.name}
+                  eager={index < 3}
+                />
+                <div className="p-6 flex flex-1 flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200">
@@ -236,8 +256,21 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     )}
                   </div>
 
+                  {/* The card opens this provider's page on this site, the same way
+                      every card on /companies does: the whole card is the link, and
+                      the provider's own website is the second stop. */}
                   <h3 className="text-lg font-bold text-gray-900 mb-2 leading-tight">
-                    {provider.name}
+                    {profilePath ? (
+                      <a
+                        href={profilePath}
+                        className="company-card__profile-link inline-flex items-start gap-1 hover:text-amber-800 hover:underline"
+                      >
+                        <span>{provider.name}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-gray-500 mt-1" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      provider.name
+                    )}
                   </h3>
 
                   <p className="text-xs text-gray-600 mb-3 leading-relaxed">
@@ -274,7 +307,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                 </div>
 
                 <div>
-                  <div className="flex items-start gap-1 text-xs text-gray-500 mb-4 pt-2 border-t border-gray-100">
+                  <div className="flex items-start gap-1 text-xs text-gray-500 mb-3 pt-2 border-t border-gray-100">
                     <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
                     <span className="text-[11px]">{provider.area}</span>
                   </div>
@@ -283,11 +316,12 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     href={provider.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs transition"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-amber-800 hover:underline"
                   >
-                    <span>Visit Official Website</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Visit their official website</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
+                </div>
                 </div>
               </article>
             );
@@ -317,6 +351,8 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             Ask whether your quote includes on-site taqueros, grilling setup, service window duration (typically 2–3 hours),
             travel fees, cleanup, taxes, and gratuity. For taco trucks, verify parking footprint clearance and venue street permits.
             Ensure options for vegetarians (grilled nopales, rajas con crema, mushrooms) and confirm minimum guest guarantees.
+            For a corporate event, ask whether the cart can be custom-branded with your logo, and whether printing on the cart,
+            signage or napkins is included or billed as an extra.
           </p>
         </div>
 
@@ -355,8 +391,8 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             </li>
           </ul>
           <p className="text-sm text-gray-600 leading-relaxed mb-3">
-            What it costs: a taco bar runs $11 to $25 per person in Los Angeles on the published brackets behind this guide,
-            before tax, service charge and gratuity. A 500-delegate lunch works out to $6,500 to $12,500 of food, plus staffing
+            What it costs: average taco catering prices in Los Angeles run $11 to $25 per person on the published brackets behind this guide,
+            before tax, service charge and gratuity. A 500-delegate lunch works out to $5,500 to $12,500 of food, plus staffing
             and the venue&rsquo;s service charge. The full breakdown is on the catering costs page.
           </p>
           <p className="text-sm text-gray-600 leading-relaxed">
@@ -368,33 +404,12 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             Convention and conference taco catering questions
           </h3>
           <div className="space-y-3">
-            <div className="p-4 bg-gray-50 rounded-xl">
-              <h4 className="font-semibold text-gray-900 text-sm mb-1">
-                Can you serve taco catering inside a convention center or hotel ballroom?
-              </h4>
-              <p className="text-xs text-gray-700 leading-relaxed">
-                It depends on the venue&rsquo;s rules on open flame, not on the caterer. Ask the venue for its cooking policy and
-                its list of approved caterers first, then ask the caterer whether the cart runs without propane.
-              </p>
-            </div>
-            <div className="p-4 bg-gray-50 rounded-xl">
-              <h4 className="font-semibold text-gray-900 text-sm mb-1">
-                How much is taco catering for a 500-person conference?
-              </h4>
-              <p className="text-xs text-gray-700 leading-relaxed">
-                Between $11 and $25 per person on the published Los Angeles brackets, so roughly $5,500 to $12,500 before tax,
-                service charge and gratuity. Staffing, the venue&rsquo;s service charge and rentals sit on top.
-              </p>
-            </div>
-            <div className="p-4 bg-gray-50 rounded-xl">
-              <h4 className="font-semibold text-gray-900 text-sm mb-1">
-                How long does it take to serve tacos to 500 people?
-              </h4>
-              <p className="text-xs text-gray-700 leading-relaxed">
-                About an hour on a single line. For a 45-minute break that means two or three stations, or tableside service,
-                planned into the run sheet before the day rather than discovered on it.
-              </p>
-            </div>
+            {TACO_PAGE_FAQ.map((entry) => (
+              <div key={entry.question} className="p-4 bg-gray-50 rounded-xl">
+                <h4 className="font-semibold text-gray-900 text-sm mb-1">{entry.question}</h4>
+                <p className="text-xs text-gray-700 leading-relaxed">{entry.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
 
