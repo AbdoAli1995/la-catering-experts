@@ -1,8 +1,10 @@
-import React, { useState, useId } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { Calculator, CheckCircle2, DollarSign, Users, Calendar, Sparkles } from 'lucide-react';
 import { submitWeb3Form } from '../lib/web3forms';
 import { EXTRA_CHARGES } from '../data/cateringCosts';
 import { SEO } from '../routes';
+import { companyForEstimate, companyPath } from '../data/companyPages';
+import { formatPrice } from './VendorDetails';
 
 interface CostEstimatorProps {
   onNavigate: (view: string) => void;
@@ -10,6 +12,14 @@ interface CostEstimatorProps {
 
 const GUEST_MIN = 10;
 const GUEST_MAX = 2000;
+
+const formatTotal = (amount: number) => {
+  const rounded = Math.round(amount * 100) / 100;
+  return rounded.toLocaleString('en-US', {
+    minimumFractionDigits: Number.isInteger(rounded) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+};
 
 /** Clamp a guest count into the range the estimate supports. */
 const clampGuestCount = (raw: string | number): number => {
@@ -36,8 +46,22 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const phoneId = useId();
   const dateId = useId();
 
-  const [rate, setRate] = useState<number>(35);
+  const [rateOption, setRateOption] = useState('35');
   const [eventTypeLabel, setEventTypeLabel] = useState<string>('Corporate Event ($35/guest)');
+  const [vendorRate, setVendorRate] = useState<ReturnType<typeof companyForEstimate>>(null);
+  const usingVendorRate = rateOption === 'vendor' && vendorRate !== null;
+  const rate = usingVendorRate ? vendorRate.price.amount : Number(rateOption);
+  const vendorLabel = vendorRate ? `${vendorRate.company.name} (${formatPrice(vendorRate.price)})` : '';
+
+  // Resolve the company from the shared data, never a price from the URL.
+  // This runs after hydration: the default markup still matches the static homepage.
+  useEffect(() => {
+    const selection = companyForEstimate(new URLSearchParams(window.location.search).get('caterer'));
+    if (!selection) return;
+    setVendorRate(selection);
+    setRateOption('vendor');
+    setEventTypeLabel(`${selection.company.name} (${formatPrice(selection.price)})`);
+  }, []);
   const [guestInput, setGuestInput] = useState<string>('50');
 
   // Add-ons
@@ -71,8 +95,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const grandTotal = baseFoodTotal + staffEstimate + barEstimate + rentalsEstimate;
 
   const handleEventTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const val = parseFloat(e.target.value);
-    setRate(val);
+    setRateOption(e.target.value);
     const selectedOption = e.target.options[e.target.selectedIndex].text;
     setEventTypeLabel(selectedOption);
   };
@@ -100,7 +123,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
       event_date: eventDate || 'not provided',
       event_type: eventTypeLabel,
       guest_count: String(guests),
-      estimated_total: `$${grandTotal.toLocaleString('en-US')}`,
+      estimated_total: `$${formatTotal(grandTotal)}`,
       add_ons: addOns,
     });
 
@@ -134,15 +157,24 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
           </label>
           <select
             id={eventTypeId}
-            value={rate}
+            value={rateOption}
             onChange={handleEventTypeChange}
             className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-sm font-medium text-gray-900 focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
           >
+            {vendorRate && <option value="vendor">{vendorLabel}</option>}
             <option value="35">Corporate Event ($35/guest)</option>
             <option value="65">Wedding Reception ($65/guest)</option>
             <option value="45">Private Party ($45/guest)</option>
             <option value="25">Taco Bar / Casual ($25/guest)</option>
           </select>
+          {usingVendorRate && (
+            <p className="mt-2 text-xs leading-relaxed text-gray-700">
+              Planning estimate using the rate listed for{' '}
+              <a href={companyPath(vendorRate.company)} className="font-semibold text-amber-800 underline">{vendorRate.company.name}</a>.
+              {vendorRate.price.note && ` Published terms: ${vendorRate.price.note}.`}{' '}
+              Confirm current pricing and guest minimums with the caterer.
+            </p>
+          )}
         </div>
 
         {/* Guest Count */}
@@ -231,7 +263,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
             Estimated Planning Total:
           </div>
           <div className="text-3xl sm:text-4xl font-extrabold text-amber-800 my-1 tracking-tight">
-            ${grandTotal.toLocaleString('en-US')}
+            ${formatTotal(grandTotal)}
           </div>
           <div className="text-xs text-amber-900 font-medium">
             ≈ ${(grandTotal / guests).toFixed(2)} per guest &bull; {guests} guests
@@ -386,7 +418,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
               Estimate Sent
             </h4>
             <p className="text-xs text-gray-600 mb-4 max-w-sm mx-auto">
-              Your estimate of <strong>${grandTotal.toLocaleString()}</strong> for{' '}
+              Your estimate of <strong>${formatTotal(grandTotal)}</strong> for{' '}
               <strong>{guests} guests</strong> ({eventTypeLabel}) and your contact details were sent to Los Angeles
               Catering Experts, and a reply goes to <strong>{email}</strong>. Nothing was booked and no payment was
               taken. The directory lists caterers you contact directly.

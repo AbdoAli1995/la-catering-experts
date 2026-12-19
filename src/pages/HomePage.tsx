@@ -115,7 +115,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Main Estimator Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="estimator" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
             Instant Los Angeles Event Cost Calculator

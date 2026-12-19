@@ -19,8 +19,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ, COMPANY_PAGES, photoFor, formatPrice } =
   await import(pathToFileURL(ssrEntry).href);
+const companyPagesByPath = new Map(COMPANY_PAGES.map((page) => [page.path, page]));
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
 /**
@@ -94,7 +95,7 @@ function replaceOnce(html, pattern, replacement, label) {
         'Update scripts/prerender.mjs to match index.html.'
     );
   }
-  return html.replace(pattern, replacement);
+  return html.replace(pattern, () => replacement);
 }
 
 const urlFor = (routePath) => `${SITE}${routePath}`;
@@ -208,6 +209,36 @@ function jsonLdFor(route) {
             : { '@type': 'Organization', name: company.name },
         })),
       };
+    }
+
+    const companyPage = companyPagesByPath.get(route.path);
+    if (companyPage) {
+      const { company } = companyPage;
+      const businessId = `${url}#caterer`;
+      const photo = photoFor(company.id);
+      pageNode.mainEntity = { '@id': businessId };
+      pageNode.breadcrumb = { '@id': `${url}#breadcrumb` };
+      graph.push(
+        {
+          '@type': 'LocalBusiness',
+          '@id': businessId,
+          name: company.name,
+          url: company.url,
+          description: company.description,
+          areaServed: company.area,
+          image: photo ? urlFor(photo.src) : undefined,
+          priceRange: company.price ? formatPrice(company.price) : undefined,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Catering directory', item: `${SITE}/companies` },
+            { '@type': 'ListItem', position: 3, name: company.name, item: url },
+          ],
+        }
+      );
     }
 
     graph.push(pageNode);
@@ -347,7 +378,7 @@ function jsonLdFor(route) {
     { '@context': 'https://schema.org', '@graph': graph },
     null,
     2
-  )}\n  </script>`;
+  ).replace(/</g, '\\u003c')}\n  </script>`;
 }
 
 function withHead(html, route) {
@@ -465,6 +496,16 @@ for (const route of PRERENDER_ROUTES) {
 
   written.push({ path: route.path, file: path.relative(root, target), title, canonical, h1: h1s[0], bytes: Buffer.byteLength(onDisk) });
 }
+
+// Preserve all hand-maintained sitemap metadata and generate company URLs from
+// the same records that drive the directory and the prerenderer.
+const sitemap = await readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8');
+const companyUrls = COMPANY_PAGES.map(({ path }) => `  <url><loc>${escapeHtml(urlFor(path))}</loc></url>`).join('\n');
+await writeFile(
+  path.join(distDir, 'sitemap.xml'),
+  replaceOnce(sitemap, /<\/urlset>/, `${companyUrls}\n</urlset>`, 'sitemap closing tag'),
+  'utf8'
+);
 
 const homeH1 = written[0].h1;
 for (const row of written.slice(1)) {

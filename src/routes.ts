@@ -8,6 +8,7 @@
 import { AREA_PAGES } from './data/areaPages';
 import { DIRECTORY_STATS } from './data/companiesDirectory';
 import { GUIDE_TACOS } from './data/guideTacosPerPerson';
+import { COMPANY_PAGES } from './data/companyPages';
 
 export const SITE = 'https://losangelescateringexperts.com';
 
@@ -104,6 +105,7 @@ export const SEO: Record<string, RouteSeo> = {
     title: 'Do Not Sell or Share My Personal Information | Los Angeles Catering Experts',
     description: 'Opt-out of personal information sharing under CCPA/CPRA guidelines.',
   },
+  ...Object.fromEntries(COMPANY_PAGES.map(({ view, path, title, description }) => [view, { path, title, description }])),
   // One entry per area page, built from the page definitions in
   // src/data/areaPages.ts so a new area cannot ship with a missing title or a
   // duplicated path.
@@ -160,6 +162,9 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'terms.html': 'terms',
   'do-not-sell': 'do-not-sell',
   'do-not-sell.html': 'do-not-sell',
+  ...Object.fromEntries(COMPANY_PAGES.flatMap(({ path, view }) => [
+    [path.slice(1), view], [`${path.slice(1)}.html`, view],
+  ])),
   // Area pages: /catering/<area>, its .html variant, and the view key itself.
   ...(Object.fromEntries(
     AREA_PAGES.flatMap((page) => {
@@ -200,4 +205,5 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO.terms,
   SEO['do-not-sell'],
   ...AREA_PAGES.map((page) => SEO[page.id]),
+  ...COMPANY_PAGES.map(({ view }) => SEO[view]),
 ];

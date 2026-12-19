@@ -10,6 +10,7 @@ import {
 import { DishList, PriceTag } from '../components/VendorDetails';
 import { CompanyPhotoFigure } from '../components/CompanyPhoto';
 import { photoFor } from '../data/companyPhotos';
+import { CATEGORY_LABELS, companyPath } from '../data/companyPages';
 import { ArrowRight, Flame, Search, MapPin, ExternalLink, Users } from 'lucide-react';
 import { SEO } from '../routes';
 
@@ -22,15 +23,6 @@ interface CompaniesPageProps {
 
 /** Real URL for a view, from the route table the app already routes with. */
 const viewPath = (view: string): string => (SEO[view] ?? SEO.calculator).path;
-
-const CATEGORY_LABELS: Record<string, string> = {
-  weddings: 'Wedding Catering',
-  corporate: 'Corporate Events',
-  breakfast: 'Breakfast & Brunch',
-  tacos: 'Taco Catering',
-  vegan: 'Vegan Catering',
-  film: 'Film & TV Sets',
-};
 
 export const CompaniesPage: React.FC<CompaniesPageProps> = ({
   onNavigate,
@@ -240,7 +232,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
               <article
                 key={company.id}
                 id={company.id}
-                className="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden scroll-mt-24"
+                className="company-card relative isolate bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden scroll-mt-24"
               >
                 <CompanyPhotoFigure
                   photo={photoFor(company.id)}
@@ -268,19 +260,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                   </div>
 
                   <h3 className="text-base font-bold text-gray-900 mb-1">
-                    {company.url ? (
-                      <a
-                        href={company.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>{company.name}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
-                      </a>
-                    ) : (
+                    <a
+                      href={companyPath(company)}
+                      className="company-card__profile-link inline-flex items-center gap-1 hover:text-amber-800 hover:underline"
+                    >
                       <span>{company.name}</span>
-                    )}
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-gray-500" aria-hidden="true" />
+                    </a>
                   </h3>
 
                   <p className="text-xs text-gray-600 flex items-center gap-1 mb-2.5">

@@ -5,6 +5,8 @@ import { CookieBanner } from './components/CookieBanner';
 import { HomePage } from './pages/HomePage';
 import { TacoCateringPage } from './pages/TacoCateringPage';
 import { CompaniesPage } from './pages/CompaniesPage';
+import { CompanyPage } from './pages/CompanyPage';
+import { COMPANY_PAGE_BY_VIEW } from './data/companyPages';
 import { CorporateCateringPage } from './pages/CorporateCateringPage';
 import { CateringCostsPage } from './pages/CateringCostsPage';
 import { CateringCostLosAngelesPage } from './pages/CateringCostLosAngelesPage';
@@ -74,6 +76,7 @@ export function App({ initialPath }: AppProps = {}) {
   );
 
   const [currentView, setCurrentView] = useState<string>(initialRoute.view);
+  const companyPage = COMPANY_PAGE_BY_VIEW.get(currentView);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [locationQuery, setLocationQuery] = useState<string>('');
   const [activeFilter, setActiveFilter] = useState<string>('all');
@@ -84,7 +87,7 @@ export function App({ initialPath }: AppProps = {}) {
       const { view, cleanPath } = resolvePathname(window.location.pathname);
 
       if (window.location.pathname !== cleanPath) {
-        window.history.replaceState({}, '', cleanPath);
+        window.history.replaceState({}, '', `${cleanPath}${window.location.search}${window.location.hash}`);
       }
 
       setCurrentView(view);
@@ -154,6 +157,8 @@ export function App({ initialPath }: AppProps = {}) {
             locationQuery={locationQuery}
           />
         )}
+
+        {companyPage && <CompanyPage company={companyPage.company} />}
 
         {currentView === 'corporate-catering' && (
           <CorporateCateringPage onNavigate={navigateTo} />
