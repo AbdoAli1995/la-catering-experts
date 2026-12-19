@@ -14,8 +14,13 @@ interface CompanyPhotoFigureProps {
  *
  * The box is a fixed 4:3 with the intrinsic width and height on the <img>, so
  * the card reserves the space before the file arrives and the grid never jumps.
- * The image fades in on load; if it was already cached, the ref check below
- * marks it loaded on mount so it is never left invisible.
+ *
+ * The photo is visible by default, including in the prerendered HTML and for a
+ * visitor whose browser never runs the app: a photo that is invisible unless
+ * JavaScript runs is a photo a crawler may never see. The fade is a client-side
+ * nicety only - after hydration an image the browser still has to fetch is
+ * hidden again and fades in on load, so a real visitor gets the same fade and
+ * an image that was already decoded is never blanked.
  *
  * A company whose own site had no usable photo gets a neutral placeholder at
  * the same size, so the grid stays even and nothing is padded out with a
@@ -32,12 +37,15 @@ export const CompanyPhotoFigure: React.FC<CompanyPhotoFigureProps> = ({
   companyName,
   eager = false,
 }) => {
-  const [loaded, setLoaded] = useState(false);
+  // Starts visible: the server-rendered markup must show the photo.
+  const [loaded, setLoaded] = useState(true);
   const imgRef = useRef<HTMLImageElement>(null);
   const dishLabel = photo?.dish?.trim();
 
   useEffect(() => {
-    if (imgRef.current?.complete) setLoaded(true);
+    // Only after hydration, and only for an image the browser has not decoded
+    // yet. An already-loaded photo stays visible; nothing flashes.
+    if (imgRef.current && !imgRef.current.complete) setLoaded(false);
   }, []);
 
   if (!photo) {
