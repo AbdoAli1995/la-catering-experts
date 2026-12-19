@@ -288,6 +288,16 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                     <span>Visit Official Website</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
+
+                  {/* Every provider on this page is a directory entry too, so the card
+                      has to lead somewhere a visitor can compare it. Same tab: this is
+                      the same site, not an external link. */}
+                  <a
+                    href={`/companies/${provider.id}`}
+                    className="mt-2 w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 font-bold text-xs transition"
+                  >
+                    <span>See their directory profile</span>
+                  </a>
                 </div>
               </article>
             );
