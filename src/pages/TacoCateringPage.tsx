@@ -127,6 +127,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
             <input
               type="search"
+              aria-label="Search taco providers by name, service, meat or neighborhood"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by provider, service, meat or neighborhood (e.g. Hollywood, truck, pastor)..."
