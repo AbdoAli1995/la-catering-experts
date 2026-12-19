@@ -10,8 +10,9 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onViewPrivacy }) => 
 
   useEffect(() => {
     try {
-      const accepted = localStorage.getItem('cookiesAccepted');
-      if (!accepted) {
+      // Older visitors only have the accept flag, so either one counts as answered.
+      const answered = localStorage.getItem('cookiesConsent') || localStorage.getItem('cookiesAccepted');
+      if (!answered) {
         setVisible(true);
       }
     } catch {
@@ -19,9 +20,21 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onViewPrivacy }) => 
     }
   }, []);
 
-  const handleAccept = () => {
+  // The banner is fixed to the bottom of the window, so while it is up it would sit
+  // on top of whatever the page ends with - on a phone that is the calculator total.
+  // Reserve the space instead of covering it.
+  useEffect(() => {
+    if (!visible) return undefined;
+    const previous = document.body.style.paddingBottom;
+    document.body.style.paddingBottom = '9.5rem';
+    return () => {
+      document.body.style.paddingBottom = previous;
+    };
+  }, [visible]);
+
+  const record = (choice: 'accepted' | 'declined') => {
     try {
-      localStorage.setItem('cookiesAccepted', 'true');
+      localStorage.setItem('cookiesConsent', choice);
     } catch {
       // ignore
     }
@@ -53,10 +66,16 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onViewPrivacy }) => 
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <button
-            onClick={handleAccept}
+            onClick={() => record('accepted')}
             className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-medium rounded-md shadow-xs text-xs sm:text-sm transition cursor-pointer"
           >
             Accept Cookies
+          </button>
+          <button
+            onClick={() => record('declined')}
+            className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-100 font-medium rounded-md border border-gray-600 text-xs sm:text-sm transition cursor-pointer"
+          >
+            Decline
           </button>
         </div>
       </div>

@@ -101,10 +101,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-            Find Local Catering in Greater Los Angeles
+            Los Angeles Catering Cost Calculator
           </h1>
           <p className="text-base sm:text-lg text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Compare independent caterers, private chefs, and taco bars across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach, and the South Bay.
+            Estimate what catering costs per guest for your headcount, then search the directory of independent caterers, private chefs and taco bars across Downtown LA, Beverly Hills, West Hollywood, Culver City, Santa Monica, Burbank, Glendale, Pasadena, Inglewood, Long Beach and the South Bay.
           </p>
 
           <DualSearchBar

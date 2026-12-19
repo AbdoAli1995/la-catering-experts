@@ -20,7 +20,7 @@ export interface RouteSeo {
 export const SEO: Record<string, RouteSeo> = {
   calculator: {
     path: '/',
-    title: 'LA Catering Cost Calculator | Los Angeles Catering Experts',
+    title: 'Los Angeles Catering Cost Calculator | Per-Guest Estimates',
     // "quote" was overpromising: the estimator is a planning estimate, and the
     // page itself says so. Both terms now appear, each where it belongs.
     description:
