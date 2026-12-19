@@ -15,7 +15,7 @@ import {
   Truck,
   Users,
 } from 'lucide-react';
-import { CATERING_COMPANIES } from '../data/caterers';
+import { ALL_COMPANIES } from '../data/caterers';
 import { PriceTag } from '../components/VendorDetails';
 import { FILM_GROUPS_WITH_CATERERS } from '../data/filmCaterers';
 import {
@@ -530,7 +530,7 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
             onClick={() => onNavigate('companies')}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
-            Search all {CATERING_COMPANIES.length} caterers by cuisine and area
+            Search all {ALL_COMPANIES.length} caterers by cuisine and area
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <button

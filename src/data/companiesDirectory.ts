@@ -7,7 +7,7 @@
  * publishes on /catering-costs, reused rather than restated, and they are
  * labelled as planning ranges wherever they appear.
  */
-import { CATERING_COMPANIES, TACO_PROVIDERS } from './caterers';
+import { ALL_COMPANIES, TACO_PROVIDERS } from './caterers';
 import { STYLE_BANDS } from './cateringCosts';
 import type { StyleBand } from './cateringCosts';
 import type { PublishedPrice } from '../types';
@@ -31,7 +31,7 @@ const band = (id: string): StyleBand => {
 const range = (entry: StyleBand): string =>
   `$${entry.low} to $${entry.high}${entry.openEnded ? '+' : ''} per guest`;
 
-const perPersonPrices: PublishedPrice[] = CATERING_COMPANIES.flatMap((company) =>
+const perPersonPrices: PublishedPrice[] = ALL_COMPANIES.flatMap((company) =>
   company.price && company.price.unit.toLowerCase() === 'per person' ? [company.price] : []
 );
 
@@ -41,16 +41,17 @@ const lowestPrice = perPersonPrices.length > 0 ? Math.min(...perPersonPrices.map
 const highestPrice = perPersonPrices.length > 0 ? Math.max(...perPersonPrices.map((price) => price.amount)) : null;
 
 export const DIRECTORY_STATS = {
-  companies: CATERING_COMPANIES.length,
+  companies: ALL_COMPANIES.length,
   tacoProviders: TACO_PROVIDERS.length,
-  corporate: CATERING_COMPANIES.filter((company) => company.categories.includes('corporate')).length,
-  weddings: CATERING_COMPANIES.filter((company) => company.categories.includes('weddings')).length,
-  tacos: CATERING_COMPANIES.filter((company) => company.categories.includes('tacos')).length,
-  film: CATERING_COMPANIES.filter((company) => company.categories.includes('film')).length,
-  breakfast: CATERING_COMPANIES.filter((company) => company.categories.includes('breakfast')).length,
-  withWebsite: CATERING_COMPANIES.filter((company) => Boolean(company.url)).length,
-  withDishes: CATERING_COMPANIES.filter((company) => (company.dishes?.length ?? 0) > 0).length,
-  withPriceLevel: CATERING_COMPANIES.filter((company) => Boolean(company.priceLevel)).length,
+  corporate: ALL_COMPANIES.filter((company) => company.categories.includes('corporate')).length,
+  weddings: ALL_COMPANIES.filter((company) => company.categories.includes('weddings')).length,
+  tacos: ALL_COMPANIES.filter((company) => company.categories.includes('tacos')).length,
+  film: ALL_COMPANIES.filter((company) => company.categories.includes('film')).length,
+  breakfast: ALL_COMPANIES.filter((company) => company.categories.includes('breakfast')).length,
+  vegan: ALL_COMPANIES.filter((company) => company.categories.includes('vegan')).length,
+  withWebsite: ALL_COMPANIES.filter((company) => Boolean(company.url)).length,
+  withDishes: ALL_COMPANIES.filter((company) => (company.dishes?.length ?? 0) > 0).length,
+  withPriceLevel: ALL_COMPANIES.filter((company) => Boolean(company.priceLevel)).length,
   withPublishedPrice: perPersonPrices.length,
   lowestPrice,
   highestPrice,
@@ -94,7 +95,7 @@ export const READING_THE_LISTINGS: ComparisonPoint[] = [
 export const COMPANIES_FAQ: DirectoryFaq[] = [
   {
     question: 'How many catering companies are listed for Los Angeles here?',
-    answer: `${DIRECTORY_STATS.companies} companies are listed in this directory, and ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are listed separately on the taco catering page. Every company carries the part of the county it covers, so a Westside caterer is distinguishable from a San Gabriel Valley one before you call either.`,
+    answer: `${DIRECTORY_STATS.companies} catering companies are listed in this directory, and that number includes the ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators, which have their own page with guest minimums and starting prices. Every company carries the part of the county it covers, so a Westside caterer is distinguishable from a San Gabriel Valley one before you call either.`,
   },
   {
     question: 'How much does catering cost in Los Angeles?',
@@ -115,6 +116,6 @@ export const COMPANIES_FAQ: DirectoryFaq[] = [
   },
   {
     question: 'Does this page include taco carts and food trucks?',
-    answer: `No. The ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are on the taco catering page with their minimum guest counts and starting prices. ${DIRECTORY_STATS.tacos} of the companies on this page also list taco work, so the two lists overlap rather than compete.`,
+    answer: `No. The ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are listed here like every other company, and the taco catering page adds what they do not carry here: minimum guest counts, starting prices and the dishes on their menu. ${DIRECTORY_STATS.tacos} companies on this page list taco work in total.`,
   },
 ];

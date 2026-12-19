@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, CATERING_COMPANIES, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ } =
   await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
@@ -33,7 +33,7 @@ const DIRECTORY_PAGES = {
   // until now it was the only listing page with no ItemList: it was typed as a
   // plain WebPage while the smaller pages had CollectionPage + ItemList + FAQ.
   '/companies': {
-    caterers: CATERING_COMPANIES,
+    caterers: ALL_COMPANIES,
     faq: COMPANIES_FAQ,
     listName: 'Catering companies listed in the Los Angeles directory',
     listDescription:

@@ -12,7 +12,7 @@ import {
   MapPin,
   Users,
 } from 'lucide-react';
-import { CATERING_COMPANIES } from '../data/caterers';
+import { ALL_COMPANIES } from '../data/caterers';
 import { CORPORATE_CATERERS } from '../data/corporateCaterers';
 import { SEO } from '../routes';
 import type { CateringCompany } from '../types';
@@ -409,7 +409,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
             onClick={() => onNavigate('companies')}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
-            Search all {CATERING_COMPANIES.length} caterers by cuisine and area
+            Search all {ALL_COMPANIES.length} caterers by cuisine and area
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <button

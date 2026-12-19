@@ -35,6 +35,8 @@ export interface CateringCompany {
   dishes?: SignatureDish[];
   /** The vendor's own published price, when they publish one. */
   price?: PublishedPrice;
+  /** True for a taco cart or truck that is also one of the taco page's specialists. */
+  tacoSpecialist?: boolean;
 }
 
 export interface TacoProvider {
