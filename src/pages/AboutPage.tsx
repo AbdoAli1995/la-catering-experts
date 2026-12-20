@@ -81,7 +81,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </p>
         </section>
 
-        {/* What this site is not */}
+        {/* How listings are selected */}
+          <section className="space-y-3 pt-4 border-t border-gray-100">
+            <h2 className="text-xl font-bold text-gray-900">How listings are selected</h2>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              A company is listed here when it serves Los Angeles County, has a public website
+              or menu, and publishes enough information for us to describe it accurately. If we
+              cannot verify the basics from public sources, we leave it out.
+            </p>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Prices come from the companies' own pages. They are published prices, not quotes:
+              your final price depends on your menu, guest count, venue and date, and only the
+              caterer can quote it.
+            </p>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Listings are reviewed against public sources, including the caterer's own website
+              and public menus. If a company or a reader sends a correction, we check it against
+              those sources before we change the listing.
+            </p>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Nobody pays to be listed here today, and placements are not for sale. If that ever
+              changes, any advertising will be clearly labeled as advertising. Links to company
+              websites carry referral tags so a caterer can see that a visit came from this
+              directory.
+            </p>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Directory and price information last reviewed: December 20, 2026.
+            </p>
+          </section>
+
+          {/* What this site is not */}
         <section className="space-y-3 pt-4 border-t border-gray-100">
           <h2 className="text-xl font-bold text-gray-900">What this site is not</h2>
           <p className="text-sm text-gray-700 leading-relaxed">
