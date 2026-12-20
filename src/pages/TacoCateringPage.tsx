@@ -9,6 +9,7 @@ import { TACO_PAGE_FAQ } from '../data/tacoPageFaq';
 import type { TacoProvider } from '../types';
 import { Search, Flame, Truck, Utensils, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import { SEO } from '../routes';
+import { companyLink } from '../lib/companyLink';
 
 interface TacoCateringPageProps {
   onNavigate: (view: string) => void;
@@ -313,7 +314,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                   </div>
 
                   <a
-                    href={provider.url}
+                    href={companyLink(provider.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-amber-800 hover:underline"
