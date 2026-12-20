@@ -6,6 +6,7 @@ import { ALL_COMPANIES } from '../data/caterers';
 import { tagLabel } from '../data/tagLabels';
 import { HelpCircle, DollarSign, ChevronRight, ShieldCheck, MapPin, ExternalLink } from 'lucide-react';
 import { SEO } from '../routes';
+import { companyLink } from '../lib/companyLink';
 
 interface HomePageProps {
   onNavigate: (view: string) => void;
@@ -218,7 +219,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                   {caterer.url ? (
                     <a
-                      href={caterer.url}
+                      href={companyLink(caterer.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition"
