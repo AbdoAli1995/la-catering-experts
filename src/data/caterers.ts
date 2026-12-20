@@ -47,6 +47,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'love-catering',
     name: 'Love Catering',
     categories: ['corporate', 'film', 'breakfast'],
+    serviceStyles: ['buffet'],
     area: 'Burbank & San Fernando Valley',
     tags: ['Corporate', 'Film & TV Sets', 'Studio Production'],
     dishes: [
@@ -68,6 +69,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'bites-and-bashes',
     name: 'Bites & Bashes Catering',
     categories: ['corporate', 'weddings'],
+    serviceStyles: ['full-service'],
     area: 'Lomita, Torrance & South Bay',
     tags: ['Weddings', 'Private Events', 'Corporate'],
     dishes: [
@@ -107,6 +109,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'whoa-nelly',
     name: 'Whoa Nelly Catering',
     categories: ['weddings'],
+    serviceStyles: ['full-service'],
     area: 'Burbank, Pasadena & San Gabriel Valley',
     tags: ['Weddings', 'Seasonal California', 'Full-Service'],
     url: 'https://www.whoanellycatering.com/',
@@ -135,6 +138,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'summit-event',
     name: 'Summit Event Catering',
     categories: ['corporate'],
+    serviceStyles: ['buffet'],
     area: 'Santa Fe Springs & Southeast LA',
     tags: ['Corporate', 'Weddings', 'Venue Partnerships'],
     dishes: [
@@ -157,6 +161,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'tgis-catering',
     name: 'TGIS Catering Services',
     categories: ['weddings'],
+    serviceStyles: ['full-service'],
     area: 'Long Beach & Harbor Area',
     tags: ['Weddings', 'Waterfront Venues', 'Galas'],
     url: 'https://www.tgiscatering.com/',
@@ -224,6 +229,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'the-taco-cart',
     name: 'The Taco Cart Catering',
     categories: ['corporate', 'tacos'],
+    serviceStyles: ['full-service'],
     area: 'Los Angeles, Westside & San Fernando Valley',
     tags: ['Taco Carts', 'Taco Service', 'Corporate'],
     dishes: [
@@ -265,6 +271,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'unicos-tacos',
     name: 'Unicos Tacos Catering',
     categories: ['tacos'],
+    serviceStyles: ['drop-off'],
     area: 'South LA & Greater LA',
     tags: ['Tacos', 'Community Events', 'Drop-Off'],
     url: 'https://unicostacoscatering.com/',
@@ -319,6 +326,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'marbled-la',
     name: 'Marbled LA',
     categories: ['corporate', 'film'],
+    serviceStyles: ['drop-off', 'buffet'],
     area: 'Glendale, Burbank & North Hollywood',
     tags: ['Corporate', 'Production Sets', 'Drop-Off'],
     dishes: [
@@ -340,6 +348,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'contemporary-catering',
     name: 'Contemporary Catering',
     categories: ['corporate', 'weddings'],
+    serviceStyles: ['full-service'],
     area: 'Beverly Hills, Santa Monica & Westside',
     tags: ['Weddings', 'Corporate', 'Farm-to-Table'],
     url: 'https://www.contemporarycatering.com',
@@ -351,6 +360,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'border-grill-catering',
     name: 'Border Grill Catering',
     categories: ['corporate', 'weddings'],
+    serviceStyles: ['full-service'],
     area: 'Downtown LA (DTLA) & Santa Monica',
     tags: ['Corporate', 'Weddings', 'Modern Mexican'],
     dishes: [
@@ -373,6 +383,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'made-by-meg-catering',
     name: 'Made by Meg Catering',
     categories: ['weddings', 'corporate'],
+    serviceStyles: ['full-service'],
     area: 'South Bay, Beverly Hills, Santa Monica & Long Beach',
     tags: ['Weddings', 'Corporate', 'Bar Services'],
     dishes: [
@@ -399,6 +410,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'the-chef-book-la',
     name: 'The Chef Book LA',
     categories: ['corporate', 'weddings'],
+    serviceStyles: ['drop-off', 'full-service'],
     area: 'Los Angeles & Greater LA',
     tags: ['Corporate', 'Weddings'],
     url: 'https://www.thechefbookla.com/',
@@ -409,6 +421,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'calis-teriyaki',
     name: "Cali's Teriyaki",
     categories: ['corporate'],
+    serviceStyles: ['drop-off', 'buffet', 'boxed-lunch'],
     area: 'Santa Monica & Westside Los Angeles',
     tags: ['Corporate', 'Office Lunches', 'Drop-Off'],
     dishes: [
@@ -426,6 +439,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'chefin-los-angeles',
     name: 'CHEFIN',
     categories: ['corporate'],
+    serviceStyles: ['buffet'],
     area: 'Los Angeles & Surrounding Areas',
     tags: ['Corporate', 'Private Chef'],
     dishes: [
@@ -488,6 +502,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'kmr-gourmet-catering',
     name: 'KMR Gourmet Catering',
     categories: ['corporate', 'film', 'weddings', 'breakfast'],
+    serviceStyles: ['full-service', 'buffet', 'boxed-lunch'],
     area: 'Westwood, Downtown LA, Beverly Hills & Long Beach',
     tags: ['Corporate', 'Film & Production', 'Weddings'],
     dishes: [
@@ -509,6 +524,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'seventeen-catering',
     name: '17 Catering',
     categories: ['corporate', 'film', 'weddings', 'breakfast'],
+    serviceStyles: ['buffet', 'boxed-lunch'],
     area: 'Glendale, Downtown LA, Santa Monica & Burbank',
     tags: ['Corporate', 'Film & TV'],
     dishes: [
@@ -524,6 +540,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'wolfgang-puck-catering-la',
     name: 'Wolfgang Puck Catering',
     categories: ['corporate', 'weddings'],
+    serviceStyles: ['full-service'],
     area: 'Los Angeles & Greater LA',
     tags: ['Corporate', 'Weddings', 'Event Catering'],
     dishes: [
@@ -583,6 +600,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'world-famous-taco-man',
     name: 'World Famous Taco Man',
     categories: ['tacos', 'corporate'],
+    serviceStyles: ['buffet'],
     area: 'Los Angeles & Greater LA',
     tags: ['Tacos', 'Corporate', 'Live Grill'],
     dishes: [
@@ -638,6 +656,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'wild-love-vegan',
     name: 'Wild Love Vegan',
     categories: ['corporate', 'weddings'],
+    serviceStyles: ['drop-off'],
     area: 'Los Angeles & Southern California',
     tags: ['Vegan', 'Plant-Based', 'Events'],
     dishes: [
@@ -693,6 +712,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     id: 'touch-of-paradise',
     name: 'Touch of Paradise Catering',
     categories: ['corporate', 'film', 'tacos', 'weddings', 'breakfast'],
+    serviceStyles: ['buffet', 'boxed-lunch'],
     area: 'North Hollywood & Los Angeles County (13346 Saticoy St, Unit K-13)',
     tags: ['Film & TV Sets', 'Taco Bar', 'Box Lunch', 'BBQ', 'Corporate', 'Weddings'],
     dishes: [
@@ -744,6 +764,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'taco-genius',
     name: 'Taco Genius',
     category: ['mobile', 'event'],
+    serviceStyles: ['full-service'],
     area: 'Greater Los Angeles & South Bay',
     description:
       'On-site taco-man grilling and full-service event catering featuring customizable taco and quesadilla packages for backyard celebrations and office lunches.',
@@ -783,6 +804,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'tacos-mexla',
     name: 'Tacos MexLA',
     category: ['mobile', 'event', 'dropoff'],
+    serviceStyles: ['drop-off', 'buffet'],
     area: 'Downtown LA, East LA & San Gabriel Valley',
     description:
       'On-site taco cart catering, staffed buffet service, and drop-off delivery featuring slow-braised birria, suadero, and grilled nopales.',
@@ -796,6 +818,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'acasa-food-truck',
     name: 'Acasa Food Truck',
     category: ['truck', 'event'],
+    serviceStyles: ['full-service'],
     area: 'Encino, Sherman Oaks & San Fernando Valley',
     description:
       'Full-service Mexican taco truck catering out of Encino for weddings, milestone birthdays, studio shoots, and corporate events across the San Fernando Valley.',
@@ -887,6 +910,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'adens-taco-catering',
     name: "Aden's Taco Catering",
     category: ['mobile', 'event', 'dropoff'],
+    serviceStyles: ['drop-off'],
     area: 'Los Angeles County & South Bay',
     description:
       'Customizable on-site taco bar and drop-off packages offering multi-protein selections, classic sides, and optional churro dessert stations.',
@@ -967,6 +991,7 @@ const toCompany = (provider: TacoProvider): CateringCompany => ({
   dishes: provider.dishes,
   price: provider.price,
   tacoSpecialist: true,
+  serviceStyles: provider.serviceStyles,
 });
 
 /** Every caterer on the site: the directory companies plus the taco specialists. */
