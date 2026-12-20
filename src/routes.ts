@@ -43,6 +43,12 @@ export const SEO: Record<string, RouteSeo> = {
     title: 'Catering Companies in Los Angeles | Los Angeles Catering Experts',
     description: `The ${DIRECTORY_STATS.companies} catering companies in this Los Angeles directory, each with its area, dishes and published price, plus what catering costs in LA by service style.`,
   },
+  'drop-off-catering': {
+    path: '/drop-off-catering',
+    title: 'Drop-Off Catering in Los Angeles | Costs & Local Caterers',
+    description:
+      'What drop-off catering in Los Angeles includes, published per-person prices, totals for 20, 30, 50 and 100 guests, and local caterers that mention drop-off or boxed lunches.',
+  },
   'corporate-catering': {
     path: '/corporate-catering',
     title: 'Corporate Catering in Los Angeles | Los Angeles Catering Experts',
