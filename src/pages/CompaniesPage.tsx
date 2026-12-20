@@ -14,6 +14,7 @@ import { CATEGORY_LABELS, companyPath } from '../data/companyPages';
 import { tagLabel } from '../data/tagLabels';
 import { ArrowRight, Flame, Search, MapPin, ExternalLink, Users } from 'lucide-react';
 import { SEO } from '../routes';
+import { companyLink } from '../lib/companyLink';
 
 interface CompaniesPageProps {
   onNavigate: (view: string) => void;
@@ -311,7 +312,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                   <div className="pt-3 border-t border-gray-100">
                     {company.url ? (
                       <a
-                        href={company.url}
+                        href={companyLink(company.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition"

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Calculator, ExternalLink, MapPin } from 'lucide-
 import { formatPrice } from '../components/VendorDetails';
 import { CATEGORY_LABELS, companyEstimatePath, companyPath, publishedGuestPrice, relatedCompanies } from '../data/companyPages';
 import { photoFor } from '../data/companyPhotos';
+import { companyLink } from '../lib/companyLink';
 import type { CateringCompany } from '../types';
 
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700';
@@ -49,7 +50,7 @@ export function CompanyPage({ company }: { company: CateringCompany }) {
           )}
           <div className="mt-6 flex flex-wrap gap-3">
             {company.url && (
-              <a href={company.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800 ${focus}`}>
+              <a href={companyLink(company.url)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800 ${focus}`}>
                 Visit Official Website <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

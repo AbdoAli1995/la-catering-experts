@@ -16,6 +16,7 @@ import { ALL_COMPANIES } from '../data/caterers';
 import { tagLabel } from '../data/tagLabels';
 import { CORPORATE_CATERERS } from '../data/corporateCaterers';
 import { SEO } from '../routes';
+import { companyLink } from '../lib/companyLink';
 import type { CateringCompany } from '../types';
 import {
   CORPORATE_FAQ,
@@ -348,7 +349,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
                 <h3 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                   {company.url ? (
                     <a
-                      href={company.url}
+                      href={companyLink(company.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"

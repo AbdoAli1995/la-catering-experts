@@ -31,6 +31,7 @@ import {
   VENDOR_GROUPS,
 } from '../data/filmSetCatering';
 import { SEO } from '../routes';
+import { companyLink } from '../lib/companyLink';
 
 interface FilmSetCateringPageProps {
   onNavigate: (view: string) => void;
@@ -464,7 +465,7 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
                       <h4 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                         {company.url ? (
                           <a
-                            href={company.url}
+                            href={companyLink(company.url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"

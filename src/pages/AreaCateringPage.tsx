@@ -4,6 +4,7 @@ import { DishList, PriceTag } from '../components/VendorDetails';
 import { AREA_PAGES, type AreaPage } from '../data/areaPages';
 import { tagLabel } from '../data/tagLabels';
 import { SEO } from '../routes';
+import { companyLink } from '../lib/companyLink';
 
 interface AreaCateringPageProps {
   area: AreaPage;
@@ -148,7 +149,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
                 <h3 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                   {company.url ? (
                     <a
-                      href={company.url}
+                      href={companyLink(company.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"
@@ -234,7 +235,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
 
                     <h4 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                       <a
-                        href={provider.url}
+                        href={companyLink(provider.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"
