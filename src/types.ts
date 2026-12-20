@@ -1,5 +1,8 @@
 export type EventType = 'corporate' | 'wedding' | 'party' | 'taco';
 
+/** How the food reaches the event. Only set from explicit evidence in the record. */
+export type ServiceStyle = 'drop-off' | 'full-service' | 'buffet' | 'boxed-lunch';
+
 export interface SignatureDish {
   name: string;
   /** How the vendor presents the dish, e.g. 'Tray-passed' or 'Hot buffet entree'. */
@@ -24,6 +27,8 @@ export interface CateringCompany {
   id: string;
   name: string;
   categories: string[]; // e.g. ['corporate', 'weddings', 'breakfast', 'tacos', 'film', 'vegan']
+  /** Service styles with explicit evidence in this record. Absent when none is stated. */
+  serviceStyles?: ServiceStyle[];
   area: string;
   tags: string[];
   url?: string;
@@ -43,6 +48,8 @@ export interface TacoProvider {
   id: string;
   name: string;
   category: ('mobile' | 'truck' | 'event' | 'dropoff')[];
+  /** Service styles with explicit evidence in this record. Absent when none is stated. */
+  serviceStyles?: ServiceStyle[];
   area: string;
   description: string;
   url: string;

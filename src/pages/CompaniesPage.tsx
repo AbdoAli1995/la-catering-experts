@@ -15,6 +15,7 @@ import { tagLabel } from '../data/tagLabels';
 import { ArrowRight, Flame, Search, MapPin, ExternalLink, Users } from 'lucide-react';
 import { SEO } from '../routes';
 import { companyLink } from '../lib/companyLink';
+import type { ServiceStyle } from '../types';
 
 interface CompaniesPageProps {
   onNavigate: (view: string) => void;
@@ -37,6 +38,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
   // This page used to rewrite them on mount with different wording, so the
   // hydrated page and the prerendered HTML disagreed. It no longer touches them.
   const [filter, setFilter] = useState<string>(activeFilter);
+  const [serviceStyle, setServiceStyle] = useState<'all' | ServiceStyle>('all');
   const [search, setSearch] = useState<string>(searchQuery);
   const [location, setLocation] = useState<string>(locationQuery);
 
@@ -64,6 +66,26 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     { id: 'film', label: 'Film & TV Sets', count: DIRECTORY_STATS.film },
   ];
 
+  const serviceStyleTabs = (
+    [
+      { id: 'all', label: 'Any service style' },
+      { id: 'drop-off', label: 'Drop-Off' },
+      { id: 'full-service', label: 'Full Service' },
+      { id: 'buffet', label: 'Buffet' },
+      { id: 'boxed-lunch', label: 'Boxed Lunch' },
+    ] as { id: 'all' | ServiceStyle; label: string }[]
+  )
+    .map((tab) => ({
+      ...tab,
+      count:
+        tab.id === 'all'
+          ? ALL_COMPANIES.length
+          : ALL_COMPANIES.filter((company) =>
+              company.serviceStyles?.includes(tab.id as ServiceStyle)
+            ).length,
+    }))
+    .filter((tab) => tab.id === 'all' || tab.count > 0);
+
   const filteredCompanies = useMemo(() => {
     const q = search.trim().toLowerCase();
     const loc = location.trim().toLowerCase();
@@ -75,6 +97,10 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         company.tags.some((t) => t.toLowerCase().includes(filter.toLowerCase()));
 
       if (!matchesCategory) return false;
+
+      if (serviceStyle !== 'all' && !company.serviceStyles?.includes(serviceStyle)) {
+        return false;
+      }
 
       if (loc && !company.area.toLowerCase().includes(loc)) {
         return false;
@@ -94,12 +120,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
 
       return haystack.includes(q);
     });
-  }, [filter, search, location]);
+  }, [filter, serviceStyle, search, location]);
 
   const resetAllFilters = () => {
     setSearch('');
     setLocation('');
     setFilter('all');
+    setServiceStyle('all');
   };
 
   return (
@@ -167,6 +194,34 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           })}
         </div>
 
+        {/* Service style filter */}
+        <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2">Service style</p>
+        <div
+          role="group"
+          aria-label="Filter catering companies by service style"
+          className="flex flex-wrap items-center gap-2 mb-4"
+        >
+          {serviceStyleTabs.map((tab) => {
+            const isActive = serviceStyle === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setServiceStyle(tab.id)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  isActive
+                    ? 'bg-amber-700 text-white shadow-xs'
+                    : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
+                }`}
+              >
+                {tab.label}
+                <span className="ml-1 opacity-70">({tab.count})</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Search controls */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl text-left">
           <div className="relative">
@@ -210,7 +265,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800">
           {`Showing ${filteredCompanies.length} Catering ${filteredCompanies.length === 1 ? 'Company' : 'Companies'}`}
         </h2>
-        {(search || location || filter !== 'all') && (
+        {(search || location || filter !== 'all' || serviceStyle !== 'all') && (
           <button
             type="button"
             onClick={resetAllFilters}
