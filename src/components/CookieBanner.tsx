@@ -70,7 +70,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onViewPrivacy }) => 
             onClick={() => record('accepted')}
             className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-medium rounded-md shadow-xs text-xs sm:text-sm transition cursor-pointer"
           >
-            Accept Cookies
+            Got it
           </button>
           <button
             onClick={() => record('declined')}
