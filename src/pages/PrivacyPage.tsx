@@ -24,7 +24,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-1">
             Privacy Policy
           </h1>
-          <p className="text-xs text-gray-500">Effective Date: December 19, 2026</p>
+          <p className="text-xs text-gray-500">Effective Date: December 20, 2026</p>
         </header>
 
         <p>
@@ -39,17 +39,22 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         <p>
           You do not need an account to browse the site, use the catering calculator, or read the directory
           listings. Our hosting provider, Cloudflare, records a standard server log for each request: IP address,
-          browser type, the page requested, the date and time, and the referring page. We do not run a
-          third-party analytics service, and we do not build a profile of individual visitors.
+          browser type, the page requested, the date and time, and the referring page. We also use Cloudflare Web
+          Analytics, the page-view measurement Cloudflare provides as our CDN. It counts page views and page-load
+          speed so we can see which pages are useful and how quickly they load. It is cookieless: it sets no
+          cookies, stores nothing in your browser, and does not fingerprint visitors, so it does not build a
+          cross-site profile of you. We do not run Google Analytics, and apart from Cloudflare Web Analytics we
+          use no analytics service. We do not build a profile of individual visitors.
         </p>
 
         <h2 className="text-lg font-bold text-gray-900 pt-3 border-t border-gray-100">
           2. Cookies and Local Storage
         </h2>
         <p>
-          This site sets no analytics or advertising cookies today. It stores one item in your browser: your
-          answer to the cookie banner, so that we do not ask you again. That answer is kept in your browser, not
-          on our server. You can clear it at any time by clearing your browser data. If we add analytics or
+          This site sets no analytics or advertising cookies today. The analytics described in section 1 is
+          cookieless and places nothing in your browser. The site stores one item in your browser: your answer to
+          the cookie banner, so that we do not ask you again. That answer is kept in your browser, not on our
+          server. You can clear it at any time by clearing your browser data. If we add cookie-based analytics or
           advertising later, this section will name the provider and you will be asked again.
         </p>
 
