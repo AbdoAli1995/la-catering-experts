@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useId } from 'react';
 import { Calculator, CheckCircle2, DollarSign, Users, Calendar, Sparkles } from 'lucide-react';
 import { submitWeb3Form } from '../lib/web3forms';
-import { EXTRA_CHARGES } from '../data/cateringCosts';
+import { EXTRA_CHARGES, STYLE_BANDS } from '../data/cateringCosts';
 import { SEO } from '../routes';
 import { companyForEstimate, companyPath } from '../data/companyPages';
 import { formatPrice } from './VendorDetails';
@@ -69,6 +69,15 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const [includeBar, setIncludeBar] = useState<boolean>(false);
   const [includeRentals, setIncludeRentals] = useState<boolean>(false);
 
+  // Optional percentage fees, off by default. Service charge and gratuity use
+  // the published ranges on the cost page; sales tax depends on the delivery
+  // address, so the rate is entered by the user rather than assumed.
+  const [includeServiceCharge, setIncludeServiceCharge] = useState<boolean>(false);
+  const [includeGratuity, setIncludeGratuity] = useState<boolean>(false);
+  const [includeTax, setIncludeTax] = useState<boolean>(false);
+  const [taxRateInput, setTaxRateInput] = useState<string>('');
+  const taxRate = Math.min(20, Math.max(0, Number.parseFloat(taxRateInput) || 0));
+
   // Quote form state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -92,7 +101,28 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
   const staffEstimate = includeStaff ? staffPrice : 0;
   const barEstimate = includeBar ? barPrice : 0;
   const rentalsEstimate = includeRentals ? rentalsPrice : 0;
-  const grandTotal = baseFoodTotal + staffEstimate + barEstimate + rentalsEstimate;
+  const addOnTotal = staffEstimate + barEstimate + rentalsEstimate;
+  const subtotal = baseFoodTotal + addOnTotal;
+
+  // Low / mid / high planning range. Mid is the existing single-rate estimate;
+  // low and high come from the published per-guest band for the closest
+  // service style, so the range is traceable to the cost page. A listed
+  // caterer's own published rate is a single figure, so its range collapses
+  // to that rate and only the optional fees move it.
+  const bandId =
+    rateOption === '25' ? 'taco-bar' : rateOption === '65' ? 'buffet' : rateOption === '45' ? 'buffet' : 'drop-off';
+  const band = STYLE_BANDS.find((entry) => entry.id === bandId);
+  const lowRate = usingVendorRate || !band ? rate : band.low;
+  const highRate = usingVendorRate || !band ? rate : band.high;
+
+  const feeMultiplier = (servicePct: number, gratuityPct: number): number =>
+    1 +
+    (includeServiceCharge ? servicePct / 100 : 0) +
+    (includeGratuity ? gratuityPct / 100 : 0) +
+    (includeTax ? taxRate / 100 : 0);
+  const rangeLow = (lowRate * guests + addOnTotal) * feeMultiplier(18, 15);
+  const rangeHigh = (highRate * guests + addOnTotal) * feeMultiplier(22, 20);
+  const grandTotal = subtotal * feeMultiplier(20, 17.5);
 
   const handleEventTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setRateOption(e.target.value);
@@ -110,7 +140,14 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
     setErrorMsg(null);
 
     const addOns =
-      [includeStaff && 'waitstaff', includeBar && 'bar service', includeRentals && 'rentals']
+      [
+        includeStaff && 'waitstaff',
+        includeBar && 'bar service',
+        includeRentals && 'rentals',
+        includeServiceCharge && 'service charge (est.)',
+        includeGratuity && 'gratuity (est.)',
+        includeTax && `sales tax ${taxRate}% (est.)`,
+      ]
         .filter(Boolean)
         .join(', ') || 'none';
 
@@ -123,7 +160,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
       event_date: eventDate || 'not provided',
       event_type: eventTypeLabel,
       guest_count: String(guests),
-      estimated_total: `$${formatTotal(grandTotal)}`,
+      estimated_total: `$${formatTotal(rangeLow)} to $${formatTotal(rangeHigh)} (mid $${formatTotal(grandTotal)})`,
       add_ons: addOns,
     });
 
@@ -257,23 +294,85 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onNavigate }) => {
           </div>
         </div>
 
+        {/* Optional percentage fees */}
+        <div className="mb-6 pt-3 border-t border-gray-100">
+          <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2">
+            Optional fees on top (estimates, off by default)
+          </span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label className={`flex items-center p-2 rounded-lg border text-xs cursor-pointer transition ${includeServiceCharge ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
+              <input
+                type="checkbox"
+                checked={includeServiceCharge}
+                onChange={(e) => setIncludeServiceCharge(e.target.checked)}
+                className="mr-2 accent-amber-600"
+              />
+              <span>Service charge (est. {feeRange('Service charge', '18-22%')})</span>
+            </label>
+            <label className={`flex items-center p-2 rounded-lg border text-xs cursor-pointer transition ${includeGratuity ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
+              <input
+                type="checkbox"
+                checked={includeGratuity}
+                onChange={(e) => setIncludeGratuity(e.target.checked)}
+                className="mr-2 accent-amber-600"
+              />
+              <span>Gratuity (est. {feeRange('Gratuity', '15-20%')})</span>
+            </label>
+            <label className={`flex items-center p-2 rounded-lg border text-xs cursor-pointer transition ${includeTax ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
+              <input
+                type="checkbox"
+                checked={includeTax}
+                onChange={(e) => setIncludeTax(e.target.checked)}
+                className="mr-2 accent-amber-600"
+              />
+              <span className="flex items-center gap-1">
+                Sales tax (est.)
+                <input
+                  type="number"
+                  min={0}
+                  max={20}
+                  step="0.01"
+                  value={taxRateInput}
+                  onChange={(e) => setTaxRateInput(e.target.value)}
+                  onClick={(e) => e.stopPropagation()}
+                  placeholder="%"
+                  aria-label="Sales tax rate percent for the delivery address"
+                  className="w-16 px-1.5 py-0.5 bg-white border border-gray-300 rounded text-xs text-gray-900"
+                />
+                %
+              </span>
+            </label>
+          </div>
+          <p className="text-[11px] text-gray-500 mt-2 leading-tight">
+            Service charge and gratuity are estimated from the published ranges and may be bundled into one line on a
+            real quote, so switch on only the lines your quote actually carries. The sales tax rate depends on the
+            delivery address; enter the rate for your city.
+          </p>
+        </div>
+
         {/* Price Result Box */}
         <div className="bg-amber-50/70 border border-amber-300 rounded-xl p-5 text-center mb-6 shadow-inner">
           <div className="text-xs uppercase font-bold text-amber-900 tracking-wider">
-            Estimated Planning Total:
+            Estimated Planning Range:
           </div>
           <div className="text-3xl sm:text-4xl font-extrabold text-amber-800 my-1 tracking-tight">
-            ${formatTotal(grandTotal)}
+            ${formatTotal(rangeLow)} &ndash; ${formatTotal(rangeHigh)}
           </div>
           <div className="text-xs text-amber-900 font-medium">
-            ≈ ${(grandTotal / guests).toFixed(2)} per guest &bull; {guests} guests
+            Mid estimate ${formatTotal(grandTotal)} &bull; ≈ ${(grandTotal / guests).toFixed(2)} per guest &bull; {guests} guests
           </div>
+          <p className="text-[11px] text-gray-500 mt-1 leading-tight">
+            {usingVendorRate
+              ? 'Range reflects the optional fees only, on the caterer’s published rate.'
+              : `Low and high use the published ${band ? band.style.toLowerCase() : 'service style'} bracket of $${lowRate} to $${highRate} per guest; mid uses the selected rate.`}
+          </p>
           <p className="text-[11px] text-gray-500 mt-2 italic leading-tight">
             This is an estimate for budgeting. Final quotes vary by menu customization, venue kitchen access, and travel distance across LA.
           </p>
           <p className="text-[11px] text-gray-500 mt-1 leading-tight">
-            Excludes Los Angeles sales tax, a service charge of roughly {feeRange('Service charge', '18-22%')}, and
-            gratuity of roughly {feeRange('Gratuity', '15-20%')}.{' '}
+            {includeServiceCharge || includeGratuity || includeTax
+              ? 'Includes only the optional fees switched on above, as estimates. '
+              : `Excludes Los Angeles sales tax, a service charge of roughly ${feeRange('Service charge', '18-22%')}, and gratuity of roughly ${feeRange('Gratuity', '15-20%')}. `}
             <a
               href={viewPath('catering-costs')}
               onClick={(e) => {

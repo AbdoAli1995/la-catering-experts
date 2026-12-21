@@ -67,6 +67,20 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
     [corporateCaterers, jobFilter]
   );
 
+  // Published per-person / per-box office-lunch prices from directory records.
+  // Only companies that publish such a price appear; nothing is estimated.
+  const officeLunchPrices = useMemo(
+    () =>
+      ALL_COMPANIES.filter(
+        (c) =>
+          c.categories.includes('corporate') &&
+          c.price &&
+          (c.price.unit === 'per person' || c.price.unit === 'per box') &&
+          c.price.amount <= 55
+      ).sort((a, b) => (a.price?.amount ?? 0) - (b.price?.amount ?? 0)),
+    []
+  );
+
   const allFilterButtons: { id: 'all' | JobGroup; label: string; count: number }[] = [
     { id: 'all', label: 'All corporate caterers', count: corporateCaterers.length },
     { id: 'fullservice', label: JOB_GROUP_LABELS.fullservice, count: counts.fullservice },
@@ -242,7 +256,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
               seconds so you can tell whether a quote is in the right range before you spend a week on it.
             </p>
             <p className="text-xs text-gray-700 leading-relaxed mb-4">
-              It is not a quote and it does not include tax, service charge or gratuity.
+              It is not a quote. It shows a low to high planning range, and tax, service charge and gratuity are optional checkboxes you switch on only if your quote carries them.
             </p>
             <button
               type="button"
@@ -261,6 +275,85 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* Office lunch cost */}
+      <section id="office-lunch-cost" className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          Office lunch catering cost in Los Angeles
+        </h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          For a recurring office lunch, the honest starting point is what listed caterers publish themselves. The table
+          below is every corporate caterer in this directory that publishes a per-person or per-box price at office-lunch
+          level, with the same price worked out for 10, 25 and 50 employees. Where a caterer publishes a minimum, it is
+          shown; where it does not, the minimum varies by caterer and is confirmed on the quote. Totals are the published
+          price multiplied by headcount and exclude sales tax, delivery and any service charge or gratuity unless the
+          caterer&rsquo;s own note says otherwise.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left border-collapse table-fixed">
+            <thead>
+              <tr className="border-b border-gray-300">
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">Caterer</th>
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">Published price</th>
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">10 staff</th>
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">25 staff</th>
+                <th scope="col" className="py-2 text-xs font-bold uppercase tracking-wide text-gray-500">50 staff</th>
+              </tr>
+            </thead>
+            <tbody>
+              {officeLunchPrices.map((company) => (
+                <tr key={company.id} className="border-b border-gray-100 align-top">
+                  <th scope="row" className="py-3 pr-3 text-left font-normal">
+                    <a href={companyPath(company)} className="text-sm font-bold text-gray-900 hover:text-amber-800 hover:underline">
+                      {company.name}
+                    </a>
+                    <span className="mt-0.5 block text-[11px] text-gray-600">{company.area}</span>
+                    {company.price?.note && (
+                      <span className="mt-0.5 block text-[11px] text-gray-500">{company.price.note}</span>
+                    )}
+                  </th>
+                  <td className="py-3 pr-3 text-xs font-semibold text-amber-900">
+                    {company.price?.qualifier ? `${company.price.qualifier} ` : ''}${company.price?.amount} {company.price?.unit}
+                  </td>
+                  {[10, 25, 50].map((count) => (
+                    <td key={count} className="py-3 pr-3 text-xs font-semibold text-gray-800 whitespace-nowrap">
+                      ${Math.round((company.price?.amount ?? 0) * count).toLocaleString('en-US')}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-gray-500 mt-4 leading-relaxed">
+          Boxed lunches usually sit at the bottom of this table and delivered packages with setup at the top. A caterer
+          that publishes no price is not necessarily more expensive; it means the number depends on the menu and date.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('calculator')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Estimate an office lunch total
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <a
+            href="/companies?style=drop-off&category=corporate"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline"
+          >
+            Corporate caterers with drop-off service
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+          <a
+            href="/companies?style=boxed-lunch&category=corporate"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline"
+          >
+            Boxed lunch caterers for offices
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         </div>
       </section>
 

@@ -56,6 +56,18 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     setLocation(locationQuery);
   }, [locationQuery]);
 
+  // Deep links such as /companies?style=drop-off&category=corporate preselect
+  // the filters after hydration; the canonical page stays /companies.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const style = params.get('style');
+    const category = params.get('category');
+    if (style && ['drop-off', 'full-service', 'buffet', 'boxed-lunch'].includes(style)) {
+      setServiceStyle(style as ServiceStyle);
+    }
+    if (category) setFilter(category);
+  }, []);
+
   const filterTabs = [
     { id: 'all', label: 'All Caterers', count: DIRECTORY_STATS.companies },
     { id: 'weddings', label: 'Weddings', count: DIRECTORY_STATS.weddings },
@@ -334,6 +346,19 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
 
                   <PriceTag price={company.price} />
 
+                  {company.serviceStyles && company.serviceStyles.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-3" aria-label="Service styles">
+                      {company.serviceStyles.map((style) => (
+                        <span
+                          key={style}
+                          className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200"
+                        >
+                          {{ 'drop-off': 'Drop-Off', 'full-service': 'Full Service', buffet: 'Buffet', 'boxed-lunch': 'Boxed Lunch' }[style]}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {company.description && (
                     <p className="text-xs text-gray-700 line-clamp-3 mb-3 leading-relaxed">
                       {company.description}
@@ -406,6 +431,43 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           </button>
         </div>
       )}
+
+      {/* Drop-off intent, served by the filter above rather than a separate page */}
+      <section id="drop-off-catering" className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Drop-off catering in Los Angeles</h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-4 max-w-3xl">
+          Drop-off means the food is delivered in trays or boxes, set down and labeled, and no staff stay on site, which
+          is why it is the usual format for office lunches. Use the Drop-Off service-style filter above to see the{' '}
+          {ALL_COMPANIES.filter((c) => c.serviceStyles?.includes('drop-off')).length} companies in this directory whose
+          own listing states drop-off service; a company without that label has not stated it, so it is not assumed.
+        </p>
+        <h3 className="text-sm font-bold text-gray-900 mb-2">Published minimums</h3>
+        <ul className="space-y-2 mb-4">
+          {ALL_COMPANIES.filter(
+            (c) => c.serviceStyles?.includes('drop-off') && c.price?.note?.toLowerCase().includes('minimum')
+          ).map((company) => (
+            <li key={company.id} className="text-xs text-gray-700 leading-relaxed">
+              <a href={companyPath(company)} className="font-semibold text-gray-900 hover:text-amber-800 hover:underline">
+                {company.name}
+              </a>
+              {': '}
+              {company.price?.qualifier ? `${company.price.qualifier} ` : ''}${company.price?.amount} {company.price?.unit}
+              {company.price?.note ? ` (${company.price.note})` : ''}
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-gray-700 leading-relaxed">
+          Every other drop-off caterer&rsquo;s minimum varies by caterer, address and date, and is confirmed on the
+          quote rather than guessed here. For office-lunch totals by headcount, see{' '}
+          <a
+            href="/corporate-catering#office-lunch-cost"
+            className="font-bold text-amber-800 hover:underline"
+          >
+            office lunch catering cost in Los Angeles
+          </a>
+          .
+        </p>
+      </section>
 
       {/* What catering costs */}
       <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
