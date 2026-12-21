@@ -5,6 +5,7 @@ import { AREA_PAGES, type AreaPage } from '../data/areaPages';
 import { tagLabel } from '../data/tagLabels';
 import { SEO } from '../routes';
 import { companyLink } from '../lib/companyLink';
+import { companyPath } from '../data/companyPages';
 
 interface AreaCateringPageProps {
   area: AreaPage;
@@ -187,7 +188,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
                   ))}
                 </div>
                 <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
-                  <a href={`/companies#${company.id}`} className="text-[11px] font-bold text-amber-800 hover:underline">
+                  <a href={companyPath(company)} className="text-[11px] font-bold text-amber-800 hover:underline">
                     Listing in the directory
                   </a>
                   {!company.url && (
