@@ -236,7 +236,12 @@ export const COST_FAQ: CostFaq[] = [
   {
     question: 'How much does catering cost for 50 people?',
     answer:
-      'Using the published per-guest brackets, 50 guests comes to roughly $650 to $1,250 for a taco bar, $750 to $2,000 for drop-off, $1,500 to $4,000 for a buffet or chef stations, $750 to $1,900 for a food truck on a per-head basis, and $3,500 to $10,000 for plated full service. All of those exclude sales tax, service charge, gratuity and rentals.',
+      'Using the published per-guest brackets on this page, 50 guests comes to $550 to $1,250 for a taco bar ($11 to $25 a guest), $600 to $2,400 for drop-off ($12 to $48), $1,000 to $4,000 for a buffet or chef stations ($20 to $80), $1,100 to $1,900 for a food truck on a per-head basis ($22 to $38), and $3,500 to $10,500 or more for plated full service ($70 to $210+). All of those exclude sales tax, service charge, gratuity and rentals.',
+  },
+  {
+    question: 'What is a catering service charge, and is it the same as gratuity?',
+    answer:
+      'A service charge is a percentage the caterer adds to the food and beverage subtotal, commonly 18% to 22% in Los Angeles when staff are involved. It is not automatically the same as gratuity: some caterers bundle both into one line and some add gratuity separately, which is why two quotes can look 20% apart and be the same price. On a $1,000 food subtotal the service charge alone is $180 to $220, before sales tax at the delivery address rate. Ask which lines the quote includes, in writing.',
   },
   {
     question: 'Is drop-off catering cheaper than full service?',

@@ -267,6 +267,11 @@ export const CORPORATE_FAQ: FaqEntry[] = [
       'For planning, boxed lunches and drop-off trays run roughly $18 to $35 per person, a delivered buffet with setup runs about $28 to $55, full service with servers runs about $55 to $110, and passed hors d\u2019oeuvres with a hosted bar runs about $70 to $150. Those are ranges for planning, not quotes, and they exclude sales tax, service charge and gratuity unless stated otherwise.',
   },
   {
+    question: 'How much does office lunch catering cost in Los Angeles?',
+    answer:
+      'It depends on the format. In this directory, published office-lunch prices start from $11 per person for a taco bar and $13 per person for a corporate package, with boxed lunches from $14, lunch boxes at $22 and delivered packages at $35 to $55 per person where caterers publish them. For 25 employees that is roughly $275 to $1,375 before sales tax, delivery and any service charge or gratuity. Caterers that publish no price quote by menu and date, and minimums vary by caterer where none is published.',
+  },
+  {
     question: 'What is the difference between drop-off and full-service corporate catering?',
     answer:
       'Drop-off means the food arrives, usually in trays or boxes, and your team handles serving and cleanup. Full service means the caterer brings servers who set up, serve, clear and take the trash, and the price per person roughly doubles because you are paying for people and for china. Office lunches are almost always drop-off; client dinners and launches are usually full service.',
