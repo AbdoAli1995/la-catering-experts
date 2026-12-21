@@ -267,7 +267,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
                   </div>
 
                   <div className="pt-2 border-t border-gray-100">
-                    <a href={`/companies#${provider.id}`} className="text-[11px] font-bold text-amber-800 hover:underline">
+                    <a href={companyPath(provider)} className="text-[11px] font-bold text-amber-800 hover:underline">
                       Listing in the directory
                     </a>
                   </div>

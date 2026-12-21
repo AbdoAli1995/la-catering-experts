@@ -34,7 +34,7 @@ if (bySlug.size !== COMPANY_PAGES.length || bySlug.has('')) {
 
 export const COMPANY_PAGE_BY_VIEW = new Map(COMPANY_PAGES.map((page) => [page.view, page]));
 
-export const companyPath = (company: CateringCompany) => `/companies/${companySlug(company.name)}`;
+export const companyPath = (company: Pick<CateringCompany, 'name'>) => `/companies/${companySlug(company.name)}`;
 
 export function publishedGuestPrice(company: CateringCompany) {
   const price = company.price;
