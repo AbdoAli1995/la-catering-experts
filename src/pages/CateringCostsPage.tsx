@@ -88,7 +88,7 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           </div>
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">50 guests</p>
-            <p className="text-lg font-extrabold text-gray-900">$750 to $4,000</p>
+            <p className="text-lg font-extrabold text-gray-900">$600 to $4,000</p>
             <p className="text-[11px] text-gray-600">drop-off to buffet, before tax</p>
           </div>
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
@@ -347,6 +347,56 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Service charge explained */}
+      <section id="service-charge" className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          The catering service charge in Los Angeles, explained
+        </h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          When staff are involved, Los Angeles caterers commonly add a service charge of 18% to 22% of the food and
+          beverage subtotal. It is not automatically gratuity: some caterers bundle service charge and gratuity into one
+          line, some add gratuity separately, and drop-off orders with no staff on site may carry neither. Sales tax is
+          separate again and is charged at the rate for the delivery address, which differs between cities in the county.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] text-left border-collapse table-fixed">
+            <thead>
+              <tr className="border-b border-gray-300">
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">On a $1,000 food subtotal</th>
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">Rate</th>
+                <th scope="col" className="py-2 text-xs font-bold uppercase tracking-wide text-gray-500">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100">
+                <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">Service charge</th>
+                <td className="py-3 pr-3 text-xs text-gray-700">18% to 22%</td>
+                <td className="py-3 text-xs font-semibold text-gray-800">$180 to $220</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">Gratuity, if separate</th>
+                <td className="py-3 pr-3 text-xs text-gray-700">15% to 20%</td>
+                <td className="py-3 text-xs font-semibold text-gray-800">$150 to $200</td>
+              </tr>
+              <tr className="border-b border-gray-100">
+                <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">Sales tax</th>
+                <td className="py-3 pr-3 text-xs text-gray-700">Rate for the delivery address</td>
+                <td className="py-3 text-xs font-semibold text-gray-800">Varies by city</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">Total before tax, both fees separate</th>
+                <td className="py-3 pr-3 text-xs text-gray-700">33% to 42% on top</td>
+                <td className="py-3 text-xs font-semibold text-gray-800">$1,330 to $1,420</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-gray-500 mt-4 leading-relaxed">
+          Worked example only, on the published ranges above. The estimator below can add these fees to your own total as
+          optional checkboxes so the range you budget with matches the lines on a real quote.
+        </p>
       </section>
 
       {/* Estimator */}

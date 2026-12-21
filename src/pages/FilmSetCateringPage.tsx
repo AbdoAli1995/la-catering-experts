@@ -486,6 +486,19 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
 
                       {company.price && <PriceTag price={company.price} />}
 
+                      {company.serviceStyles && company.serviceStyles.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 mb-3" aria-label="Service styles">
+                          {company.serviceStyles.map((style) => (
+                            <span
+                              key={style}
+                              className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200"
+                            >
+                              {{ 'drop-off': 'Drop-Off', 'full-service': 'Full Service', buffet: 'Buffet', 'boxed-lunch': 'Boxed Lunch' }[style]}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
                       {company.description && (
                         <p className="text-xs text-gray-700 leading-relaxed mb-3">{company.description}</p>
                       )}
@@ -544,6 +557,54 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
             Office lunches and corporate catering, priced and explained
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
+        </div>
+      </section>
+
+      {/* Format by crew size */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Matching the format to your crew size</h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          Crew size and day length decide the format before the menu does. The published minimums on this page are the
+          constraint: Oui Oui French Catering carries a 20 crew minimum on live stations and 15 on drop-off boxes, so a
+          small unit is usually choosing between drop-off and boxed formats, while a full crew can staff stations and a
+          second meal. Where a caterer in the directory publishes no minimum, it varies by caterer and shoot date.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article className="rounded-xl border border-gray-200 bg-gray-50/60 p-5">
+            <h3 className="text-sm font-bold text-gray-900 mb-2">Small unit, under 20 crew</h3>
+            <p className="text-xs text-gray-700 leading-relaxed">
+              Drop-off boxes and a craft table are the formats with published minimums low enough to clear. Confirm the
+              delivery window against call time, because there is no attendant to hold food if the meal break moves.
+            </p>
+          </article>
+          <article className="rounded-xl border border-gray-200 bg-gray-50/60 p-5">
+            <h3 className="text-sm font-bold text-gray-900 mb-2">Standard crew, 20 to 60</h3>
+            <p className="text-xs text-gray-700 leading-relaxed">
+              Live stations and a staffed hot line open up at the published 20 crew minimum. Budget the second meal on a
+              12 hour day and craft services on top of the meals, not inside them.
+            </p>
+          </article>
+          <article className="rounded-xl border border-gray-200 bg-gray-50/60 p-5">
+            <h3 className="text-sm font-bold text-gray-900 mb-2">Large crew, 60 and up</h3>
+            <p className="text-xs text-gray-700 leading-relaxed">
+              Throughput and base camp logistics decide the price: serving lines, power and water, parking for the truck,
+              and how cast, background and day players are counted in the guarantee.
+            </p>
+          </article>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <a href="/catering/burbank" className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline">
+            Catering in Burbank, near the studios
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+          <a href="/catering/culver-city" className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline">
+            Catering in Culver City
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+          <a href="/companies?style=drop-off&category=film" className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline">
+            Film caterers with drop-off service
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         </div>
       </section>
 
