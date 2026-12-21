@@ -17,6 +17,7 @@ import { tagLabel } from '../data/tagLabels';
 import { CORPORATE_CATERERS } from '../data/corporateCaterers';
 import { SEO } from '../routes';
 import { companyLink } from '../lib/companyLink';
+import { companyPath } from '../data/companyPages';
 import type { CateringCompany } from '../types';
 import {
   CORPORATE_FAQ,
@@ -385,7 +386,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
                 </div>
                 <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
                   <a
-                    href={`/companies#${company.id}`}
+                    href={companyPath(company)}
                     className="text-[11px] font-bold text-amber-800 hover:underline"
                   >
                     Listing in the directory

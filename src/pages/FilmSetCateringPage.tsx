@@ -32,6 +32,7 @@ import {
 } from '../data/filmSetCatering';
 import { SEO } from '../routes';
 import { companyLink } from '../lib/companyLink';
+import { companyPath } from '../data/companyPages';
 
 interface FilmSetCateringPageProps {
   onNavigate: (view: string) => void;
@@ -503,7 +504,7 @@ export const FilmSetCateringPage: React.FC<FilmSetCateringPageProps> = ({ onNavi
                       </div>
                       <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
                         <a
-                          href={`/companies#${company.id}`}
+                          href={companyPath(company)}
                           className="text-[11px] font-bold text-amber-800 hover:underline"
                         >
                           Listing in the directory
