@@ -9,5 +9,9 @@
     // instead of a 200 homepage (which Google records as a soft 404).
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by `wrangler preview` (Workers Builds preview deployments).
+  // Empty: previews need no separate settings; assets stay top level and
+  // are uploaded from the branch being previewed.
+  "previews": {}
 }
