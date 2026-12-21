@@ -339,6 +339,118 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
       },
     ],
   },
+  {
+    id: 'catering-pasadena',
+    path: '/catering/pasadena',
+    name: 'Pasadena',
+    shortName: 'Pasadena',
+    title: 'Catering in Pasadena | Los Angeles Catering Experts',
+    description:
+      'Which caterers in the Los Angeles directory name Pasadena in their coverage: full-service wedding and corporate caterers, office lunch and drop-off options, a film caterer, and a live-grill taco cart.',
+    intro:
+      'Pasadena catering runs on two calendars. One is the garden and estate calendar: weddings and private parties in Old Pasadena courtyards and the residential streets below the Rose Bowl, where the caterer often brings the whole kitchen. The other is the institutional calendar of universities, museums and offices along Colorado Boulevard, where lunch has a fixed hour and the loading entrance matters more than the menu.',
+    areaTokens: ['pasadena'],
+    sections: [
+      {
+        heading: 'What the Pasadena listings actually do',
+        paragraphs: [
+          'The full-service end is well covered: Whoa Nelly Catering is a weddings-only listing built on seasonal California menus, Castle Catering and Cynthia Brooks Distinctive Catering are long-standing Pasadena wedding and corporate caterers, and Onil Chibás Events and Stems handle weddings, corporate events and brand work with staffing included. May Catering and MCP Catering are the listings here that also work film and TV production schedules.',
+          'The weekday end is different in format: Bone Kettle runs buffet catering from its Pasadena restaurant, Okamoto Kitchen and Point Eat deliver drop-off packages for office lunches, Ferrazzani’s sells lunch boxes and sandwich packages, and Deda Restaurant publishes set Georgian packages. Tacos Zapata is the live-grill taco cart option, with setup and cleanup included and a published starting per-person figure on its card below.',
+        ],
+      },
+      {
+        heading: 'The practical part: gardens, permits and January',
+        paragraphs: [
+          'A Pasadena garden or historic-home event usually has no commercial kitchen, so ask what the caterer brings: ovens, refrigeration, water, and where the crew stages without crossing the guest area. Older homes also tend to have narrow driveways and street-parking rules, which decide whether a truck or a van shows up.',
+          'January is its own problem. Around the Rose Parade and the game, streets near Colorado Boulevard and the Rose Bowl close or fill early, and a caterer delivering that week needs the route settled before the menu is. If your date sits in that window, say so in the first message.',
+        ],
+      },
+      {
+        heading: 'What a listing does not tell you',
+        paragraphs: [
+          'A listing says a caterer names Pasadena in its coverage. It does not say the caterer is free on your date, carries the insurance a venue or city facility asks for, or will quote what you expect. The cards below link to each company’s own site; availability and the quote come from them.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How many caterers in the directory cover Pasadena?',
+        answer:
+          '{count} listings name Pasadena in their own coverage: {companies} directory companies and {carts} taco cart operator. The list is generated from each listing’s coverage line, so it changes when a company is added or drops the area.',
+      },
+      {
+        question: 'Which Pasadena caterers list film and TV production work?',
+        answer:
+          '{filmNames}. That comes from the categories on each listing, drawn from what the company publishes about its own work.',
+      },
+      {
+        question: 'Can a taco cart cater a Pasadena backyard or office party?',
+        answer:
+          'The taco listing that names Pasadena cooks on a live grill on site and includes setup and cleanup, so the constraints are space for the cart, access for loading, and whether the venue allows open-flame cooking.',
+      },
+      {
+        question: 'What does catering cost in Pasadena?',
+        answer:
+          '{pricedClause}, and the figure is the vendor’s own starting price. The rest quote per event. The site’s cost pages give planning ranges by service style, and they are estimates rather than quotes.',
+      },
+    ],
+  },
+  {
+    id: 'catering-culver-city',
+    path: '/catering/culver-city',
+    name: 'Culver City',
+    shortName: 'Culver City',
+    title: 'Catering in Culver City | Los Angeles Catering Experts',
+    description:
+      'Which caterers in the Los Angeles directory name Culver City in their coverage: wedding and corporate caterers, office lunch and boxed-lunch delivery, and full-service options serving the studios and Westside.',
+    intro:
+      'Culver City packs two catering markets into a few square miles. Around the studios and the Hayden Tract offices, the job is a weekday one: crew meals, office lunches and production schedules that do not move. Around downtown Culver City and the residential streets toward Palms and Mar Vista, it is weddings and private parties that want a plated menu and a bar.',
+    areaTokens: ['culver city'],
+    sections: [
+      {
+        heading: 'What the Culver City listings actually do',
+        paragraphs: [
+          'Bite Catering Couture is the chef-driven listing based near Culver City, with plated wedding dinners, executive corporate luncheons and interactive chef stations. LA Spice Catering covers corporate events, wedding menus and private parties, and Roberta’s Pizza adds drop-off catering and a mobile pizza oven with full service. May Catering is the listing here carrying film and TV production alongside weddings, corporate events and breakfast, which matters for studio orders that run to a call sheet.',
+          'Most of the rest of the page is built for the weekday market: Clementine, Mendocino Farms, Tender Greens, Monroe Place and Everytable sell boxed lunches, sandwich trays and drop-off packages for offices, Cafe Vida offers fully staffed catering for groups of 20 to 100, and Dulan’s Soul Food Kitchen runs working-lunch drop-offs and full-service spreads. Versailles Cuban Food arranges catering by enquiry from its Venice Boulevard restaurant.',
+        ],
+      },
+      {
+        heading: 'The practical part: studio gates and office windows',
+        paragraphs: [
+          'A studio delivery is a security process before it is a food delivery: the driver needs to be on a list, the vehicle may be checked, and the drop point is rarely the building entrance. Ask the caterer who needs the driver’s name and arrival window, and how early they want it.',
+          'Office orders in the Hayden Tract and around Washington Boulevard run the other way: the building is easy and the clock is not. A lunch that lands twenty minutes after the meeting starts is a failed order, so confirm the delivery window, where the food is set up, and who clears it away.',
+        ],
+      },
+      {
+        heading: 'What a listing does not tell you',
+        paragraphs: [
+          'A listing says a caterer names Culver City in its coverage. It does not say the caterer is free on your date, is cleared for your studio, or will quote what you expect. The cards below link to each company’s own site; availability and the quote come from them.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'How many caterers in the directory cover Culver City?',
+        answer:
+          '{count} listings name Culver City in their own coverage, and all {count} are directory companies rather than taco cart operators. The list is generated from each listing’s coverage line.',
+      },
+      {
+        question: 'Is there a taco cart caterer in Culver City in this directory?',
+        answer:
+          '{cartsClause}. The taco catering page lists every operator with the area each one covers, which is the fastest way to see who actually travels here.',
+      },
+      {
+        question: 'Which Culver City caterers list film and TV production work?',
+        answer:
+          '{filmNames}. That comes from the categories on each listing, drawn from what the company publishes about its own work.',
+      },
+      {
+        question: 'What does catering cost in Culver City?',
+        answer:
+          '{pricedClause}. That reflects what vendors publish, not a gap in the directory: Culver City caterers mostly quote after they see the date, the venue and the guest count. The site’s cost pages give planning ranges by service style instead.',
+      },
+    ],
+  },
 ];
 
 export const AREA_PAGES: AreaPage[] = AREA_PAGE_DEFINITIONS.map(resolve);

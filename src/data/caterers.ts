@@ -735,6 +735,409 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     description:
       'Film crew, corporate and event catering from North Hollywood, publishing per-person breakfast, buffet lunch and taco bar menus for productions and offices across Los Angeles County and Orange County.'
   }
+  ,
+  {
+    id: 'bone-kettle',
+    name: 'Bone Kettle',
+    categories: ['corporate', 'weddings'],
+    serviceStyles: ['buffet'],
+    area: 'Pasadena (67 North Raymond Ave)',
+    tags: ['Corporate', 'Weddings', 'Buffet', 'Southeast Asian'],
+    dishes: [
+      { name: '36 hour bone broth', note: 'Named on their dinner menu' },
+      { name: 'Lechon', note: 'Named on their dinner menu' },
+      { name: 'Garlic Prawns', note: 'Named on their dinner menu' },
+      { name: 'Singaporean Chili Lobster', note: 'Named on their dinner menu' },
+      { name: 'Nasi goreng', note: 'Named on their dinner menu' },
+      { name: 'Rendang Carbonara', note: 'Named on their dinner menu' },
+      { name: 'Ube Gnocchi', note: 'Named on their dinner menu' },
+      { name: 'Deconstructed Mango Sticky Rice', note: 'Named on their dinner menu' },
+    ],
+    price: { amount: 3500, unit: 'minimum booking', note: 'minimum to open for a custom hour; 20% deposit' },
+    url: 'https://www.bonekettle.com/',
+    description:
+      'Pasadena restaurant offering full catering and buffet service for events in the Pasadena area, including corporate catering, office lunches, wedding receptions and rehearsal dinners.'
+  },
+  {
+    id: 'okamoto-kitchen',
+    name: 'Okamoto Kitchen',
+    categories: ['corporate'],
+    serviceStyles: ['drop-off'],
+    area: 'Pasadena & San Gabriel Valley',
+    tags: ['Corporate', 'Office Lunches', 'Japanese', 'Drop-Off'],
+    dishes: [
+      { name: 'Japan Fried Chicken Plate', note: 'Corporate menu' },
+      { name: 'Katsu Curry Sando + House Fries', note: 'Corporate menu' },
+      { name: 'Sushi Burrito + Okamoto Salad', note: 'Corporate menu' },
+      { name: 'Okamoto Beef & Rice Bowl', note: 'Corporate menu' },
+      { name: 'Yanki Burger + House Fries', note: 'Corporate menu' },
+      { name: 'Gyudon', note: 'Named on their catering page' },
+      { name: 'Poke soba', note: 'Named on their catering page' },
+      { name: 'Cheese mochi sticks', note: 'Named on their catering page' },
+    ],
+    price: { amount: 13, unit: 'per person', note: 'corporate package, pick any three options' },
+    url: 'https://okamotokitchen.com/',
+    description:
+      'Anime-inspired Japanese catering serving Pasadena and the San Gabriel Valley, with drop-off catering and a food truck for office lunches and events.'
+  },
+  {
+    id: 'castle-catering',
+    name: 'Castle Catering',
+    categories: ['weddings', 'corporate'],
+    serviceStyles: ['full-service'],
+    area: 'Pasadena (50 E. Green Street)',
+    tags: ['Weddings', 'Corporate', 'Full-Service', 'Event Venue'],
+    url: 'https://castlecatering.net/',
+    description:
+      'Full-service caterer in Old Pasadena for weddings, corporate events and special occasions, with its own event venue, The Romanesque Room, in the historic Green Hotel.'
+  },
+  {
+    id: 'cynthia-brooks-catering',
+    name: 'Cynthia Brooks Distinctive Catering',
+    categories: ['weddings', 'corporate'],
+    serviceStyles: ['full-service'],
+    area: 'Pasadena (3630 East Colorado Boulevard)',
+    tags: ['Weddings', 'Corporate', 'Full-Service', 'Special Events'],
+    url: 'https://www.cynthiabrookscatering.com/',
+    description:
+      'Full-service caterer serving Pasadena and surrounding areas since 1986, covering weddings, corporate and special events with help on menus, venues, rentals and service staff.'
+  },
+  {
+    id: 'deda-restaurant',
+    name: 'Deda Restaurant',
+    categories: ['corporate'],
+    area: 'Pasadena (55 S. Lake Ave., Suite 150)',
+    tags: ['Corporate', 'Office Lunches', 'Georgian'],
+    dishes: [
+      { name: 'Pkhali with mchadi chips', note: 'Catering menu' },
+      { name: 'Eggplant pkhali rolls', note: 'Catering menu' },
+      { name: 'Georgian salad', note: 'Catering menu' },
+      { name: 'Khinkali', note: 'Catering menu' },
+      { name: 'Classic khachapuri', note: 'Catering menu' },
+      { name: 'Lemon chicken and pork mtsvadi mixed grill', note: 'Catering menu' },
+      { name: 'Svanetian potatoes', note: 'Catering menu' },
+      { name: 'Medovik honey cake', note: 'Catering menu' },
+    ],
+    price: { amount: 50, unit: 'per person', note: 'Deda First Supra, 4-20 guests, $200 minimum' },
+    url: 'https://dedarestaurant.com/catering/',
+    description:
+      'Georgian restaurant in Pasadena with set catering packages for birthdays, office lunches and family celebrations, including the Deda First Supra and Georgian Grill Feast.'
+  },
+  {
+    id: 'stems-catering',
+    name: 'Stems Catering & Experiences',
+    categories: ['corporate', 'breakfast'],
+    serviceStyles: ['full-service'],
+    area: 'South Pasadena & Old Pasadena',
+    tags: ['Corporate', 'Breakfast', 'Full-Service', 'Brand Activations'],
+    dishes: [
+      { name: 'Cheese boards', note: 'Published format on their site' },
+      { name: 'Cheese & Charcuterie Boxes', note: 'Large-format, as published' },
+      { name: 'Large-format grazing setups', note: 'Signature graze-style setups' },
+      { name: 'Lunch boxes', note: 'Individually packed sandwiches, chips, and fresh fruit' },
+      { name: 'Custom breakfast boxes', note: 'With pastries and fresh produce' },
+      { name: 'Interactive stations', note: 'Menus, stations and presentations' },
+    ],
+    price: { amount: 10000, unit: 'per project', qualifier: 'from', note: 'typical catering and brand experience projects' },
+    url: 'https://www.stemsca.com/',
+    description:
+      'Full-service catering and brand experiences with venues in Old Pasadena and South Pasadena, covering corporate events, breakfasts, galas and fundraisers across Southern California.'
+  },
+  {
+    id: 'onil-chibas-events',
+    name: 'Onil Chibás Events',
+    categories: ['weddings', 'corporate', 'breakfast'],
+    serviceStyles: ['full-service'],
+    area: 'Pasadena (1717 East Washington Boulevard)',
+    tags: ['Weddings', 'Corporate', 'Brunch', 'Full-Service'],
+    dishes: [
+      { name: 'Warm Spinach & Artichoke Dip with Herbed Pita Crisps', note: 'Seasonal Christmas catering menu' },
+      { name: 'BBQ Pork Egg Rolls', note: 'Seasonal Christmas catering menu' },
+      { name: 'French Onion Soup Style Tenderloin Steaks', note: 'Seasonal Christmas catering menu' },
+      { name: 'Roasted Rosemary Rack of Lamb', note: 'Seasonal Christmas catering menu' },
+      { name: 'Peruvian Roasted Chicken', note: 'Seasonal Christmas catering menu' },
+      { name: 'Creamy Seafood Lasagna', note: 'Seasonal Christmas catering menu' },
+      { name: 'Assorted Mushroom & Artichoke Forbidden Rice Paella', note: 'Seasonal Christmas catering menu' },
+      { name: 'Whole French Quiche', note: 'Seasonal Christmas catering menu' },
+    ],
+    url: 'https://www.chibasevents.com/',
+    description:
+      'Full-service catering and events company at Deluxe 1717 in Pasadena, with tailor-made menus for weddings, corporate events, luncheons, brunches and private celebrations.'
+  },
+  {
+    id: 'point-eat',
+    name: 'Point Eat',
+    categories: ['corporate', 'weddings'],
+    serviceStyles: ['drop-off'],
+    area: 'Pasadena (1274 N Lake Ave.)',
+    tags: ['Corporate', 'Weddings', 'Office Lunches', 'Drop-Off'],
+    dishes: [
+      { name: 'Golden Chicken Parmigiana', note: 'Catering menu' },
+      { name: 'Orange Rosemary Salmon', note: 'Catering menu' },
+      { name: 'Italian Meatballs in Marinara Sauce', note: 'Catering menu' },
+      { name: 'Salsiccia e Peperoni Classico', note: 'Catering menu' },
+      { name: 'Chicken Fettuccine Alfredo Catering Tray', note: 'Catering menu' },
+      { name: 'Pasta Carbonara Classico', note: 'Catering menu' },
+      { name: 'Charcuterie Board', note: 'Catering menu' },
+      { name: 'Mini Croissant with Smoked Salmon', note: 'Catering menu' },
+    ],
+    price: { amount: 35, unit: 'per person', qualifier: 'from', note: 'packages at $35, $45 and $55 per person, minimum 20 people' },
+    url: 'https://pointeat.la',
+    description:
+      'Pasadena-based corporate and event catering with ready-to-serve delivered packages for office lunches, meetings, weddings and private celebrations across Los Angeles.'
+  },
+  {
+    id: 'mcp-catering',
+    name: 'MCP Catering',
+    categories: ['film', 'weddings', 'corporate', 'vegan'],
+    serviceStyles: ['full-service'],
+    area: 'Pasadena & Los Angeles County',
+    tags: ['Film & TV Sets', 'Weddings', 'Corporate', 'Vegan'],
+    dishes: [
+      { name: 'Chicken Kebab', note: 'Greek Platter menu' },
+      { name: 'Sirloin Beef Kebab', note: 'Greek Platter menu' },
+      { name: 'Vegetable Kebab', note: 'Greek Platter menu' },
+      { name: 'Greek Salad', note: 'Greek Platter menu' },
+      { name: 'Carne Asada, Pollo and Al Pastor tacos', note: 'Tacos Only package' },
+      { name: 'Italian Pasta Bar', note: 'Penne, fettuccine and spaghetti with four sauces' },
+      { name: 'Breakfast & Brunch Bar', note: 'Scrambled eggs, hash browns, pancakes or waffles' },
+    ],
+    url: 'https://mcpcatering.com/',
+    description:
+      'Full-service, studio-style on-site catering for film, television and commercial productions plus weddings and corporate events of 50 or more guests, serving Pasadena and Los Angeles County with custom menus including vegan options.'
+  },
+  {
+    id: 'ferrazzanis',
+    name: "Ferrazzani's Pasta & Market",
+    categories: ['corporate'],
+    serviceStyles: ['boxed-lunch', 'drop-off'],
+    area: 'Pasadena (1978 Lincoln Ave)',
+    tags: ['Corporate', 'Office Lunches', 'Box Lunch', 'Italian'],
+    dishes: [
+      { name: 'Mortadella sandwich', note: 'Catering menu' },
+      { name: 'Artichoke sandwich', note: 'Catering menu' },
+      { name: 'Prosciutto sandwich', note: 'Catering menu' },
+      { name: 'Salami sandwich', note: 'Catering menu' },
+      { name: 'Chickpea sandwich', note: 'Catering menu' },
+      { name: 'Tuna sandwich', note: 'Catering menu' },
+      { name: 'Three Cheese Lasagna', note: 'Catering menu' },
+      { name: 'Stuffed Shells', note: 'Catering menu' },
+    ],
+    price: { amount: 22, unit: 'per person', note: 'lunch boxes, minimum 10' },
+    url: 'https://ferrazzanis.com/catering.html',
+    description:
+      'Italian pasta and market in Pasadena offering office lunches, sandwich packages, lunch boxes, boards and platters, and hot food delivered ready to serve.'
+  },
+  {
+    id: 'monroe-place',
+    name: 'Monroe Place',
+    categories: ['corporate'],
+    serviceStyles: ['drop-off'],
+    area: 'Culver City (8541 W Washington Blvd)',
+    tags: ['Corporate', 'Sandwich Trays', 'Drop-Off'],
+    dishes: [
+      { name: 'Ham-I-Am', note: 'Sandwich tray menu' },
+      { name: 'Court St', note: 'Sandwich tray menu' },
+      { name: 'Serenity Now!', note: 'Sandwich tray menu' },
+      { name: 'Italian Spaniard', note: 'Sandwich tray menu' },
+      { name: 'Big Bambino', note: 'Sandwich tray menu' },
+      { name: 'The Giving Tree', note: 'Sandwich tray menu' },
+      { name: "Matador's Wife", note: 'Sandwich tray menu' },
+      { name: 'AVO-I-AM', note: 'Sandwich tray menu' },
+    ],
+    price: { amount: 75, unit: 'per tray', qualifier: 'from', note: 'sandwich trays of 10 or 20 halves; delivery fee applies' },
+    url: 'https://www.monroeplace.co/',
+    description:
+      'Culver City sandwich shop with catering trays of 10 or 20 halves for delivery, ordered with 72 hours notice.'
+  },
+  {
+    id: 'clementine',
+    name: 'Clementine',
+    categories: ['corporate', 'breakfast'],
+    serviceStyles: ['drop-off', 'buffet'],
+    area: 'Culver City delivery area (based in Century City)',
+    tags: ['Corporate', 'Breakfast', 'Buffet', 'Drop-Off'],
+    dishes: [
+      { name: 'Sweet and Savory Breakfast', note: 'Catering menu' },
+      { name: 'Clementine Breakfast', note: 'Catering menu' },
+      { name: 'House-Cured Gravlax Platter', note: 'Catering menu' },
+      { name: 'Egg Strata', note: 'Catering menu' },
+      { name: 'Clementine Quiche', note: 'Catering menu' },
+      { name: 'Ham Biscuits', note: 'Catering menu' },
+      { name: 'Clementine Buffet', note: 'Buffet package on their catering page' },
+      { name: 'Grilled Chicken Buffet', note: 'Buffet package on their catering page' },
+    ],
+    url: 'https://www.clementineonline.com/catering-office/',
+    description:
+      'Century City bakery-cafe delivering drop-off catering to Culver City and the Westside, with breakfast and buffet packages, lunch, party platters and desserts for teams and meetings. Their catering page lists buffet packages at $20 to $24 without stating a per-person basis.'
+  },
+  {
+    id: 'mendocino-farms',
+    name: 'Mendocino Farms',
+    categories: ['corporate'],
+    serviceStyles: ['boxed-lunch', 'drop-off'],
+    area: 'Culver City (9300 Culver Blvd)',
+    tags: ['Corporate', 'Box Lunch', 'Sandwich Packages', 'Drop-Off'],
+    dishes: [
+      { name: '"Not So Fried" Chicken', note: 'Catering menu' },
+      { name: 'Chicken Pesto Caprese', note: 'Catering menu' },
+      { name: "Mario's Caprese", note: 'Catering menu' },
+      { name: 'Prosciutto & Chicken', note: 'Catering menu' },
+      { name: 'Turkey Avo Salsa Verde', note: 'Catering menu' },
+      { name: 'Field Greens Salad', note: 'Catering menu' },
+      { name: 'Avocado & Quinoa Superfood Ensalada', note: 'Catering menu' },
+      { name: "Chen's Crispy Rice Salad", note: 'Catering menu' },
+    ],
+    price: { amount: 14, unit: 'per box', qualifier: 'from', note: 'boxed lunches, minimum 8' },
+    url: 'https://www.mendocinofarms.com/location-directory/los-angeles/9300-culver-blvd-culver-city-ca-90232',
+    description:
+      'Sandwich and salad catering from its Culver City location, with sandwich packages, boxed lunches, trays, salads and appetizers for delivery.'
+  },
+  {
+    id: 'tender-greens',
+    name: 'Tender Greens',
+    categories: ['corporate'],
+    serviceStyles: ['boxed-lunch'],
+    area: 'Culver City (9523 Culver Blvd)',
+    tags: ['Corporate', 'Box Lunch', 'Salads'],
+    dishes: [
+      { name: 'Mediterranean Steak', note: 'Catering menu' },
+      { name: 'Chipotle BBQ Chicken', note: 'Catering menu' },
+      { name: 'Grilled Chicken Cobb', note: 'Catering menu' },
+      { name: 'Tuna Nicoise', note: 'Catering menu' },
+      { name: 'Italian Chop', note: 'Catering menu' },
+      { name: 'Happier Vegan', note: 'Catering menu' },
+      { name: 'Bolognese', note: 'Catering menu' },
+      { name: 'Mac & Cheese', note: 'Catering menu' },
+    ],
+    url: 'https://www.tendergreens.com/locations/culver-city/',
+    description:
+      'Culver City location offering catering salads, pastas, sandwich trays, lunch boxes and family-style plates.'
+  },
+  {
+    id: 'schaffer',
+    name: 'Schaffer',
+    categories: ['weddings', 'corporate'],
+    serviceStyles: ['full-service'],
+    area: 'Los Angeles and beyond',
+    tags: ['Weddings', 'Corporate', 'Full-Service', 'Social Events'],
+    dishes: [
+      { name: 'Mini Chicken Taco', note: 'Named on their site' },
+      { name: 'Sushi Sphere', note: 'Named on their site' },
+      { name: 'Flatbread Pizettes', note: 'Named on their site' },
+      { name: 'Beet Falafel', note: 'Named on their site' },
+      { name: 'Miso Glazed Salmon', note: 'Named on their site' },
+      { name: 'Grilled Bavette Steak', note: 'Named on their site' },
+      { name: 'Artichoke Tart', note: 'Named on their site' },
+    ],
+    url: 'https://schafferla.com/',
+    description:
+      'Full-service and prix fixe catering for weddings, mitzvahs, social and corporate events in Los Angeles and beyond.'
+  },
+  {
+    id: 'robertas-pizza',
+    name: "Roberta's Pizza",
+    categories: ['weddings', 'corporate'],
+    serviceStyles: ['drop-off', 'full-service'],
+    area: 'Culver City (8810 Washington Blvd)',
+    tags: ['Weddings', 'Corporate', 'Pizza', 'Drop-Off', 'Full-Service'],
+    dishes: [
+      { name: 'Marinated Olives', note: 'Culver City dinner menu' },
+      { name: 'Stracciatella & House Bread', note: 'Culver City dinner menu' },
+      { name: 'Meatballs', note: 'Culver City dinner menu' },
+      { name: 'Rigatoni Amatriciana', note: 'Culver City dinner menu' },
+      { name: 'Oxtail Lumache', note: 'Culver City dinner menu' },
+      { name: 'Margherita', note: 'Culver City dinner menu' },
+      { name: 'Bee Sting', note: 'Culver City dinner menu' },
+      { name: 'Waingro', note: 'Culver City dinner menu' },
+    ],
+    url: 'https://www.robertaspizza.com/culver-city',
+    description:
+      'Pizza restaurant in Culver City offering drop-off style catering, a mobile pizza oven with full service, and full-service events.'
+  },
+  {
+    id: 'versailles-cuban-food',
+    name: 'Versailles Cuban Food',
+    categories: [],
+    area: 'Culver City (10319 Venice Blvd)',
+    tags: ['Cuban', 'Catering by Enquiry'],
+    dishes: [
+      { name: 'Empanadas', note: 'Named on their menu' },
+      { name: 'Tamales', note: 'Named on their menu' },
+      { name: 'Yuca Frita', note: 'Named on their menu' },
+      { name: 'Lechon Asado', note: 'Named on their menu' },
+      { name: 'Famoso Pollo Versailles', note: 'Named on their menu' },
+      { name: 'Rabo Encendido', note: 'Named on their menu' },
+      { name: 'Ropa Vieja', note: 'Named on their menu' },
+      { name: 'Sandwich Cubano', note: 'Named on their menu' },
+    ],
+    url: 'https://versaillescubanfood.com/',
+    description:
+      'Cuban restaurant on Venice Boulevard in Culver City; catering is arranged by contacting the restaurant, and its site does not publish catering package details.'
+  },
+  {
+    id: 'cafe-vida',
+    name: 'Cafe Vida',
+    categories: ['corporate'],
+    serviceStyles: ['full-service', 'drop-off'],
+    area: 'Culver City (9755 Culver Blvd)',
+    tags: ['Corporate', 'Full-Service', 'Delivery'],
+    dishes: [
+      { name: 'Huevos Rancheros', note: 'Named on their site' },
+      { name: 'Turkey Burger', note: 'Named on their site' },
+      { name: 'Buttermilk Pancakes', note: 'Named on their site' },
+      { name: 'Blueberry corn cakes', note: 'Named on their site' },
+      { name: 'Vida Signature Salads', note: 'Named on their site' },
+      { name: 'Sol De Vida Package', note: 'Catering package on their site' },
+      { name: 'Sandwiches and Wraps', note: 'Named on their site' },
+    ],
+    url: 'https://cafevida.net/catering',
+    description:
+      'Culver City cafe with pickup, delivery and fully staffed catering for groups of 20 to 100.'
+  },
+  {
+    id: 'dulans-soul-food',
+    name: "Dulan's Soul Food Kitchen",
+    categories: ['corporate'],
+    serviceStyles: ['drop-off', 'full-service'],
+    area: 'Inglewood & Los Angeles; serves Culver City',
+    tags: ['Corporate', 'Soul Food', 'Drop-Off', 'Full-Service'],
+    dishes: [
+      { name: 'Fried Chicken', note: 'Named on their menu' },
+      { name: 'Baked Chicken', note: 'Named on their menu' },
+      { name: 'Smothered Chicken', note: 'Named on their menu' },
+      { name: 'Fried Fish', note: 'Named on their menu' },
+      { name: 'Meatloaf', note: 'Named on their menu' },
+      { name: 'Ox Tails', note: 'Named on their menu' },
+      { name: 'Short Ribs', note: 'Named on their menu' },
+      { name: 'Smothered Pork Chops', note: 'Named on their menu' },
+    ],
+    url: 'https://www.dulans-sfk.com/',
+    description:
+      'Soul food kitchen based in Inglewood and Los Angeles with working-lunch drop-offs, full-service spreads and corporate event catering, naming Culver City in its service area.'
+  },
+  {
+    id: 'everytable',
+    name: 'Everytable',
+    categories: ['corporate'],
+    serviceStyles: ['boxed-lunch'],
+    area: 'Culver City (12000 W Washington Blvd)',
+    tags: ['Corporate', 'Box Lunch', 'Group Ordering'],
+    dishes: [
+      { name: 'BBQ Chicken', note: 'Named on their site' },
+      { name: 'Chicken Parm Pasta', note: 'Named on their site' },
+      { name: 'Pollo Asado', note: 'Named on their site' },
+      { name: 'Turkey Cheeseburger Mac & Cheese', note: 'Named on their site' },
+      { name: 'Mediterranean Chicken Couscous', note: 'Named on their site' },
+      { name: 'Turkey Taco Bowl', note: 'Named on their site' },
+      { name: 'Chicken Cheddar Melt', note: 'Named on their site' },
+      { name: 'Cage Free Egg and Cheddar Sandwich', note: 'Named on their site' },
+    ],
+    url: 'https://everytable.com/pages/foodservice',
+    description:
+      'Prepared-meal company with a Culver City location offering event catering and group office ordering for orders of 100 or more meals.'
+  }
+
 ];
 
 export const TACO_PROVIDERS: TacoProvider[] = [
