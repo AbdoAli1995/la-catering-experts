@@ -22,6 +22,8 @@ export interface AreaFaq {
 export interface AreaSection {
   heading: string;
   paragraphs: string[];
+  /** Internal links rendered under the paragraphs; clean paths, no .html. */
+  links?: { label: string; path: string }[];
 }
 
 export interface AreaPageDefinition {
@@ -234,29 +236,56 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     shortName: 'Santa Monica',
     title: 'Catering in Santa Monica | Los Angeles Catering Experts',
     description:
-      'Which caterers in the Los Angeles directory serve Santa Monica: full-service wedding and corporate caterers, a plant-based bakery and office drop-off, and what to ask first.',
+      'The 6 caterers in the Los Angeles directory that name Santa Monica: three full-service wedding and corporate caterers, office drop-off and boxed lunches, and a plant-based patisserie. No taco cart and no published per-person price.',
     intro:
-      'Santa Monica events are usually venue events. The food has to fit a beach lot, a pier-side room or a hotel that may or may not let an outside caterer into its kitchen, and the guest list is often half local and half from out of town.',
+      'Six directory companies name Santa Monica in their own coverage, and they split cleanly by job. Three are full-service caterers built for weddings and corporate hospitality, two are weekday formats — drop-off bowls, buffets and boxed lunches — and one is a plant-based patisserie. Every one of the six carries corporate work in its categories; four also carry weddings.',
     areaTokens: ['santa monica'],
     sections: [
       {
-        heading: 'What the Santa Monica listings actually do',
+        heading: 'The three full-service listings, and what each one cooks',
         paragraphs: [
-          'Two of the listings are full-service companies built for weddings and corporate hospitality: Contemporary Catering, which runs custom organic menus and galas, and Made by Meg, which pairs wedding menus with bar service. Border Grill covers modern Mexican menus, taco bars and ceviche stations for both weddings and corporate work.',
-          'The other three are narrower. 17 Catering does buffets, boxed lunches and grazing tables; Cali’s Teriyaki is built around workplace lunches, with individual bowls, buffet trays and drop-off; Chaumont Vegan is a plant-based patisserie, so its catering is pastry and bakery rather than a full dinner.',
+          'Contemporary Catering covers Beverly Hills, Santa Monica and the Westside with full-service custom organic wedding menus, nonprofit galas and corporate hospitality; its listing carries a farm-to-table tag and the highest price level on this page, but publishes no signature dishes and no per-person figure, so the menu conversation starts with them directly.',
+          'Border Grill Catering, from chefs Mary Sue Milliken and Susan Feniger, is the modern Mexican option: green corn tamales, cochinita pibil as a taco-bar protein, Peruvian ceviche tostaditas, plantain empanadas, quinoa fritters, Pollo Ciudad, a family-style Paella a la Valenciana and dulce de leche churro tots. It names Downtown LA alongside Santa Monica and carries both corporate and weddings.',
+          'Made by Meg Catering pairs wedding and corporate menus with bar service and event coordination. Its named best sellers are spicy tuna on crispy rice, ahi tuna poke tacos with guacamole and eel sauce, and a mini LA dog, and it confirms it makes custom wedding cakes. Its coverage runs from the South Bay and Beverly Hills through Santa Monica to Long Beach.',
+        ],
+        links: [
+          { label: 'Wedding caterers in the directory', path: '/wedding-catering' },
+          { label: 'Full-service caterers in the directory', path: '/companies?style=full-service' },
         ],
       },
       {
-        heading: 'The practical part: kitchens, approved lists and sand',
+        heading: 'The weekday listings: drop-off, buffets and boxed lunches',
         paragraphs: [
-          'Three things decide a Santa Monica quote before the menu does: whether the venue has a kitchen the caterer can use, whether the venue keeps an approved-vendor list, and how the food gets from a truck to the room. Beach and pier sites usually have no kitchen at all, so everything arrives in hot boxes and the caterer brings the equipment.',
-          'Parking is the other line item people discover late. A beach lot in July and a residential street north of Montana are two different unloading problems, and a caterer who has worked the venue will tell you which one you have.',
+          'Cali’s Teriyaki is the only listing here whose coverage leads with Santa Monica itself, and it is corporate-only: a build-your-own teriyaki bowl it calls its signature offering, individual bowls in a boxed-lunch format, a buffet-style teriyaki spread, salad catering and sandwich trays, across drop-off, buffet and boxed-lunch service styles.',
+          '17 Catering names Glendale, Downtown LA, Santa Monica and Burbank, and is the broadest listing on the page: corporate, film, weddings and breakfast in its categories, buffet and boxed-lunch styles, with continental breakfast and coffee stations, hot buffet-style lunches and boxed lunches named on its corporate page. It is also the only Santa Monica listing here that carries film and TV production work.',
+        ],
+        links: [
+          { label: 'Corporate caterers in the directory', path: '/companies?category=corporate' },
+          { label: 'Drop-off catering in the directory', path: '/companies?style=drop-off' },
+          { label: 'Boxed-lunch catering in the directory', path: '/companies?style=boxed-lunch' },
+          { label: 'Corporate catering in Los Angeles', path: '/corporate-catering' },
         ],
       },
       {
-        heading: 'Dietary requests',
+        heading: 'Plant-based and breakfast: the narrow listing that fills both',
         paragraphs: [
-          'One listing here is entirely plant-based: Chaumont Vegan, whose catering is pastry and bakery. If you need a fully vegan menu, that is the listing in this area built for it. If you need one vegan plate among a hundred, ask the full-service caterers directly, because none of the listings here publishes a dietary policy.',
+          'Chaumont Vegan is a plant-based patisserie with locations in Beverly Hills and Santa Monica, listed for corporate and breakfast work. Its catering is pastry rather than a full dinner: vegan croissants, a vegan pain suisse baked the morning of the order, a vegan ham and cheese croissant and a vegan pepper jack pepperoni pocket, each sold by six pieces. If the whole order needs to be plant-based, this is the listing on the page built for it.',
+          'For a mixed menu, the other listings publish individual meat-free items rather than a dietary policy: Border Grill lists plantain empanadas as a vegetarian passed appetizer and quinoa fritters with aji amarillo aioli, and Cali’s Teriyaki publishes salad catering alongside its bowls. Anything beyond those named items is a question for the caterer, not something this directory can confirm.',
+        ],
+        links: [
+          { label: 'Breakfast and brunch caterers in the directory', path: '/companies?category=breakfast' },
+        ],
+      },
+      {
+        heading: 'What to settle before you ask for a quote',
+        paragraphs: [
+          'None of the six listings publishes a per-person price, so every quote here starts with your date, headcount and format. The questions that change the number are the same for each company: whether staff stay for the event or the food is dropped off, what equipment, tables and serving pieces are included, and what the quote leaves out. A full-service wedding menu with bar service and a drop-off bowl order for an office are priced on different things, which is why the service style matters more than the cuisine at the first step.',
+          'Two of these companies also name other area pages in this directory: Border Grill and 17 Catering both name Downtown LA, and 17 Catering names Burbank as well. If your event sits between Santa Monica and Culver City, the Culver City page lists a different, mostly weekday set of companies.',
+        ],
+        links: [
+          { label: 'Catering in Culver City', path: '/catering/culver-city' },
+          { label: 'Catering in Downtown Los Angeles', path: '/catering/downtown-los-angeles' },
+          { label: 'Taco carts and trucks in Los Angeles', path: '/taco-catering' },
         ],
       },
     ],
@@ -272,14 +301,19 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
           '{cartsClause}. The taco catering page lists every operator with the area each one covers, which is the fastest way to see who actually travels here.',
       },
       {
-        question: 'What should I ask a Santa Monica caterer first?',
+        question: 'Which Santa Monica listings are full-service, and which are drop-off?',
         answer:
-          'Ask whether your venue has a kitchen they can use, whether the venue requires an approved caterer, where the truck unloads, and who supplies tables, linens and plates. At beach and pier venues the answers usually decide the format before the menu matters.',
+          'Contemporary Catering, Border Grill Catering and Made by Meg Catering list full-service as their service style. Cali’s Teriyaki lists drop-off, buffet and boxed-lunch styles, and 17 Catering lists buffet and boxed lunch. Chaumont Vegan publishes no service style; its catering is plant-based pastry sold by six pieces.',
+      },
+      {
+        question: 'Is there a plant-based caterer that covers Santa Monica?',
+        answer:
+          'Chaumont Vegan is the plant-based listing here, covering corporate and breakfast orders with vegan croissants, pain suisse and savory pockets. It is a patisserie, so it covers pastry and bakery rather than a full plant-based dinner.',
       },
       {
         question: 'What does catering cost in Santa Monica?',
         answer:
-          '{pricedClause}. That is a fact about what vendors publish, not a gap in the directory: many Los Angeles caterers quote only after they see the date and the venue. The site’s cost pages give planning ranges by service style instead.',
+          '{pricedClause}. That is a fact about what vendors publish, not a gap in the directory: these six quote after they see the date, headcount and format. The site’s cost pages give planning ranges by service style instead.',
       },
     ],
   },
@@ -290,29 +324,57 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     shortName: 'Burbank',
     title: 'Catering in Burbank | Los Angeles Catering Experts',
     description:
-      'Which caterers in the Los Angeles directory cover Burbank: studio and production crew caterers, wedding caterers and an on-site taco cart, plus what to ask before booking.',
+      'The 6 listings in the Los Angeles directory that name Burbank: four companies carrying film and TV production work, a weddings-only full-service caterer, and an on-site taco cart publishing from $23 per person.',
     intro:
-      'Burbank’s catering week splits in two. Most of it is crew meals and studio drop-off, where the food has to hold through a shooting day and arrive on a schedule someone else set. The rest is weddings and private events, which want a different caterer and a different budget.',
+      'Burbank is the most production-heavy page in this directory. Of the five companies that name Burbank, four carry film and TV production in their categories and four carry corporate work; the fifth is a weddings-only full-service caterer. The sixth listing is an on-site taco cart, and it is the only one here that publishes a per-person price.',
     areaTokens: ['burbank'],
     sections: [
       {
-        heading: 'What the Burbank listings actually do',
+        heading: 'The production four, and how their formats differ',
         paragraphs: [
-          'Four of the listings carry film and TV production in their categories. Love Catering works out of Burbank itself, with studio lot and on-location crew meals, craft service and corporate buffets. Marbled LA covers Burbank with boxed crew meals and drop-off buffets, and May Catering and 17 Catering name Burbank alongside their production and corporate work.',
-          'The other two do not. Whoa Nelly Catering is a weddings-only listing that names Burbank in its coverage, and Taco Maco runs an on-site taco cart across Burbank, Glendale and the Valley, cooking on site rather than dropping trays.',
+          'Love Catering is the listing based in Burbank itself, covering Burbank and the San Fernando Valley with studio lot and on-location crew meals, craft service and farm-to-table corporate buffets; buffet is its listed service style. Its named menu runs from Angus beef smash burgers, crispy chicken sandos with bangbang sauce and breakfast burritos with house-made salsa verde to beef short rib bourguignon, hamachi crudo and house-cured salmon gravlax on a taro root chip.',
+          'Marbled LA, covering Glendale, Burbank and North Hollywood, is the drop-off end of the same market: drop-off and buffet styles, individually boxed studio crew meals and executive lunch spreads. Its published game-day catering menu lists buffalo chicken wings, chicken tenders, BBQ chicken, a taco station, sliders and a cheese board. It is the only Burbank company here that lists drop-off as a service style.',
+          'May Catering and 17 Catering both name Burbank among several areas and both carry the widest category sets on the page — weddings, corporate, film and breakfast. May Catering publishes wedding and brunch items such as herb-crusted beef tenderloin, chicken breast with thyme and pomegranate beurre blanc, a charred cauliflower steak as a vegan main, an avocado toast bar and a buttermilk pancake board, with craft services for sets. 17 Catering lists buffet and boxed-lunch styles, with continental breakfast and coffee stations, hot buffet-style lunches and boxed lunches named on its corporate page.',
+        ],
+        links: [
+          { label: 'Film and TV production caterers in the directory', path: '/companies?category=film' },
+          { label: 'Film set catering in Los Angeles', path: '/film-set-catering' },
+          { label: 'Drop-off catering in the directory', path: '/companies?style=drop-off' },
+          { label: 'Boxed-lunch catering in the directory', path: '/companies?style=boxed-lunch' },
         ],
       },
       {
-        heading: 'A studio day and a wedding day are different jobs',
+        heading: 'Weddings and private events: a thinner bench',
         paragraphs: [
-          'On a set, the caterer is one vendor among many and the meal break is the only thing that stops the day. Ask when the truck can arrive relative to the shooting schedule, how the food stays hot between the first and last crew through, and who takes the leftovers away. A caterer who has done studio work answers those without prompting.',
-          'At a Burbank wedding or private party the constraints are venue ones: gardens and estate lawns with no kitchen, noise limits, and a guest count that firms up late. That is a full-service caterer’s job, not a drop-off one, and it is the reason the wedding listing on this page does not appear in the production group.',
+          'Whoa Nelly Catering is the only weddings-only listing that names Burbank, and the only Burbank company here whose service style is full-service. It covers Burbank, Pasadena and the San Gabriel Valley with seasonal California menus built on farmers market produce for garden weddings, estate celebrations and full-service dinner receptions. Its listing publishes no signature dishes and no price, so both start as a conversation.',
+          'May Catering and 17 Catering also carry weddings in their categories alongside their production and corporate work, which makes three of the five companies wedding-capable on paper — but only Whoa Nelly is wedding-only, and only Whoa Nelly lists full-service. If your event needs staffed full service rather than a buffet or boxed format, that distinction is the shortlist.',
+        ],
+        links: [
+          { label: 'Wedding caterers in the directory', path: '/wedding-catering' },
+          { label: 'Full-service caterers in the directory', path: '/companies?style=full-service' },
         ],
       },
       {
-        heading: 'What a listing does not tell you',
+        heading: 'The taco cart, and the one published price on the page',
         paragraphs: [
-          'A listing says a caterer covers Burbank. It does not say the caterer is free on your date, carries the permits your studio or venue wants, or will quote what you expect. The cards link to each company’s own site; availability and the quote come from them.',
+          'Taco Maco Catering runs an on-site grilled taco cart across the San Fernando Valley, Burbank and Glendale, built around freshly pressed heirloom corn tortillas and house salsas. It publishes a starting figure of $23 per person with a minimum of 30 guests — the only per-person price any Burbank listing here publishes, and a starting figure rather than a quote for your date.',
+          'That makes the price picture on this page lopsided by design: the cart tells you its floor up front, while the five companies quote per event. Comparing a starting cart figure with a full-service wedding quote is comparing different jobs; the site’s cost pages separate planning ranges by service style for exactly that reason.',
+        ],
+        links: [
+          { label: 'Taco carts and trucks in Los Angeles', path: '/taco-catering' },
+          { label: 'Corporate catering in Los Angeles', path: '/corporate-catering' },
+        ],
+      },
+      {
+        heading: 'Breakfast, and the neighboring pages these companies also name',
+        paragraphs: [
+          'Three of the five companies carry breakfast: Love Catering with breakfast burritos and craft service, May Catering with an avocado toast bar, pancake board and breakfast burritos, and 17 Catering with continental breakfast and coffee stations. For an early call or a morning office order, those three are the listings whose own categories and menus back the claim.',
+          'The same companies anchor the neighboring area pages: Whoa Nelly Catering and May Catering both name Pasadena, May Catering also names Culver City, and 17 Catering names Santa Monica and Downtown LA. If your venue or set sits across one of those lines, the neighboring page shows which other companies name that side of it.',
+        ],
+        links: [
+          { label: 'Breakfast and brunch caterers in the directory', path: '/companies?category=breakfast' },
+          { label: 'Catering in Pasadena', path: '/catering/pasadena' },
+          { label: 'Catering in Santa Monica', path: '/catering/santa-monica' },
         ],
       },
     ],
@@ -328,14 +390,19 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
           '{filmNames}. That comes from the categories on each listing, which are drawn from what the company publishes about its own work.',
       },
       {
+        question: 'Which Burbank listing is full-service, and which are drop-off or boxed?',
+        answer:
+          'Whoa Nelly Catering is the only Burbank company here listing full-service, and it is weddings-only. Marbled LA lists drop-off and buffet styles, 17 Catering lists buffet and boxed lunch, and Love Catering lists buffet. May Catering publishes no service style on its listing.',
+      },
+      {
         question: 'Does a taco cart work for a Burbank event?',
         answer:
-          'The taco listing that names Burbank cooks on site, so it suits a backyard or a lot where a cart can park. For a studio stage or a venue with a kitchen, the production caterers on this page are the safer first call.',
+          'Taco Maco Catering cooks on site across Burbank, Glendale and the Valley, with freshly pressed heirloom corn tortillas, a published starting figure of $23 per person and a minimum of 30 guests. Whether a cart fits your event depends on space and access at your venue, which is a question for the operator.',
       },
       {
         question: 'What does catering cost in Burbank?',
         answer:
-          '{pricedClause}. The rest quote per event. The site’s cost pages give planning ranges by service style, and they are estimates rather than quotes.',
+          '{pricedClause}: Taco Maco Catering, from $23 per person at a 30-guest minimum. The five companies quote per event. The site’s cost pages give planning ranges by service style, and they are estimates rather than quotes.',
       },
     ],
   },

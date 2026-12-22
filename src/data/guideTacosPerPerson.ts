@@ -10,9 +10,9 @@ export const GUIDE_TACOS = {
   path: '/guides/how-many-tacos-per-person',
   title: 'How Many Tacos Per Person? Los Angeles Catering Guide',
   description:
-    'Three tacos per adult at dinner, two with heavy sides, four or more for crews and teenagers. How many tacos and how much meat per person, with sources and a 100-guest example.',
+    'Plan 2 tacos per person for an office lunch, 3 for dinner and 3 to 4 for a wedding or evening reception, with totals for 10, 25, 50 and 100 guests.',
   published: '2026-12-19',
-  updated: '2026-12-19',
+  updated: '2026-12-22',
   author: 'Los Angeles Catering Experts',
 } as const;
 
@@ -36,6 +36,16 @@ export const GUIDE_TACOS_FAQ: GuideFaqEntry[] = [
     question: 'Is three tacos per person enough at a wedding?',
     answer:
       'Yes, if there are sides and a second course. If tacos are the only food and the reception runs four hours, plan for four per person.',
+  },
+  {
+    question: 'How many tacos for 25 guests?',
+    answer:
+      'Before a buffer, plan on 50 tacos for an office lunch with heavy sides at 2 per person, 75 for a party or dinner at 3 per person, and 75 to 100 for a wedding or evening reception at 3 to 4 per person. For a 25-guest dinner, a 10 to 15 percent buffer brings the order to 83 to 87 tacos.',
+  },
+  {
+    question: 'Should I order extra tacos beyond the guest count?',
+    answer:
+      'Yes. After multiplying adult-equivalent guests by the per-person number for your event, add 10 to 15 percent and round up. A 50-guest dinner therefore starts at 150 tacos and becomes 165 to 173 with the buffer.',
   },
   {
     question: 'How much meat do I need for 100 tacos?',

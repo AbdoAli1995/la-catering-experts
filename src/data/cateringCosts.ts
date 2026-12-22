@@ -222,6 +222,93 @@ export const VENDOR_PRICES: VendorPriceRow[] = [
   { vendor: 'Wild Love Vegan', published: 'from $130 per person', note: '5-course vegan holiday dinner' },
 ];
 
+export interface WeddingCatererPrice {
+  vendor: string;
+  /** The price exactly as the caterer publishes it in src/data/caterers.ts. */
+  published: string;
+  /** The conditions attached to that price in the directory data. */
+  condition: string;
+  /**
+   * Per-guest floor, when the published price is per guest. Set only so the
+   * page can multiply it by a guest count; the label stays "starting at".
+   */
+  perGuestLow?: number;
+  /** Top of the published per-guest tiers, when the caterer publishes tiers. */
+  perGuestHigh?: number;
+}
+
+/**
+ * Wedding catering prices, from the directory's own listings.
+ *
+ * 51 companies in src/data/caterers.ts list weddings among their categories
+ * (re-reviewed 2026-12-22 against each company's own site). Only the nine
+ * below publish any price at all, and none of the nine is
+ * published as a wedding package price: each figure belongs to the menu or
+ * package named in its condition. They are shown with those conditions
+ * intact rather than relabelled as wedding quotes. The standalone
+ * /wedding-catering page lists the caterers; this section keeps the cost
+ * arithmetic and conditions in one place.
+ */
+export const WEDDING_CATERER_PRICES: WeddingCatererPrice[] = [
+  {
+    vendor: 'Touch of Paradise Catering',
+    published: 'from $14.50 per person',
+    condition: 'Breakfast and taco bar menus. That is what this price is published for, not a wedding reception package.',
+    perGuestLow: 14.5,
+  },
+  {
+    vendor: 'KMR Gourmet Catering',
+    published: 'starting at $18.99 per person',
+    condition: 'Packages. No wedding-specific price is published.',
+    perGuestLow: 18.99,
+  },
+  {
+    vendor: 'Point Eat',
+    published: 'from $35 per person',
+    condition: 'Packages at $35, $45 and $55 per person, minimum 20 people. Ready-to-serve delivered packages.',
+    perGuestLow: 35,
+    perGuestHigh: 55,
+  },
+  {
+    vendor: 'Wild Love Vegan',
+    published: 'from $130 per person',
+    condition: '5-course vegan holiday dinner. No wedding-specific price is published.',
+    perGuestLow: 130,
+  },
+  {
+    vendor: 'Bone Kettle',
+    published: '$3,500 minimum booking',
+    condition: 'Minimum to open for a custom hour, with a 20% deposit. A flat minimum, not a per-guest price.',
+  },
+  {
+    vendor: "Mama's Tacos",
+    published: 'from $10.75 per person',
+    condition: 'Taco cart menus at 70+ guests. Not published as a wedding package price.',
+    perGuestLow: 10.75,
+  },
+  {
+    vendor: 'World Famous Taco Man',
+    published: 'from $11 per person',
+    condition: 'Taco catering menus. Not published as a wedding package price.',
+    perGuestLow: 11,
+  },
+  {
+    vendor: 'Okamoto Kitchen',
+    published: '$13 per person',
+    condition: 'Corporate package, pick any three options. Not a wedding price.',
+    perGuestLow: 13,
+  },
+  {
+    vendor: 'CHEFIN',
+    published: 'from $100 per person',
+    condition: 'Delivered buffet, minimum 20 guests. Not published as a wedding package price.',
+    perGuestLow: 100,
+  },
+];
+
+/** Guest counts the wedding totals are worked out for. */
+export const WEDDING_GUEST_COUNTS = [50, 100, 150];
+
 export interface CostFaq {
   question: string;
   answer: string;
@@ -262,5 +349,20 @@ export const COST_FAQ: CostFaq[] = [
     question: 'What is not included in a per-person catering price?',
     answer:
       'Sales tax, service charge, gratuity, staff, rentals such as plates and linen, delivery or fuel fees, bar service, and overtime past the contracted window. Ask for every one of those lines in writing before comparing two quotes.',
+  },
+  {
+    question: 'How much does wedding catering cost per person in Los Angeles?',
+    answer:
+      'A wedding reception lands in the same published brackets as any other event of the same format: $20 to $80 per guest for a staffed buffet or chef stations, and $70 to $210 or more for plated full service. Of the 51 wedding caterers in this directory, only nine publish any price, and none of those nine figures is published as a wedding package price, so treat any single "average wedding price" with suspicion and budget from the format you actually want.',
+  },
+  {
+    question: 'How much does wedding catering cost for 100 guests?',
+    answer:
+      'On the published per-guest brackets, 100 guests comes to $2,000 to $8,000 for a staffed buffet ($20 to $80 a guest) and $7,000 to $21,000 or more for plated full service ($70 to $210+). At 50 guests those totals halve, and at 150 they rise by half again. All of them exclude the service charge (commonly 18% to 22% when staff are involved), gratuity if it is a separate line, sales tax at the delivery address rate, rentals and bar.',
+  },
+  {
+    question: 'Do Los Angeles wedding caterers publish their prices?',
+    answer:
+      'Mostly not. Nine of the 51 wedding caterers in this directory publish a figure: Mama\'s Tacos from $10.75 per person for taco cart menus at 70+ guests, World Famous Taco Man from $11 per person, Okamoto Kitchen $13 per person for a corporate package, Touch of Paradise Catering from $14.50 per person for breakfast and taco bar menus, KMR Gourmet Catering starting at $18.99 per person for packages, Point Eat packages at $35, $45 and $55 per person with a 20-person minimum, CHEFIN from $100 per person for a delivered buffet with a 20-guest minimum, Wild Love Vegan from $130 per person for a 5-course vegan holiday dinner, and Bone Kettle with a $3,500 minimum booking. None is a published wedding package price, which is why a written quote for your date and venue is the only number that counts.',
   },
 ];
