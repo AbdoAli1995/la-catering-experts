@@ -6,6 +6,8 @@ interface GuideTacosPerPersonPageProps {
   onNavigate: (view: string) => void;
 }
 
+const GUEST_COUNTS = [10, 25, 50, 100] as const;
+
 /**
  * Editorial guide. The first paragraph under the heading is the direct answer,
  * written so an answer engine can lift it whole: the number, the exceptions,
@@ -14,12 +16,16 @@ interface GuideTacosPerPersonPageProps {
 export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <button
-        onClick={() => onNavigate('calculator')}
+      <a
+        href="/"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate('calculator');
+        }}
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 hover:text-amber-800"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Calculator &amp; Directory
-      </button>
+      </a>
 
       <article className="bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-xs space-y-8">
         <header className="border-b border-gray-100 pb-6 space-y-3">
@@ -28,7 +34,7 @@ export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = (
             How Many Tacos Per Person? A Los Angeles Taco Catering Guide
           </h1>
           <p className="text-xs text-gray-500">
-            By {GUIDE_TACOS.author} · Published December 19, 2026 · Last updated December 19, 2026
+            By {GUIDE_TACOS.author} · Published December 19, 2026 · Last updated December 22, 2026
           </p>
         </header>
 
@@ -91,6 +97,111 @@ export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = (
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-gray-900">
+            How many tacos for 10, 25, 50 or 100 guests?
+          </h2>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            These totals are simple multiplication from the per-person rules above, before any buffer. Count guests as{' '}
+            <strong>adult equivalents</strong>: one adult is one, and a child under ten is one-half. An office lunch
+            with heavy sides or a second main uses <strong>2 tacos per adult equivalent</strong>; a party or dinner
+            where tacos are the main uses <strong>3</strong>; and a wedding or evening reception uses{' '}
+            <strong>3 to 4</strong>, with the top of the range for a long, standing event or tacos as the only main
+            food.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <caption className="text-left text-xs text-gray-500 pb-2">
+                Base taco totals by adult-equivalent guest count and event type, before a buffer.
+              </caption>
+              <thead>
+                <tr className="bg-gray-50 text-left text-gray-700">
+                  <th scope="col" className="p-3 border border-gray-200 font-bold">
+                    Adult-equivalent guests
+                  </th>
+                  <th scope="col" className="p-3 border border-gray-200 font-bold">
+                    Office lunch, heavy sides (2 each)
+                  </th>
+                  <th scope="col" className="p-3 border border-gray-200 font-bold">
+                    Party or dinner, tacos as the main (3 each)
+                  </th>
+                  <th scope="col" className="p-3 border border-gray-200 font-bold">
+                    Wedding or evening reception (3 to 4 each)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-700">
+                {GUEST_COUNTS.map((guests, index) => (
+                  <tr key={guests} className={index % 2 === 1 ? 'bg-gray-50/60' : undefined}>
+                    <th scope="row" className="p-3 border border-gray-200 text-left font-bold">
+                      {guests} guests
+                    </th>
+                    <td className="p-3 border border-gray-200 font-semibold">{guests * 2} tacos</td>
+                    <td className="p-3 border border-gray-200 font-semibold">{guests * 3} tacos</td>
+                    <td className="p-3 border border-gray-200 font-semibold">
+                      {guests * 3} to {guests * 4} tacos
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-5 space-y-3">
+            <h3 className="text-base font-bold text-gray-900">Then add the buffer</h3>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Use this planning formula:{' '}
+              <strong>adult equivalents × tacos per person × 1.10 to 1.15, rounded up</strong>. The 10 to 15 percent
+              buffer is the allowance cited from DoorDash below; it is not built into the table. For example, a
+              50-guest dinner starts at 150 tacos and becomes <strong>165 to 173 tacos</strong> with the buffer.
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700 leading-relaxed">
+              <li>
+                <strong>Heavy sides:</strong> rice, beans, salad and a second main are what justify the 2-per-person
+                office-lunch column. Chips and salsa alone do not automatically turn a dinner into a 2-per-person
+                event.
+              </li>
+              <li>
+                <strong>Bigger appetites:</strong> for teenagers, sports teams and crew meals, start at 4 per person.
+                For those groups, the top of the wedding/evening range is a floor, not a cap.
+              </li>
+              <li>
+                <strong>Children:</strong> convert the guest list before using the table. For example, 40 adults plus
+                20 children under ten equals 50 adult equivalents, so a dinner starts at 150 tacos before the buffer.
+              </li>
+              <li>
+                <strong>Tortillas:</strong> plan at least one tortilla for every taco in the final buffered count,
+                plus a handful extra for tears and dropped tortillas.
+              </li>
+            </ul>
+          </div>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            Once you have a count, compare the independent carts, trucks and taco bars in our{' '}
+            <a
+              href="/taco-catering"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('taco-catering');
+              }}
+              className="text-amber-700 underline hover:text-amber-800"
+            >
+              Los Angeles taco catering directory
+            </a>
+            , or put the same guest count into the{' '}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('calculator');
+              }}
+              className="text-amber-700 underline hover:text-amber-800"
+            >
+              catering cost calculator
+            </a>{' '}
+            to estimate the budget. We are a directory and planning guide, not the caterer, so confirm the final count
+            and minimum with the company you choose.
+          </p>
         </section>
 
         <section className="space-y-3">
@@ -215,12 +326,16 @@ export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = (
             <strong>$11 to $25 per person</strong> before tax, service charge and gratuity, and the individual taco
             carts and trucks we list currently start between <strong>$18 and $25 per person</strong>. The full per-guest
             breakdown by service style is on our{' '}
-            <button
-              onClick={() => onNavigate('catering-costs')}
+            <a
+              href="/catering-costs"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('catering-costs');
+              }}
               className="text-amber-700 underline hover:text-amber-800"
             >
               catering costs page
-            </button>
+            </a>
             .
           </p>
           <p className="text-sm text-gray-700 leading-relaxed">
@@ -309,15 +424,29 @@ export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = (
             ))}
             <li>
               Los Angeles Catering Experts,{' '}
-              <button onClick={() => onNavigate('catering-costs')} className="text-amber-700 underline">
+              <a
+                href="/catering-costs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('catering-costs');
+                }}
+                className="text-amber-700 underline"
+              >
                 Catering Costs in Los Angeles, by Service Style and Headcount
-              </button>
+              </a>
             </li>
             <li>
               Los Angeles Catering Experts,{' '}
-              <button onClick={() => onNavigate('taco-catering')} className="text-amber-700 underline">
+              <a
+                href="/taco-catering"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('taco-catering');
+                }}
+                className="text-amber-700 underline"
+              >
                 Taco Catering in Los Angeles
-              </button>
+              </a>
             </li>
           </ul>
         </section>
@@ -325,15 +454,31 @@ export const GuideTacosPerPersonPage: React.FC<GuideTacosPerPersonPageProps> = (
         <section className="bg-gray-50 rounded-xl p-6 space-y-3">
           <h2 className="text-lg font-bold text-gray-900">Work out your own numbers</h2>
           <p className="text-sm text-gray-700 leading-relaxed">
-            The taco calculator takes your guest count and tells you how many tacos, how much meat and what it costs in
-            Los Angeles.
+            Use the calculator for a budget estimate, then compare independent Los Angeles taco caterers in the
+            directory. Each listed company sets its own menu, minimum and final quote.
           </p>
-          <button
-            onClick={() => onNavigate('taco-catering')}
-            className="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold px-5 py-3 rounded-xl"
-          >
-            Open the taco calculator <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('calculator');
+              }}
+              className="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold px-5 py-3 rounded-xl"
+            >
+              Open the catering calculator <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="/taco-catering"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('taco-catering');
+              }}
+              className="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 text-sm font-bold px-5 py-3 rounded-xl"
+            >
+              Browse taco caterers <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </section>
       </article>
     </div>

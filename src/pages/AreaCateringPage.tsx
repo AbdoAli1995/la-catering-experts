@@ -306,6 +306,21 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
                 {paragraph}
               </p>
             ))}
+            {section.links && section.links.length > 0 && (
+              <ul className="flex flex-col gap-2 pt-1">
+                {section.links.map((link) => (
+                  <li key={link.path}>
+                    <a
+                      href={link.path}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:underline"
+                    >
+                      {link.label}
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       ))}

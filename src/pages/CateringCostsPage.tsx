@@ -10,6 +10,8 @@ import {
   PUBLISHED_TABLES,
   STYLE_BANDS,
   VENDOR_PRICES,
+  WEDDING_CATERER_PRICES,
+  WEDDING_GUEST_COUNTS,
 } from '../data/cateringCosts';
 
 interface CateringCostsPageProps {
@@ -17,6 +19,16 @@ interface CateringCostsPageProps {
 }
 
 const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
+
+/** Like money(), but keeps cents when a published floor has them ($18.99). */
+const moneyExact = (value: number): string =>
+  `$${value.toLocaleString('en-US', {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+/** The two service styles a wedding reception usually lands in. */
+const weddingBands = STYLE_BANDS.filter((band) => band.id === 'buffet' || band.id === 'plated');
 
 const sourceById = (id: string) => COST_SOURCES.find((source) => source.id === id);
 
@@ -325,6 +337,190 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
             Compare taco catering prices
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
+        </div>
+      </section>
+
+      {/* Wedding catering cost */}
+      <section id="wedding-catering-cost" className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Wedding catering cost in Los Angeles</h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-4 max-w-3xl">
+          There is no separate wedding price list. A reception is priced by the format you pick, so it lands in the same
+          published brackets as the table at the top of this page: $20 to $80 per guest for a staffed buffet or chef
+          stations, and $70 to $210 or more for plated full service with captains, china and a clearing crew. The
+          format moves the number more than the word &ldquo;wedding&rdquo; does.
+        </p>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          The directory lists 28 caterers who take weddings. Only five of them publish any price at all, and none of
+          those five figures is published as a wedding package price &mdash; each one belongs to the menu or package
+          named next to it. They are worth knowing as floors and minimums, not as reception quotes, so here they are
+          with their conditions intact.
+        </p>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left border-collapse table-fixed">
+            <thead>
+              <tr className="border-b border-gray-300">
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">Wedding caterer</th>
+                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">Published price</th>
+                <th scope="col" className="py-2 text-xs font-bold uppercase tracking-wide text-gray-500">What it is published for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {WEDDING_CATERER_PRICES.map((row) => (
+                <tr key={row.vendor} className="border-b border-gray-100 align-top">
+                  <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">{row.vendor}</th>
+                  <td className="py-3 pr-3 text-xs font-semibold text-amber-900">{row.published}</td>
+                  <td className="py-3 text-xs text-gray-700">{row.condition}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-gray-500 mt-3 leading-relaxed">
+          The other 23 wedding caterers in the directory publish no price. That is normal for full-service wedding
+          work, where the venue, the rentals and the staffing plan decide the quote, but it means no honest page can
+          give you one average wedding number for Los Angeles.
+        </p>
+
+        <h3 className="text-base sm:text-lg font-bold text-gray-900 mt-8 mb-2">
+          What that works out to for 50, 100 and 150 guests
+        </h3>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          The first two rows are the published buffet and plated brackets multiplied by the guest count. The rows under
+          them are the published per-guest floors above, multiplied the same way, so read those as &ldquo;at
+          least&rdquo; for the menus they belong to. Bone Kettle is not in this table: its $3,500 is a flat minimum
+          booking, the same at any of these guest counts. Every figure excludes service charge, gratuity, sales tax,
+          rentals, bar and delivery.
+        </p>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[620px] text-left border-collapse table-fixed">
+            <thead>
+              <tr className="border-b border-gray-300">
+                <th scope="col" className="w-[230px] py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">Basis</th>
+                {WEDDING_GUEST_COUNTS.map((count) => (
+                  <th key={count} scope="col" className="py-2 pr-2 text-xs font-bold uppercase tracking-wide text-gray-500 whitespace-nowrap">
+                    {count} guests
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {weddingBands.map((band) => (
+                <tr key={band.id} className="border-b border-gray-100">
+                  <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">
+                    {band.style}
+                    <span className="block text-[11px] font-normal text-gray-500">
+                      published bracket, {money(band.low)} to {money(band.high)}
+                      {band.openEnded ? '+' : ''} per guest
+                    </span>
+                  </th>
+                  {WEDDING_GUEST_COUNTS.map((count) => (
+                    <td key={count} className="py-3 pr-2 text-xs font-semibold text-gray-800 whitespace-nowrap">
+                      {money(band.low * count)} to {money(band.high * count)}
+                      {band.openEnded ? '+' : ''}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              {WEDDING_CATERER_PRICES.filter((row) => row.perGuestLow !== undefined).map((row) => (
+                <tr key={row.vendor} className="border-b border-gray-100">
+                  <th scope="row" className="py-3 pr-3 text-sm font-bold text-gray-900 text-left">
+                    {row.vendor}
+                    <span className="block text-[11px] font-normal text-gray-500">
+                      {row.published}
+                      {row.perGuestHigh !== undefined ? `, tiers to ${money(row.perGuestHigh)} per person` : ''}
+                    </span>
+                  </th>
+                  {WEDDING_GUEST_COUNTS.map((count) => (
+                    <td key={count} className="py-3 pr-2 text-xs font-semibold text-gray-800 whitespace-nowrap">
+                      {row.perGuestHigh !== undefined
+                        ? `${moneyExact((row.perGuestLow ?? 0) * count)} to ${moneyExact(row.perGuestHigh * count)}`
+                        : `from ${moneyExact((row.perGuestLow ?? 0) * count)}`}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[11px] text-gray-500 sm:hidden">
+          Swipe the table sideways to see every guest count.
+        </p>
+
+        <h3 className="text-base sm:text-lg font-bold text-gray-900 mt-8 mb-2">
+          What a wedding per-guest price usually leaves out
+        </h3>
+        <p className="text-sm text-gray-700 leading-relaxed mb-4 max-w-3xl">
+          A per-guest price covers the menu or package it is attached to, and whatever staffing and equipment that
+          package says it includes &mdash; nothing more by default. On a staffed reception, budget separately for the
+          lines below, and get each one in writing before you compare two quotes. The{' '}
+          <a href="#service-charge" className="font-bold text-amber-800 hover:underline">
+            service charge section below
+          </a>{' '}
+          works through the percentages on a $1,000 food subtotal.
+        </p>
+        <ul className="space-y-3">
+          <li className="flex gap-2.5 text-xs leading-relaxed text-gray-700">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-gray-900">Service charge. </span>
+              Commonly 18% to 22% of the food and beverage subtotal when staff are involved. It is not automatically
+              gratuity, and some caterers bundle the two into one line while others add gratuity separately.
+            </span>
+          </li>
+          <li className="flex gap-2.5 text-xs leading-relaxed text-gray-700">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-gray-900">Gratuity, if separate. </span>
+              15% to 20% on top of the service charge when the quote carries both lines, which is why two quotes can
+              look far apart and be the same price.
+            </span>
+          </li>
+          <li className="flex gap-2.5 text-xs leading-relaxed text-gray-700">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-gray-900">Sales tax. </span>
+              Charged at the rate for the venue or delivery address, which differs between cities in Los Angeles
+              County, so the same menu is taxed differently in different venues.
+            </span>
+          </li>
+          <li className="flex gap-2.5 text-xs leading-relaxed text-gray-700">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-gray-900">Staff, rentals, bar and delivery. </span>
+              Servers at $40 to $60 an hour each, plus china, glassware, linen and bar service, are separate lines
+              unless the package names them. A venue with no kitchen or a long load-in can add to all of them.
+            </span>
+          </li>
+        </ul>
+
+        <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
+          <a
+            href="/wedding-catering"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-sm font-bold transition"
+          >
+            <Users className="w-4 h-4 text-amber-400" aria-hidden="true" />
+            See all 51 wedding caterers
+          </a>
+          <a
+            href="#estimator"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-sm font-bold transition"
+          >
+            <Calculator className="w-4 h-4" aria-hidden="true" />
+            Estimate your reception total
+          </a>
+          <a
+            href={viewPath('calculator')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('calculator');
+            }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 text-sm font-bold transition"
+          >
+            Open the cost calculator
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
       </section>
 

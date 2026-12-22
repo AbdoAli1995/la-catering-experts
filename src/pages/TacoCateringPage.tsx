@@ -6,6 +6,7 @@ import { CompanyPhotoFigure } from '../components/CompanyPhoto';
 import { photoFor } from '../data/companyPhotos';
 import { COMPANY_PAGES } from '../data/companyPages';
 import { TACO_PAGE_FAQ } from '../data/tacoPageFaq';
+import { WEDDING_STATS } from '../data/weddingCaterers';
 import type { TacoProvider } from '../types';
 import { Search, Flame, Truck, Utensils, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import { SEO } from '../routes';
@@ -137,6 +138,22 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
           for corporate events, large-scale company parties, weddings and private celebrations.
           Explore verified providers and contact them directly for custom menus, availability, and quotes.
         </p>
+        <p className="text-sm text-gray-700 max-w-3xl leading-relaxed mb-6">
+          {TACO_PROVIDERS.length} taco catering providers are listed with the area each one names, its published guest
+          minimum and starting price where it publishes them. The list is not ranked or paid for; compare format,
+          minimum, service window and venue rules before comparing the per-person figure.
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 mb-6">
+          <a href="/guides/how-many-tacos-per-person" className="text-xs font-bold text-amber-800 hover:underline">
+            How many tacos per person &rarr;
+          </a>
+          <a href="/catering-costs" className="text-xs font-bold text-amber-800 hover:underline">
+            Taco catering cost per guest &rarr;
+          </a>
+          <a href="/wedding-catering" className="text-xs font-bold text-amber-800 hover:underline">
+            Wedding catering in Los Angeles &rarr;
+          </a>
+        </div>
 
         {/* Controls */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-gray-100">
@@ -412,6 +429,23 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="pt-4 border-t border-gray-100">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">Taco catering for weddings in Los Angeles</h2>
+          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            A taco cart can work as a reception format when the venue allows the setup and the service window fits the
+            timeline. Among the providers above, Acasa Food Truck lists weddings across the San Fernando Valley and
+            Pink Taquiza lists weddings and bridal showers around West Hollywood, Beverly Hills and Central LA; every
+            other provider still has to confirm your venue, date, minimum and cleanup terms directly.
+          </p>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            For a seated or staffed reception instead of a cart, compare the{' '}
+            <a href="/wedding-catering" className="font-bold text-amber-800 hover:underline">
+              {WEDDING_STATS.caterers} wedding caterers in Los Angeles
+            </a>{' '}
+            by stated service style and published price.
+          </p>
         </div>
 
         <div className="pt-4 border-t border-gray-100">
