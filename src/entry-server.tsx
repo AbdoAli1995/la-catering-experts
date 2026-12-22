@@ -17,6 +17,7 @@ export { formatPrice } from './components/VendorDetails';
 export { COMPANIES_FAQ } from './data/companiesDirectory';
 export { CORPORATE_FAQ } from './data/corporateCatering';
 export { COST_FAQ } from './data/cateringCosts';
+export { REPORT_PATH, REPORT_CHECKED, REPORT_FAQ, REPORT_STATS } from './data/cateringCostReport';
 export { COST_LOS_ANGELES_FAQ } from './data/cateringCostLosAngeles';
 export { CORPORATE_CATERERS } from './data/corporateCaterers';
 export { FILM_CATERERS } from './data/filmCaterers';

@@ -10,6 +10,7 @@ import { DIRECTORY_STATS } from './data/companiesDirectory';
 import { GUIDE_TACOS } from './data/guideTacosPerPerson';
 import { COMPANY_PAGES } from './data/companyPages';
 import { WEDDING_STATS } from './data/weddingCaterers';
+import { REPORT_PATH, REPORT_STATS } from './data/cateringCostReport';
 
 export const SITE = 'https://losangelescateringexperts.com';
 
@@ -60,6 +61,13 @@ export const SEO: Record<string, RouteSeo> = {
     title: 'Los Angeles Catering Costs: By Service Style and Headcount',
     description:
       'What catering costs in Los Angeles by service style, with totals for 20, 30, 50, 100 and 200 guests. Every bracket comes from a named source and is linked where it is used.',
+  },
+  'catering-cost-report': {
+    path: REPORT_PATH,
+    // Research intent, distinct from /catering-costs (planning brackets):
+    // how many listed caterers publish a price at all, with every figure.
+    title: `Only ${REPORT_STATS.publishers} of ${REPORT_STATS.companies} LA Caterers Publish a Price | Report`,
+    description: `Checked report: ${REPORT_STATS.publishers} of ${REPORT_STATS.companies} listed Los Angeles caterers publish a price figure, ${REPORT_STATS.perPersonFigures} of them per person, each with its conditions. Methodology and citation wording included.`,
   },
   'catering-cost-los-angeles': {
     path: '/catering-cost/los-angeles',
@@ -140,6 +148,8 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'catering-costs': 'catering-costs',
   'catering-costs.html': 'catering-costs',
   'catering-cost': 'catering-costs',
+  'catering-cost-report': 'catering-cost-report',
+  'catering-cost-report.html': 'catering-cost-report',
   'catering-cost/los-angeles': 'catering-cost-los-angeles',
   'catering-cost/los-angeles.html': 'catering-cost-los-angeles',
   'catering-cost-los-angeles': 'catering-cost-los-angeles',
@@ -205,6 +215,7 @@ export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO['wedding-catering'],
   SEO['corporate-catering'],
   SEO['catering-costs'],
+  SEO['catering-cost-report'],
   SEO['catering-cost-los-angeles'],
   SEO['taco-catering'],
   SEO['film-set-catering'],
