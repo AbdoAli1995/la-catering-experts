@@ -8,6 +8,7 @@ import { CompaniesPage } from './pages/CompaniesPage';
 import { CompanyPage } from './pages/CompanyPage';
 import { COMPANY_PAGE_BY_VIEW } from './data/companyPages';
 import { CorporateCateringPage } from './pages/CorporateCateringPage';
+import { WeddingCateringPage } from './pages/WeddingCateringPage';
 import { CateringCostsPage } from './pages/CateringCostsPage';
 import { CateringCostLosAngelesPage } from './pages/CateringCostLosAngelesPage';
 import { FilmSetCateringPage } from './pages/FilmSetCateringPage';
@@ -159,6 +160,10 @@ export function App({ initialPath }: AppProps = {}) {
         )}
 
         {companyPage && <CompanyPage company={companyPage.company} />}
+
+        {currentView === 'wedding-catering' && (
+          <WeddingCateringPage onNavigate={navigateTo} />
+        )}
 
         {currentView === 'corporate-catering' && (
           <CorporateCateringPage onNavigate={navigateTo} />
