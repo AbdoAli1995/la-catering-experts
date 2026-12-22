@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, TACO_PROVIDERS, TACO_PAGE_FAQ, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ, WEDDING_CATERERS, WEDDING_FAQ, COMPANY_PAGES, photoFor, formatPrice } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, REPORT_PATH, REPORT_CHECKED, REPORT_FAQ, REPORT_STATS, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, TACO_PROVIDERS, TACO_PAGE_FAQ, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ, WEDDING_CATERERS, WEDDING_FAQ, COMPANY_PAGES, photoFor, formatPrice } =
   await import(pathToFileURL(ssrEntry).href);
 const companyPagesByPath = new Map(COMPANY_PAGES.map((page) => [page.path, page]));
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
@@ -345,6 +345,55 @@ function jsonLdFor(route) {
               name: 'Catering costs in Los Angeles',
               item: url,
             },
+          ],
+        }
+      );
+    }
+    // Published-price report: Article + FAQPage + breadcrumb, same pattern
+    // as the editorial guide below. Author/publisher are the Organization
+    // node, never a person.
+    if (route.path === REPORT_PATH) {
+      graph.push(
+        {
+          '@type': 'Article',
+          '@id': `${url}#article`,
+          headline: `Only ${REPORT_STATS.publishers} of ${REPORT_STATS.companies} LA Caterers Publish a Price`,
+          description: route.description,
+          datePublished: REPORT_CHECKED,
+          dateModified: REPORT_CHECKED,
+          author: { '@id': `${SITE}/#organization` },
+          publisher: { '@id': `${SITE}/#organization` },
+          image: {
+            '@type': 'ImageObject',
+            url: `${SITE}/og-image.jpg`,
+            width: 1200,
+            height: 630,
+          },
+          isPartOf: { '@id': `${SITE}/#website` },
+          mainEntityOfPage: { '@id': `${url}#webpage` },
+          inLanguage: 'en-US',
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: REPORT_FAQ.map((entry) => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Catering costs in Los Angeles',
+              item: `${SITE}/catering-costs`,
+            },
+            { '@type': 'ListItem', position: 3, name: 'Published-price report', item: url },
           ],
         }
       );
