@@ -13,6 +13,8 @@ import {
   WEDDING_CATERER_PRICES,
   WEDDING_GUEST_COUNTS,
 } from '../data/cateringCosts';
+import { REPORT_STATS } from '../data/cateringCostReport';
+import { WEDDING_STATS } from '../data/weddingCaterers';
 
 interface CateringCostsPageProps {
   onNavigate: (view: string) => void;
@@ -295,8 +297,11 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
       <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">What Los Angeles caterers actually publish</h2>
         <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
-          Six caterers in this directory publish a price of their own. These are the only real quotes on the page, and they
-          are the reason the taco row above starts so far below the rest.
+          {REPORT_STATS.publishers} of the {REPORT_STATS.companies} caterers in this directory publish a price figure of
+          their own; the other {REPORT_STATS.nonPublishers} publish none and quote per event. The table below shows six
+          of those published figures as examples, and they are the reason the taco row above starts so far below the
+          rest. The full list, with every figure and its conditions, is in the published-price report linked under the
+          table.
         </p>
 
         <div className="overflow-x-auto">
@@ -329,14 +334,13 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
             See every caterer and what they publish
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('catering-cost-report')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          <a
+            href="/catering-cost-report"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline"
           >
             Read the published-price report: how many LA caterers publish a price at all
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => onNavigate('taco-catering')}
@@ -345,6 +349,13 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
             Compare taco catering prices
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
+          <a
+            href="/guides/how-many-tacos-per-person"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline"
+          >
+            How many tacos per person? Quantity guide by event type
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         </div>
       </section>
 
@@ -358,8 +369,9 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           format moves the number more than the word &ldquo;wedding&rdquo; does.
         </p>
         <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
-          The directory lists 28 caterers who take weddings. Only five of them publish any price at all, and none of
-          those five figures is published as a wedding package price &mdash; each one belongs to the menu or package
+          The directory lists {WEDDING_STATS.caterers} caterers who take weddings. Only {WEDDING_CATERER_PRICES.length}{' '}
+          of them publish any price at all, and none of those figures is published as a wedding package price &mdash;
+          each one belongs to the menu or package
           named next to it. They are worth knowing as floors and minimums, not as reception quotes, so here they are
           with their conditions intact.
         </p>
@@ -385,7 +397,8 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           </table>
         </div>
         <p className="text-[11px] text-gray-500 mt-3 leading-relaxed">
-          The other 23 wedding caterers in the directory publish no price. That is normal for full-service wedding
+          The other {WEDDING_STATS.caterers - WEDDING_CATERER_PRICES.length} wedding caterers in the directory publish
+          no price. That is normal for full-service wedding
           work, where the venue, the rentals and the staffing plan decide the quote, but it means no honest page can
           give you one average wedding number for Los Angeles.
         </p>
@@ -509,7 +522,7 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-sm font-bold transition"
           >
             <Users className="w-4 h-4 text-amber-400" aria-hidden="true" />
-            See all 51 wedding caterers
+            See all {WEDDING_STATS.caterers} wedding caterers
           </a>
           <a
             href="#estimator"

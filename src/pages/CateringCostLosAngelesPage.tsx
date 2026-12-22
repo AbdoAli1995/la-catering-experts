@@ -12,7 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { CostEstimator } from '../components/CostEstimator';
-import { COST_SOURCES, STYLE_BANDS } from '../data/cateringCosts';
+import { COST_SOURCES } from '../data/cateringCosts';
 import {
   COST_DRIVERS,
   COST_LOS_ANGELES_FAQ,
@@ -101,11 +101,24 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
           Catering cost &middot; Los Angeles County
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
-          How Much Does Catering Cost in Los Angeles?
+          Catering Cost in Los Angeles, by Event Type
         </h1>
         <p className="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed">
-          Run your own numbers first. The published per-guest brackets, a worked example for {WORKED_GUESTS} guests and
-          the six things that move the price are underneath.
+          This page answers the cost question by event type: weddings, corporate, taco bars, film sets and private
+          parties each land in a different per-guest bracket. Run your own numbers first; the per-guest prices by event
+          type, a worked example for {WORKED_GUESTS} guests and the six things that move the price are underneath. If
+          you would rather compare by service style and headcount instead, that is the{' '}
+          <a
+            href={viewPath('catering-costs')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-costs');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            catering costs by service style and guest count
+          </a>{' '}
+          page.
         </p>
       </div>
 
@@ -120,7 +133,7 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
         <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
           Two numbers per row, and they measure different things. The first is the single planning rate our estimator
           multiplies by your guest count. The second is the bracket Los Angeles caterers and catering guides publish for
-          the formats that event type usually uses, linked in the table below.
+          the formats that event type usually uses, with sources named in the worked example and source list below.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -152,55 +165,25 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
         </p>
       </section>
 
-      {/* Per guest, by service style */}
+      {/* Service style lives on the costs overview page, not duplicated here */}
       <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
-        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">What catering costs per guest, by service style</h2>
-        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
-          These are planning brackets published by the sources named against each row, not quotes. The same ingredients
-          cost five times as much when they arrive plated with captains and china as when they arrive on a taco cart,
-          which is why the style column, not the menu column, decides most of the bill.
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Service style is the other half of the price</h2>
+        <p className="text-sm text-gray-700 leading-relaxed max-w-3xl">
+          Event type sets the bracket, but service style decides where inside it you land: the same ingredients cost
+          several times as much plated with captains and china as they do on a taco cart. The full per-guest brackets by
+          service style, with totals for 20 to 200 guests, are kept in one place so the two pages do not repeat each
+          other:{' '}
+          <a
+            href={viewPath('catering-costs')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('catering-costs');
+            }}
+            className="font-bold text-amber-800 hover:underline"
+          >
+            catering costs by service style and headcount &rarr;
+          </a>
         </p>
-
-        <div className="overflow-hidden">
-          <table className="w-full text-left border-collapse table-fixed">
-            <thead>
-              <tr className="border-b border-gray-300">
-                <th scope="col" className="py-2 pr-3 text-xs font-bold uppercase tracking-wide text-gray-500">
-                  Service style and what the price covers
-                </th>
-                <th scope="col" className="w-[92px] sm:w-[150px] py-2 text-xs font-bold uppercase tracking-wide text-gray-500">
-                  Per guest
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {STYLE_BANDS.map((band) => (
-                <tr key={band.id} className="border-b border-gray-100 align-top">
-                  <th scope="row" className="py-3 pr-3 text-left font-normal">
-                    <span className="block text-sm font-bold text-gray-900">{band.style}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-gray-700">{band.includes}</span>
-                    {band.caveat && (
-                      <span className="mt-1.5 block text-[11px] leading-snug text-gray-500">{band.caveat}</span>
-                    )}
-                    <span className="mt-1.5 block text-[11px] leading-snug text-gray-600">
-                      <span className="font-semibold text-gray-700">Source: </span>
-                      {band.sourceIds.map((id, index) => (
-                        <React.Fragment key={id}>
-                          <SourceLink id={id} comma={index < band.sourceIds.length - 1} />
-                          {index < band.sourceIds.length - 1 ? ' ' : ''}
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  </th>
-                  <td className="py-3 text-sm font-bold text-amber-900 whitespace-nowrap">
-                    {money(band.low)} to {money(band.high)}
-                    {band.openEnded ? '+' : ''}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </section>
 
       {/* Worked example */}
@@ -209,7 +192,7 @@ export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProp
           What {WORKED_GUESTS} guests costs, line by line
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed mb-2 max-w-3xl">
-          A staffed buffet for {WORKED_GUESTS} guests, built from the published brackets above. Every line is arithmetic
+          A staffed buffet for {WORKED_GUESTS} guests, built from the published brackets for that format. Every line is arithmetic
           on a number a named source publishes, and the total is the sum of the lines, not a separate estimate.
         </p>
         <p className="text-xs text-gray-500 leading-relaxed mb-5 max-w-3xl">
