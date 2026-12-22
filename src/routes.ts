@@ -9,6 +9,7 @@ import { AREA_PAGES } from './data/areaPages';
 import { DIRECTORY_STATS } from './data/companiesDirectory';
 import { GUIDE_TACOS } from './data/guideTacosPerPerson';
 import { COMPANY_PAGES } from './data/companyPages';
+import { WEDDING_STATS } from './data/weddingCaterers';
 
 export const SITE = 'https://losangelescateringexperts.com';
 
@@ -42,6 +43,11 @@ export const SEO: Record<string, RouteSeo> = {
     // The count comes from the data so the description cannot go stale.
     title: 'Catering Companies in Los Angeles | Los Angeles Catering Experts',
     description: `The ${DIRECTORY_STATS.companies} catering companies in this Los Angeles directory, each with its area, dishes and published price, plus what catering costs in LA by service style.`,
+  },
+  'wedding-catering': {
+    path: '/wedding-catering',
+    title: `Wedding Catering in Los Angeles | ${WEDDING_STATS.caterers} Caterers & Costs`,
+    description: `${WEDDING_STATS.caterers} wedding caterers in Los Angeles with coverage, service styles, dishes and published prices. Independent directory, not ranked or paid for.`,
   },
   'corporate-catering': {
     path: '/corporate-catering',
@@ -122,6 +128,10 @@ export const ROUTE_ALIASES: Record<string, string> = {
   'taco-catering': 'taco-catering',
   'taco-catering-los-angeles.html': 'taco-catering',
   companies: 'companies',
+  'wedding-catering': 'wedding-catering',
+  'wedding-catering.html': 'wedding-catering',
+  'wedding-caterers-los-angeles': 'wedding-catering',
+  'wedding-catering-los-angeles': 'wedding-catering',
   'companies.html': 'companies',
   'corporate-catering': 'corporate-catering',
   'corporate-catering.html': 'corporate-catering',
@@ -192,6 +202,7 @@ export const resolvePathname = (rawPathname: string): { view: string; cleanPath:
 export const PRERENDER_ROUTES: RouteSeo[] = [
   SEO.calculator,
   SEO.companies,
+  SEO['wedding-catering'],
   SEO['corporate-catering'],
   SEO['catering-costs'],
   SEO['catering-cost-los-angeles'],

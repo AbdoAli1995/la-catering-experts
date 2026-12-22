@@ -50,6 +50,8 @@ export interface TacoProvider {
   category: ('mobile' | 'truck' | 'event' | 'dropoff')[];
   /** Service styles with explicit evidence in this record. Absent when none is stated. */
   serviceStyles?: ServiceStyle[];
+  /** True only when the provider's own site explicitly advertises wedding catering. */
+  alsoWeddings?: boolean;
   area: string;
   description: string;
   url: string;

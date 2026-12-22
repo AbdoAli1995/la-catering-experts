@@ -9,6 +9,7 @@ const VIEW_PATHS: Record<string, string> = {
   calculator: '/',
   'taco-catering': '/taco-catering',
   companies: '/companies',
+  'wedding-catering': '/wedding-catering',
   'corporate-catering': '/corporate-catering',
   'film-set-catering': '/film-set-catering',
   'catering-costs': '/catering-costs',
@@ -81,6 +82,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="text-gray-600 hover:text-amber-700 text-left"
                 >
                   Corporate Catering in Los Angeles
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getHref('wedding-catering')}
+                  onClick={(e) => handleLinkClick(e, 'wedding-catering')}
+                  className="text-gray-600 hover:text-amber-700 text-left"
+                >
+                  Wedding Catering in Los Angeles
                 </a>
               </li>
               <li>

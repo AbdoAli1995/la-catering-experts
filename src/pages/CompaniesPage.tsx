@@ -56,8 +56,9 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     setLocation(locationQuery);
   }, [locationQuery]);
 
-  // Deep links such as /companies?style=drop-off&category=corporate preselect
-  // the filters after hydration; the canonical page stays /companies.
+  // Deep links such as /companies?category=weddings preselect the filters
+  // after hydration and survive sharing or reopening; the canonical page
+  // stays /companies, so filtered states do not become duplicate pages.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const style = params.get('style');
@@ -65,8 +66,45 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     if (style && ['drop-off', 'full-service', 'buffet', 'boxed-lunch'].includes(style)) {
       setServiceStyle(style as ServiceStyle);
     }
-    if (category) setFilter(category);
+    if (
+      category &&
+      ['weddings', 'corporate', 'breakfast', 'tacos', 'vegan', 'film'].includes(category)
+    ) {
+      setFilter(category);
+    }
   }, []);
+
+  const syncFilterUrl = (category: string, style: 'all' | ServiceStyle) => {
+    const params = new URLSearchParams(window.location.search);
+    if (category === 'all') params.delete('category');
+    else params.set('category', category);
+    if (style === 'all') params.delete('style');
+    else params.set('style', style);
+    const query = params.toString();
+    window.history.replaceState(
+      {},
+      '',
+      `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+    );
+  };
+
+  const chooseFilter = (category: string) => {
+    setFilter(category);
+    syncFilterUrl(category, serviceStyle);
+  };
+
+  const chooseServiceStyle = (style: 'all' | ServiceStyle) => {
+    setServiceStyle(style);
+    syncFilterUrl(filter, style);
+  };
+
+  // A category handed in from the homepage becomes a shareable deep link too.
+  useEffect(() => {
+    if (activeFilter !== 'all') syncFilterUrl(activeFilter, serviceStyle);
+    // serviceStyle is read for the current URL only; syncing on its change is
+    // handled by chooseServiceStyle.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeFilter]);
 
   const filterTabs = [
     { id: 'all', label: 'All Caterers', count: DIRECTORY_STATS.companies },
@@ -103,10 +141,10 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     const loc = location.trim().toLowerCase();
 
     return ALL_COMPANIES.filter((company) => {
-      const matchesCategory =
-        filter === 'all' ||
-        company.categories.includes(filter) ||
-        company.tags.some((t) => t.toLowerCase().includes(filter.toLowerCase()));
+      // Categories are the only classification. Tags are descriptive labels:
+      // matching them here made Weddings show 30 while the button counted the
+      // 28 companies whose categories list weddings, and Vegan show 8 for 1.
+      const matchesCategory = filter === 'all' || company.categories.includes(filter);
 
       if (!matchesCategory) return false;
 
@@ -139,7 +177,32 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     setLocation('');
     setFilter('all');
     setServiceStyle('all');
+    syncFilterUrl('all', 'all');
   };
+
+  const activeTab = filterTabs.find((tab) => tab.id === filter);
+  const contextHeading =
+    filter === 'weddings'
+      ? 'Wedding Caterers in Los Angeles'
+      : filter === 'corporate'
+        ? 'Corporate Catering Companies in Los Angeles'
+        : filter === 'tacos'
+          ? 'Taco Catering Companies in Los Angeles'
+          : filter === 'film'
+            ? 'Film and TV Catering Companies in Los Angeles'
+            : filter === 'breakfast'
+              ? 'Breakfast and Brunch Catering Companies in Los Angeles'
+              : filter === 'vegan'
+                ? 'Vegan Catering Companies in Los Angeles'
+                : 'Catering Companies in Los Angeles';
+
+  // Contextual title for a shared filtered link; canonical remains /companies.
+  useEffect(() => {
+    document.title =
+      filter === 'all'
+        ? SEO.companies.title
+        : `${contextHeading} | Los Angeles Catering Experts`;
+  }, [filter, contextHeading]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -150,8 +213,22 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
           {DIRECTORY_STATS.companies} caterers &middot; Los Angeles County
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
-          Catering Companies in Los Angeles
+          {contextHeading}
         </h1>
+        {filter !== 'all' && activeTab && (
+          <p className="text-sm font-semibold text-amber-900 mb-3">
+            Showing the {activeTab.count} companies that list {activeTab.label.toLowerCase()} in their categories.
+            {filter === 'weddings' && (
+              <>
+                {' '}
+                <a href="/wedding-catering" className="underline hover:text-amber-700">
+                  Open the wedding catering guide
+                </a>
+                .
+              </>
+            )}
+          </p>
+        )}
         <p className="text-sm sm:text-base text-gray-700 max-w-3xl leading-relaxed mb-6">{DIRECTORY_INTRO}</p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -192,7 +269,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 key={tab.id}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setFilter(tab.id)}
+                onClick={() => chooseFilter(tab.id)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                   isActive
                     ? 'bg-amber-700 text-white shadow-xs'
@@ -220,7 +297,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 key={tab.id}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setServiceStyle(tab.id)}
+                onClick={() => chooseServiceStyle(tab.id)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                   isActive
                     ? 'bg-amber-700 text-white shadow-xs'
@@ -581,6 +658,50 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         </button>
       </section>
 
+      {/* Event-type guides: crawlable paths from the highest-impression page */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          Catering companies in Los Angeles by event type
+        </h2>
+        <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+          The directory counts a company under an event type only when that work is in its categories. Start with the
+          guide for the job, then use the filters above to narrow by service style, area or cuisine.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            {
+              href: '/wedding-catering',
+              title: 'Wedding catering in Los Angeles',
+              detail: `${DIRECTORY_STATS.weddings} wedding caterers, stated formats and published prices with conditions.`,
+            },
+            {
+              href: '/corporate-catering',
+              title: 'Corporate catering in Los Angeles',
+              detail: `${DIRECTORY_STATS.corporate} companies list corporate work, from boxed lunches to full service.`,
+            },
+            {
+              href: '/taco-catering',
+              title: 'Taco catering in Los Angeles',
+              detail: `${DIRECTORY_STATS.tacoProviders} taco carts, trucks and bars with minimums and starting prices.`,
+            },
+            {
+              href: '/film-set-catering',
+              title: 'Film set catering in Los Angeles',
+              detail: `${DIRECTORY_STATS.film} companies list film and TV production work.`,
+            },
+          ].map((guide) => (
+            <a
+              key={guide.href}
+              href={guide.href}
+              className="rounded-xl border border-gray-200 bg-gray-50/60 p-4 hover:border-amber-300 hover:bg-amber-50/60 transition"
+            >
+              <span className="block text-sm font-bold text-gray-900 mb-1">{guide.title}</span>
+              <span className="block text-xs text-gray-700 leading-relaxed">{guide.detail}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">
@@ -614,6 +735,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
             className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
             Use the Catering Cost Calculator &rarr;
+          </a>
+          <a
+            href={viewPath('wedding-catering')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('wedding-catering');
+            }}
+            className="inline-block text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Wedding Catering in Los Angeles: {DIRECTORY_STATS.weddings} caterers &rarr;
           </a>
           <a
             href={viewPath('corporate-catering')}

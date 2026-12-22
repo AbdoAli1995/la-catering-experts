@@ -25,7 +25,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'crateful-catering',
     name: 'Crateful Catering Los Angeles',
-    categories: ['corporate'],
+    categories: ['corporate', 'weddings'],
     area: 'West Hollywood & Beverly Hills',
     tags: ['Corporate', 'Brand Activations', 'Fine Dining'],
     dishes: [
@@ -46,7 +46,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'love-catering',
     name: 'Love Catering',
-    categories: ['corporate', 'film', 'breakfast'],
+    categories: ['corporate', 'film', 'breakfast', 'weddings'],
     serviceStyles: ['buffet'],
     area: 'Burbank & San Fernando Valley',
     tags: ['Corporate', 'Film & TV Sets', 'Studio Production'],
@@ -120,7 +120,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'fundamental-events',
     name: 'Fundamental Events',
-    categories: ['corporate', 'film', 'breakfast'],
+    categories: ['corporate', 'film', 'breakfast', 'weddings'],
     area: 'Inglewood, LAX & Westside',
     tags: ['Corporate Events', 'Weddings', 'Cocktail Service'],
     dishes: [
@@ -137,7 +137,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'summit-event',
     name: 'Summit Event Catering',
-    categories: ['corporate'],
+    categories: ['corporate', 'weddings'],
     serviceStyles: ['buffet'],
     area: 'Santa Fe Springs & Southeast LA',
     tags: ['Corporate', 'Weddings', 'Venue Partnerships'],
@@ -172,7 +172,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'taco-catering-company',
     name: 'The Taco Catering Company',
-    categories: ['corporate', 'tacos'],
+    categories: ['corporate', 'tacos', 'weddings'],
     area: 'LA County',
     tags: ['Tacos', 'Corporate', 'Mobile Carts'],
     url: 'https://tacocateringcompany.com/',
@@ -184,7 +184,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'top-flight-tacos',
     name: 'Top Flight Tacos Catering',
-    categories: ['tacos'],
+    categories: ['tacos', 'weddings'],
     area: 'Mid-Wilshire & Westside (90019)',
     tags: ['Tacos', 'Live Grill', 'Private Events'],
     dishes: [
@@ -216,7 +216,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'ranchos-onsite',
     name: 'Ranchos Onsite Tacos',
-    categories: ['corporate', 'tacos'],
+    categories: ['corporate', 'tacos', 'weddings'],
     area: 'Downtown LA & Pico-Union (90015)',
     tags: ['Live Taco Stations', 'Corporate', 'Events'],
     url: 'https://www.ranchosonsitetacos.com/',
@@ -228,7 +228,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'the-taco-cart',
     name: 'The Taco Cart Catering',
-    categories: ['corporate', 'tacos'],
+    categories: ['corporate', 'tacos', 'weddings'],
     serviceStyles: ['full-service'],
     area: 'Los Angeles, Westside & San Fernando Valley',
     tags: ['Taco Carts', 'Taco Service', 'Corporate'],
@@ -304,7 +304,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'luxe-bites',
     name: 'Luxe Bites',
-    categories: ['corporate', 'breakfast'],
+    categories: ['corporate', 'breakfast', 'weddings'],
     area: 'Hollywood, Beverly Hills & Westside',
     tags: ['Grazing Tables', 'Brand Events'],
     dishes: [
@@ -325,7 +325,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'marbled-la',
     name: 'Marbled LA',
-    categories: ['corporate', 'film'],
+    categories: ['corporate', 'film', 'weddings'],
     serviceStyles: ['drop-off', 'buffet'],
     area: 'Glendale, Burbank & North Hollywood',
     tags: ['Corporate', 'Production Sets', 'Drop-Off'],
@@ -438,7 +438,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'chefin-los-angeles',
     name: 'CHEFIN',
-    categories: ['corporate'],
+    categories: ['corporate', 'weddings'],
     serviceStyles: ['buffet'],
     area: 'Los Angeles & Surrounding Areas',
     tags: ['Corporate', 'Private Chef'],
@@ -599,7 +599,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'world-famous-taco-man',
     name: 'World Famous Taco Man',
-    categories: ['tacos', 'corporate'],
+    categories: ['tacos', 'corporate', 'weddings'],
     serviceStyles: ['buffet'],
     area: 'Los Angeles & Greater LA',
     tags: ['Tacos', 'Corporate', 'Live Grill'],
@@ -615,7 +615,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'mamas-tacos-la',
     name: "Mama's Tacos",
-    categories: ['tacos'],
+    categories: ['tacos', 'weddings'],
     area: 'Harbor City (1234 Lomita Blvd) & Los Angeles',
     tags: ['Tacos', 'Taco Cart', 'Private Events'],
     dishes: [
@@ -636,7 +636,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'eating-tacos-catering',
     name: 'Eating Tacos Catering',
-    categories: ['tacos', 'corporate'],
+    categories: ['tacos', 'corporate', 'weddings'],
     area: 'Los Angeles & Greater LA',
     tags: ['Tacos', 'Corporate', 'Taco Bars'],
     dishes: [
@@ -691,7 +691,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: '310-catering',
     name: '310 Catering',
-    categories: ['corporate', 'film'],
+    categories: ['corporate', 'film', 'weddings'],
     area: 'South Bay, Palos Verdes, Westside & South LA',
     tags: ['Vegan', 'Special Diets', 'Corporate'],
     dishes: [
@@ -761,7 +761,7 @@ export const CATERING_COMPANIES: CateringCompany[] = [
   {
     id: 'okamoto-kitchen',
     name: 'Okamoto Kitchen',
-    categories: ['corporate'],
+    categories: ['corporate', 'weddings'],
     serviceStyles: ['drop-off'],
     area: 'Pasadena & San Gabriel Valley',
     tags: ['Corporate', 'Office Lunches', 'Japanese', 'Drop-Off'],
@@ -1167,6 +1167,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'taco-genius',
     name: 'Taco Genius',
     category: ['mobile', 'event'],
+    alsoWeddings: true,
     serviceStyles: ['full-service'],
     area: 'Greater Los Angeles & South Bay',
     description:
@@ -1189,6 +1190,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'leos-tacos-truck',
     name: "Leo's Tacos Truck",
     category: ['truck', 'event'],
+    alsoWeddings: true,
     area: 'Mid-City, Hollywood & Greater LA',
     description:
       'Iconic Los Angeles taco truck and private event catering famous for spit-roasted al pastor carved to order; published guest minimums apply for private bookings.',
@@ -1221,6 +1223,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'acasa-food-truck',
     name: 'Acasa Food Truck',
     category: ['truck', 'event'],
+    alsoWeddings: true,
     serviceStyles: ['full-service'],
     area: 'Encino, Sherman Oaks & San Fernando Valley',
     description:
@@ -1292,6 +1295,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'pink-taquiza',
     name: 'Pink Taquiza',
     category: ['mobile', 'event'],
+    alsoWeddings: true,
     area: 'West Hollywood, Beverly Hills & Central LA',
     description:
       'Signature pink mobile taco cart catering designed for weddings, bridal showers, and brand activations with handcrafted salsas and fresh-grilled fillings.',
@@ -1313,6 +1317,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'adens-taco-catering',
     name: "Aden's Taco Catering",
     category: ['mobile', 'event', 'dropoff'],
+    alsoWeddings: true,
     serviceStyles: ['drop-off'],
     area: 'Los Angeles County & South Bay',
     description:
@@ -1336,6 +1341,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'soho-taco',
     name: 'SOHO TACO',
     category: ['mobile', 'event'],
+    alsoWeddings: true,
     area: 'Greater LA, South Bay & Coastal Venues',
     description:
       'Gourmet mobile taco bar catering featuring hand-pressed tortillas, prime grilled meats, seafood options, and vibrant scratch-made salsas for upscale events.',
@@ -1353,6 +1359,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
     id: 'tacos-zapata',
     name: 'Tacos Zapata',
     category: ['mobile', 'event'],
+    alsoWeddings: true,
     area: 'Pasadena, Highland Park & East LA',
     description:
       'Mobile live-grill taco cart catering serving Pasadena and Northeast LA with traditional marinated meats, fresh toppings, and full setup and cleanup.',
@@ -1386,7 +1393,7 @@ export const TACO_PROVIDERS: TacoProvider[] = [
 const toCompany = (provider: TacoProvider): CateringCompany => ({
   id: provider.id,
   name: provider.name,
-  categories: ['tacos'],
+  categories: provider.alsoWeddings ? ['tacos', 'weddings'] : ['tacos'],
   area: provider.area,
   tags: provider.tags ?? [],
   url: provider.url,

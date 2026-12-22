@@ -3,6 +3,8 @@ import { DualSearchBar } from '../components/DualSearchBar';
 import { CostEstimator } from '../components/CostEstimator';
 import { TacoCalculator } from '../components/TacoCalculator';
 import { ALL_COMPANIES } from '../data/caterers';
+import { DIRECTORY_STATS } from '../data/companiesDirectory';
+import { WEDDING_STATS } from '../data/weddingCaterers';
 import { tagLabel } from '../data/tagLabels';
 import { HelpCircle, DollarSign, ChevronRight, ShieldCheck, MapPin, ExternalLink } from 'lucide-react';
 import { SEO } from '../routes';
@@ -82,7 +84,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   const handleFilterClick = (filter: string) => {
-    if (filter === 'tacos' || filter === 'truck') {
+    if (filter === 'weddings') {
+      onNavigate('wedding-catering');
+    } else if (filter === 'tacos' || filter === 'truck') {
       onNavigate('taco-catering');
     } else {
       onCategoryFilterTransfer(filter);
@@ -149,6 +153,34 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <CostEstimator onNavigate={onNavigate} />
+      </section>
+
+      {/* Event-type paths for the broad "catering Los Angeles" intent */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Catering in Los Angeles by event type</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+            Estimate first if budget is the question. If the event type is already fixed, start with the companies that
+            list that work in their categories, their stated service styles and any price they publish.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              ['/wedding-catering', 'Wedding catering in Los Angeles', `${WEDDING_STATS.caterers} wedding caterers, formats, published prices and quote questions.`],
+              ['/corporate-catering', 'Corporate catering in Los Angeles', 'Office lunches, drop-off, full service and published per-person prices.'],
+              ['/taco-catering', 'Taco catering in Los Angeles', 'Taco carts, trucks and bars with guest minimums and starting prices.'],
+              ['/companies', 'Catering companies in Los Angeles', `All ${DIRECTORY_STATS.companies} directory companies by category, service style and area.`],
+            ].map(([href, title, detail]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded-xl border border-gray-200 bg-gray-50/60 p-4 hover:border-amber-300 hover:bg-amber-50/60 transition"
+              >
+                <span className="block text-sm font-bold text-gray-900 mb-1">{title}</span>
+                <span className="block text-xs text-gray-700 leading-relaxed">{detail}</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Taco Calculator Section */}
@@ -384,6 +416,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="inline-block px-6 py-2.5 rounded-lg bg-gray-900 text-white font-bold text-xs hover:bg-gray-800 transition cursor-pointer"
               >
                 Browse Full Los Angeles Catering Directory &rarr;
+              </a>
+              <a
+                href={viewPath('wedding-catering')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('wedding-catering');
+                }}
+                className="inline-block px-5 py-2.5 rounded-lg bg-amber-50 text-amber-950 border border-amber-300 font-bold text-xs hover:bg-amber-100 transition cursor-pointer"
+              >
+                Wedding Catering in Los Angeles &rarr;
               </a>
               <a
                 href={viewPath('corporate-catering')}

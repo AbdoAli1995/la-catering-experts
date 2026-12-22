@@ -23,6 +23,7 @@ export { FILM_CATERERS } from './data/filmCaterers';
 export { FILM_FAQ } from './data/filmSetCatering';
 export { GUIDE_TACOS, GUIDE_TACOS_FAQ } from './data/guideTacosPerPerson';
 export { TACO_PAGE_FAQ } from './data/tacoPageFaq';
+export { WEDDING_CATERERS, WEDDING_FAQ } from './data/weddingCaterers';
 
 export function render(pathname: string): string {
   return renderToString(

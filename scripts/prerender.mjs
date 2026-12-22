@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, TACO_PROVIDERS, TACO_PAGE_FAQ, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ, COMPANY_PAGES, photoFor, formatPrice } =
+const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, TACO_PROVIDERS, TACO_PAGE_FAQ, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ, WEDDING_CATERERS, WEDDING_FAQ, COMPANY_PAGES, photoFor, formatPrice } =
   await import(pathToFileURL(ssrEntry).href);
 const companyPagesByPath = new Map(COMPANY_PAGES.map((page) => [page.path, page]));
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
@@ -52,6 +52,14 @@ const DIRECTORY_PAGES = {
     listDescription:
       'Taco carts, taco trucks and taco bars compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
     breadcrumb: [{ name: 'Taco catering in Los Angeles', path: '/taco-catering' }],
+  },
+  '/wedding-catering': {
+    caterers: WEDDING_CATERERS,
+    faq: WEDDING_FAQ,
+    listName: 'Wedding caterers listed in the Los Angeles directory',
+    listDescription:
+      'Wedding catering companies compiled from public information. Not ranked, rated or paid for, and not booked through this site.',
+    breadcrumb: [{ name: 'Wedding catering in Los Angeles', path: '/wedding-catering' }],
   },
   '/corporate-catering': {
     caterers: CORPORATE_CATERERS,
