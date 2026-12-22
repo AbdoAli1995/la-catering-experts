@@ -331,6 +331,14 @@ export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate
           </button>
           <button
             type="button"
+            onClick={() => onNavigate('catering-cost-report')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
+          >
+            Read the published-price report: how many LA caterers publish a price at all
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('taco-catering')}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:underline cursor-pointer"
           >
