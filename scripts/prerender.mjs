@@ -569,7 +569,9 @@ for (const route of PRERENDER_ROUTES) {
 // Preserve all hand-maintained sitemap metadata and generate company URLs from
 // the same records that drive the directory and the prerenderer.
 const sitemap = await readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8');
-const companyUrls = COMPANY_PAGES.map(({ path }) => `  <url><loc>${escapeHtml(urlFor(path))}</loc></url>`).join('\n');
+// Company profiles carry the directory data checked on REPORT_CHECKED, so
+// that is their honest lastmod; update it only when listings are re-checked.
+const companyUrls = COMPANY_PAGES.map(({ path }) => `  <url><loc>${escapeHtml(urlFor(path))}</loc><lastmod>${REPORT_CHECKED}</lastmod></url>`).join('\n');
 await writeFile(
   path.join(distDir, 'sitemap.xml'),
   replaceOnce(sitemap, /<\/urlset>/, `${companyUrls}\n</urlset>`, 'sitemap closing tag'),
