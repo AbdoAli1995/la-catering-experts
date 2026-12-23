@@ -1,4 +1,5 @@
 import React from 'react';
+import { DishPhotoStrip } from '../components/DishPhotoStrip';
 import { Calculator, ArrowRight, ExternalLink, Info, MapPin, Users } from 'lucide-react';
 import { CostEstimator } from '../components/CostEstimator';
 import { SEO } from '../routes';
@@ -57,6 +58,7 @@ const SourceLink: React.FC<{ id: string }> = ({ id }) => {
 export const CateringCostsPage: React.FC<CateringCostsPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <DishPhotoStrip heading="Dishes from listed Los Angeles caterers" companyIds={['bite-catering', 'contemporary-catering', 'leos-tacos-truck']} />
       {/* Hero */}
       <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-xs">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 mb-3">
