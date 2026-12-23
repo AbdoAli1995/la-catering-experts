@@ -50,7 +50,7 @@ export function CompanyPage({ company }: { company: CateringCompany }) {
           )}
           <div className="mt-6 flex flex-wrap gap-3">
             {company.url && (
-              <a href={companyLink(company.url)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800 ${focus}`}>
+              <a href={companyLink(company.url)} data-company={company.name} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800 ${focus}`}>
                 Visit Official Website <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

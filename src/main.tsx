@@ -1,7 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { initReferralTracking } from './lib/referralTracking';
 import './index.css';
+
+initReferralTracking();
 
 const rootElement = document.getElementById('root');
 

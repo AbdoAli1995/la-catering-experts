@@ -443,7 +443,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
                 <h3 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                   {company.url ? (
                     <a
-                      href={companyLink(company.url)}
+                      href={companyLink(company.url)} data-company={company.name}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"
