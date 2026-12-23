@@ -35,14 +35,14 @@ export const SEO: Record<string, RouteSeo> = {
     // convention and conference taco catering, plus the plain local term.
     title: 'Taco Catering in Los Angeles | Carts, Trucks & Taco Bars',
     description:
-      'Taco catering for LA conventions, conferences, weddings and office events. Compare taco carts, trucks and taco bars across Los Angeles, Pasadena and the South Bay.',
+      'Taco catering for LA conventions, conferences, weddings and office events. Compare carts, trucks and taco bars in Los Angeles, Pasadena and the South Bay.',
   },
   companies: {
     path: '/companies',
     // Written for the query this page actually earns impressions on: people
     // searching for catering companies in Los Angeles, not for a "directory".
     // The count comes from the data so the description cannot go stale.
-    title: 'Catering Companies in Los Angeles | Los Angeles Catering Experts',
+    title: 'Catering Companies in Los Angeles | Directory',
     description: `The ${DIRECTORY_STATS.companies} catering companies in this Los Angeles directory, each with its area, dishes and published price, plus what catering costs in LA by service style.`,
   },
   'wedding-catering': {
@@ -52,7 +52,7 @@ export const SEO: Record<string, RouteSeo> = {
   },
   'corporate-catering': {
     path: '/corporate-catering',
-    title: 'Corporate Catering in Los Angeles | Los Angeles Catering Experts',
+    title: 'Corporate Catering in Los Angeles | Costs & Options',
     description:
       'What corporate catering in Los Angeles costs, how drop-off differs from full service with staff, and the questions to ask before you book a caterer.',
   },
@@ -60,20 +60,20 @@ export const SEO: Record<string, RouteSeo> = {
     path: '/catering-costs',
     title: 'Los Angeles Catering Costs: By Service Style and Headcount',
     description:
-      'What catering costs in Los Angeles by service style, with totals for 20, 30, 50, 100 and 200 guests. Every bracket comes from a named source and is linked where it is used.',
+      'What catering costs in Los Angeles by service style, with totals for 20 to 200 guests. Every bracket comes from a named source, linked where it is used.',
   },
   'catering-cost-report': {
     path: REPORT_PATH,
     // Research intent, distinct from /catering-costs (planning brackets):
     // how many listed caterers publish a price at all, with every figure.
     title: `Only ${REPORT_STATS.publishers} of ${REPORT_STATS.companies} LA Caterers Publish a Price | Report`,
-    description: `Checked report: ${REPORT_STATS.publishers} of ${REPORT_STATS.companies} listed Los Angeles caterers publish a price figure, ${REPORT_STATS.perPersonFigures} of them per person, each with its conditions. Methodology and citation wording included.`,
+    description: `Checked report: ${REPORT_STATS.publishers} of ${REPORT_STATS.companies} listed LA caterers publish a price, ${REPORT_STATS.perPersonFigures} per person, each with conditions. Methodology and citation wording included.`,
   },
   'catering-cost-los-angeles': {
     path: '/catering-cost/los-angeles',
-    title: 'Catering Cost in Los Angeles | Per-Guest Prices by Event Type',
+    title: 'Catering Cost in Los Angeles | Prices by Event Type',
     description:
-      'Catering in Los Angeles runs $13 to $200 per guest, and the service style decides most of it. Per-guest prices by event type, a worked example for 100 guests, and the six things that move the price.',
+      'Catering in Los Angeles runs $13 to $200 per guest. Per-guest prices by event type, a 100-guest example, and the six things that move the price.',
   },
   'guide-tacos-per-person': {
     path: GUIDE_TACOS.path,
@@ -82,9 +82,9 @@ export const SEO: Record<string, RouteSeo> = {
   },
   'film-set-catering': {
     path: '/film-set-catering',
-    title: 'Film Set Catering in Los Angeles | Los Angeles Catering Experts',
+    title: 'Film Set Catering in Los Angeles | Crew Costs',
     description:
-      'What film and TV set catering costs in Los Angeles: per-meal ranges from a 2026 crew guide, all-in estimates by crew size, and the LA caterers who list production work.',
+      'What film and TV set catering costs in Los Angeles: per-meal ranges, all-in estimates by crew size, and LA caterers who list production work.',
   },
   about: {
     path: '/about',
@@ -100,7 +100,7 @@ export const SEO: Record<string, RouteSeo> = {
   },
   'list-your-business': {
     path: '/list-your-business',
-    title: 'List Your Catering Business in Los Angeles | Los Angeles Catering Experts',
+    title: 'List Your Catering Business in Los Angeles',
     description:
       'Get in front of people searching for caterers, taco carts, food trucks, and event chefs across Greater Los Angeles.',
   },
@@ -112,12 +112,12 @@ export const SEO: Record<string, RouteSeo> = {
   terms: {
     path: '/terms',
     title: 'Terms of Service | Los Angeles Catering Experts',
-    description: 'Terms and conditions for using Los Angeles Catering Experts.',
+    description: 'Terms and conditions for using the Los Angeles Catering Experts directory, its cost calculator and its company listings.',
   },
   'do-not-sell': {
     path: '/do-not-sell',
-    title: 'Do Not Sell or Share My Personal Information | Los Angeles Catering Experts',
-    description: 'Opt-out of personal information sharing under CCPA/CPRA guidelines.',
+    title: 'Do Not Sell or Share My Personal Information',
+    description: 'How to opt out of the sale or sharing of personal information on Los Angeles Catering Experts under CCPA and CPRA.',
   },
   ...Object.fromEntries(COMPANY_PAGES.map(({ view, path, title, description }) => [view, { path, title, description }])),
   // One entry per area page, built from the page definitions in

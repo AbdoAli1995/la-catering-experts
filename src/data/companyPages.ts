@@ -22,8 +22,13 @@ export const COMPANY_PAGES = ALL_COMPANIES.map((company) => {
     slug,
     path: `/companies/${slug}`,
     view: `company:${slug}`,
-    title: `${company.name} | Los Angeles Catering Directory`,
-    description: `${company.name}: ${company.categories.map((key) => CATEGORY_LABELS[key] ?? key).join(', ')}. Serves ${company.area}.`,
+    title: company.name.length > 26 ? `${company.name} | LA Catering Directory` : `${company.name} | Los Angeles Catering Directory`,
+    description: (() => {
+      const cats = company.categories.map((key) => CATEGORY_LABELS[key] ?? key).join(', ');
+      const area = company.area.replace(/\s*\([^)]*\)/g, '');
+      const base = cats ? `${company.name}: ${cats}. Serves ${area}.` : `${company.name} in the Los Angeles catering directory. Serves ${area}.`;
+      return base.length < 100 ? `${base} Listed in the Los Angeles catering directory.` : base;
+    })(),
   };
 });
 
