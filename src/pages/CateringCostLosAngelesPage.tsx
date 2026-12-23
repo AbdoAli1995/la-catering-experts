@@ -1,4 +1,5 @@
 import React from 'react';
+import { DishPhotoStrip } from '../components/DishPhotoStrip';
 import {
   ArrowRight,
   Calculator,
@@ -60,6 +61,7 @@ const USED_SOURCE_IDS = ['zerocater', 'kanteen', 'tacomell', 'tacoman', 'bestfoo
 export const CateringCostLosAngelesPage: React.FC<CateringCostLosAngelesPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <DishPhotoStrip heading="Dishes from listed Los Angeles caterers" companyIds={['ko-tacos', 'may-catering-la', 'love-catering']} />
       {/* Hero: the calculator comes next, before any of the explanation */}
       <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-xs">
         <nav aria-label="Breadcrumb" className="mb-4">

@@ -224,9 +224,22 @@ function jsonLdFor(route) {
         itemListElement: directoryPage.caterers.map((company, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          item: company.url
-            ? { '@type': 'Organization', name: company.name, url: company.url }
-            : { '@type': 'Organization', name: company.name },
+          item: {
+          '@type': 'Organization',
+          name: company.name,
+          ...(company.url ? { url: company.url } : {}),
+          ...(photoFor(company.id)
+            ? {
+                image: {
+                  '@type': 'ImageObject',
+                  contentUrl: SITE + photoFor(company.id).src,
+                  caption: photoFor(company.id).alt,
+                  width: photoFor(company.id).width,
+                  height: photoFor(company.id).height,
+                },
+              }
+            : {}),
+        },
         })),
       };
     }
@@ -571,7 +584,13 @@ for (const route of PRERENDER_ROUTES) {
 const sitemap = await readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8');
 // Company profiles carry the directory data checked on REPORT_CHECKED, so
 // that is their honest lastmod; update it only when listings are re-checked.
-const companyUrls = COMPANY_PAGES.map(({ path }) => `  <url><loc>${escapeHtml(urlFor(path))}</loc><lastmod>${REPORT_CHECKED}</lastmod></url>`).join('\n');
+const companyUrls = COMPANY_PAGES.map((page) => {
+  const photo = photoFor(page.company.id);
+  const image = photo
+    ? '<image:image><image:loc>' + escapeHtml(SITE + photo.src) + '</image:loc><image:caption>' + escapeHtml(photo.alt) + '</image:caption></image:image>'
+    : '';
+  return '  <url><loc>' + escapeHtml(urlFor(page.path)) + '</loc><lastmod>' + REPORT_CHECKED + '</lastmod>' + image + '</url>';
+}).join(String.fromCharCode(10));
 await writeFile(
   path.join(distDir, 'sitemap.xml'),
   replaceOnce(sitemap, /<\/urlset>/, `${companyUrls}\n</urlset>`, 'sitemap closing tag'),

@@ -1,4 +1,5 @@
 import React from 'react';
+import { DishPhotoStrip } from '../components/DishPhotoStrip';
 import { ArrowRight, Calculator, ExternalLink, FileText, Info, Users } from 'lucide-react';
 import { SEO } from '../routes';
 import {
@@ -83,6 +84,7 @@ export const CateringCostReportPage: React.FC<CateringCostReportPageProps> = ({ 
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <DishPhotoStrip heading="Dishes from caterers in this report" companyIds={['310-catering', 'acasa-food-truck', 'chaumont-vegan']} />
       <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-xs">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 mb-3">
           <FileText className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
