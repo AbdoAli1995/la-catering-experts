@@ -17,6 +17,8 @@
 # Old URLs still earning impressions in Search Console: send each to its
 # intent owner (calculator = homepage, directory = /companies).
 /catering-cost-calculator  /  301
+/calculator  /  301
+/catering-calculator  /  301
 /private-events  /companies  301
 /best-catering-los-angeles  /companies  301
 /index  /  301
