@@ -182,9 +182,9 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     path: '/catering/downtown-los-angeles',
     name: 'Downtown Los Angeles',
     shortName: 'Downtown LA',
-    title: 'Catering in Downtown Los Angeles (DTLA) | Los Angeles Catering Experts',
+    title: 'Catering in Downtown Los Angeles (DTLA)',
     description:
-      'Which caterers in the Los Angeles directory name Downtown LA in their coverage: office lunch and taco cart operators, plus full-service companies for DTLA events.',
+      'Caterers in the Los Angeles directory naming Downtown LA: office lunch and taco cart operators, plus full-service companies for DTLA events.',
     intro:
       'Downtown is the part of Los Angeles where a catering job is decided by a loading dock and a thirty-minute lunch window more often than by the menu. The directory lists both kinds of caterer here: companies built around office and production drop-off, and taco operations that grill on site.',
     areaTokens: ['downtown la', 'dtla'],
@@ -236,7 +236,7 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     shortName: 'Santa Monica',
     title: 'Catering in Santa Monica | Los Angeles Catering Experts',
     description:
-      'The 6 caterers in the Los Angeles directory that name Santa Monica: three full-service wedding and corporate caterers, office drop-off and boxed lunches, and a plant-based patisserie. No taco cart and no published per-person price.',
+      'The 6 directory caterers naming Santa Monica: full-service wedding and corporate caterers, office drop-off, boxed lunches and a plant-based patisserie.',
     intro:
       'Six directory companies name Santa Monica in their own coverage, and they split cleanly by job. Three are full-service caterers built for weddings and corporate hospitality, two are weekday formats — drop-off bowls, buffets and boxed lunches — and one is a plant-based patisserie. Every one of the six carries corporate work in its categories; four also carry weddings.',
     areaTokens: ['santa monica'],
@@ -324,7 +324,7 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     shortName: 'Burbank',
     title: 'Catering in Burbank | Los Angeles Catering Experts',
     description:
-      'The 6 listings in the Los Angeles directory that name Burbank: four companies carrying film and TV production work, a weddings-only full-service caterer, and an on-site taco cart publishing from $23 per person.',
+      'The 6 directory listings naming Burbank: film and TV production caterers, a weddings-only full-service caterer, and a taco cart from $23 per person.',
     intro:
       'Burbank is the most production-heavy page in this directory. Of the five companies that name Burbank, four carry film and TV production in their categories and four carry corporate work; the fifth is a weddings-only full-service caterer. The sixth listing is an on-site taco cart, and it is the only one here that publishes a per-person price.',
     areaTokens: ['burbank'],
@@ -413,7 +413,7 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     shortName: 'Pasadena',
     title: 'Catering in Pasadena | Los Angeles Catering Experts',
     description:
-      'Which caterers in the Los Angeles directory name Pasadena in their coverage: full-service wedding and corporate caterers, office lunch and drop-off options, a film caterer, and a live-grill taco cart.',
+      'Caterers in the Los Angeles directory naming Pasadena: wedding and corporate caterers, office lunch and drop-off, a film caterer and a taco cart.',
     intro:
       'Pasadena catering runs on two calendars. One is the garden and estate calendar: weddings and private parties in Old Pasadena courtyards and the residential streets below the Rose Bowl, where the caterer often brings the whole kitchen. The other is the institutional calendar of universities, museums and offices along Colorado Boulevard, where lunch has a fixed hour and the loading entrance matters more than the menu.',
     areaTokens: ['pasadena'],
@@ -469,7 +469,7 @@ const AREA_PAGE_DEFINITIONS: AreaPageDefinition[] = [
     shortName: 'Culver City',
     title: 'Catering in Culver City | Los Angeles Catering Experts',
     description:
-      'Which caterers in the Los Angeles directory name Culver City in their coverage: wedding and corporate caterers, office lunch and boxed-lunch delivery, and full-service options serving the studios and Westside.',
+      'Caterers in the Los Angeles directory naming Culver City: wedding and corporate caterers, office lunch, boxed lunches and full-service Westside options.',
     intro:
       'Culver City packs two catering markets into a few square miles. Around the studios and the Hayden Tract offices, the job is a weekday one: crew meals, office lunches and production schedules that do not move. Around downtown Culver City and the residential streets toward Palms and Mar Vista, it is weddings and private parties that want a plated menu and a bar.',
     areaTokens: ['culver city'],
