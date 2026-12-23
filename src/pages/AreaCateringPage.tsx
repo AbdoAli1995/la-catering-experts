@@ -6,6 +6,8 @@ import { tagLabel } from '../data/tagLabels';
 import { SEO } from '../routes';
 import { companyLink } from '../lib/companyLink';
 import { companyPath } from '../data/companyPages';
+import { CompanyPhotoFigure } from '../components/CompanyPhoto';
+import { photoFor } from '../data/companyPhotos';
 
 interface AreaCateringPageProps {
   area: AreaPage;
@@ -135,6 +137,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
               key={company.id}
               className="rounded-xl border border-gray-200 p-5 flex flex-col justify-between hover:shadow-md transition"
             >
+              <CompanyPhotoFigure photo={photoFor(company.id)} companyName={company.name} />
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200">
