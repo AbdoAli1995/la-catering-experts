@@ -18,6 +18,8 @@ import { CORPORATE_CATERERS } from '../data/corporateCaterers';
 import { SEO } from '../routes';
 import { companyLink } from '../lib/companyLink';
 import { companyPath } from '../data/companyPages';
+import { CompanyPhotoFigure } from '../components/CompanyPhoto';
+import { photoFor } from '../data/companyPhotos';
 import type { CateringCompany } from '../types';
 import {
   CORPORATE_FAQ,
@@ -428,6 +430,7 @@ export const CorporateCateringPage: React.FC<CorporateCateringPageProps> = ({ on
               key={company.id}
               className="rounded-xl border border-gray-200 p-5 flex flex-col justify-between hover:shadow-md transition"
             >
+              <CompanyPhotoFigure photo={photoFor(company.id)} companyName={company.name} />
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200">
