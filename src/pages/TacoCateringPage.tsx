@@ -331,7 +331,7 @@ export const TacoCateringPage: React.FC<TacoCateringPageProps> = ({ onNavigate }
                   </div>
 
                   <a
-                    href={companyLink(provider.url)}
+                    href={companyLink(provider.url)} data-company={provider.name}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-amber-800 hover:underline"

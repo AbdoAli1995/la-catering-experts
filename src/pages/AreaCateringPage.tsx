@@ -150,7 +150,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
                 <h3 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                   {company.url ? (
                     <a
-                      href={companyLink(company.url)}
+                      href={companyLink(company.url)} data-company={company.name}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"
@@ -236,7 +236,7 @@ export const AreaCateringPage: React.FC<AreaCateringPageProps> = ({ area, onNavi
 
                     <h4 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
                       <a
-                        href={companyLink(provider.url)}
+                        href={companyLink(provider.url)} data-company={provider.name}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-amber-800 hover:underline inline-flex items-center gap-1"

@@ -251,7 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                   {caterer.url ? (
                     <a
-                      href={companyLink(caterer.url)}
+                      href={companyLink(caterer.url)} data-company={caterer.name}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition"

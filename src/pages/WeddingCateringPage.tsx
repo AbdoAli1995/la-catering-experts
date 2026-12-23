@@ -255,7 +255,7 @@ export const WeddingCateringPage: React.FC<WeddingCateringPageProps> = ({ onNavi
               {company.url && (
                 <div className="pt-3 border-t border-gray-100">
                   <a
-                    href={companyLink(company.url)}
+                    href={companyLink(company.url)} data-company={company.name}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition"
