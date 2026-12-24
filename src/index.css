@@ -1,41 +1,116 @@
 @import "tailwindcss";
 
 :root {
+  /* Legacy palette (kept for existing components) */
   --primary: #c9933b;
   --primary-hover: #b3802e;
   --dark: #1a1a1a;
   --dark-hover: #333333;
   --light: #f4f5f7;
   --border: #e2e8f0;
+
+  /* Semantic design tokens */
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-on-brand: #1a1a1a;
+  --color-text: var(--dark);
+  --color-text-muted: #4b5563;
+  --color-surface: #ffffff;
+  --color-surface-subtle: var(--light);
+  --color-surface-inverse: var(--dark);
+  --color-surface-inverse-hover: var(--dark-hover);
+  --color-on-inverse: #ffffff;
+  --color-border: var(--border);
+  --color-focus: #a65f00;
+
+  /* System font stack: no webfont download or layout shift */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Accessibility and layout tokens */
+  --touch-target-min: 44px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --ratio-card: 4 / 3;
+  --ratio-hero: 2.6 / 1;
+  --ratio-hero-wide: 3.56 / 1;
+  --motion-duration: 200ms;
+
+  color-scheme: light;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--light);
-  color: var(--dark);
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text);
   margin: 0;
   padding: 0;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Minimum 44px interactive targets */
+:where(button, [role="button"], summary, select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) {
+  min-height: var(--touch-target-min);
+}
+
+:where(button, [role="button"]) {
+  min-width: var(--touch-target-min);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Aspect-ratio helpers backed by the ratio tokens */
+.ratio-card {
+  aspect-ratio: var(--ratio-card);
+}
+
+.ratio-hero {
+  aspect-ratio: var(--ratio-hero);
+}
+
+.ratio-hero-wide {
+  aspect-ratio: var(--ratio-hero-wide);
+}
+
 /* Custom button and pill states */
 .gold-btn {
-  background-color: var(--primary);
-  color: #ffffff;
-  transition: background-color 0.2s ease;
+  background-color: var(--color-brand);
+  /* Dark text on gold for sufficient contrast (white on #c9933b fails AA) */
+  color: var(--color-on-brand);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  transition: background-color var(--motion-duration) ease;
 }
+
 .gold-btn:hover {
-  background-color: var(--primary-hover);
+  background-color: var(--color-brand-hover);
+  color: var(--color-on-brand);
 }
 
 .dark-btn {
-  background-color: var(--dark);
-  color: #ffffff;
-  transition: background-color 0.2s ease;
+  background-color: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  transition: background-color var(--motion-duration) ease;
 }
+
 .dark-btn:hover {
-  background-color: var(--dark-hover);
+  background-color: var(--color-surface-inverse-hover);
+}
+
+/* Skip rendering off-screen company cards until they approach the viewport */
+.company-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.company-card img {
+  aspect-ratio: var(--ratio-card);
 }
 
 /* Stretch the native profile link over the card, without nesting or stealing
@@ -47,12 +122,32 @@ body {
   z-index: 1;
 }
 
+.company-card__profile-link:focus-visible {
+  outline: none;
+}
+
 .company-card__profile-link:focus-visible::after {
-  box-shadow: inset 0 0 0 3px #a65f00;
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--color-focus);
   border-radius: 0.75rem;
 }
 
 .company-card :where(a:not(.company-card__profile-link), summary) {
   position: relative;
   z-index: 2;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
