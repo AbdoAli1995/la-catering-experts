@@ -23,6 +23,22 @@
 /best-catering-los-angeles  /companies  301
 /index  /  301
 /404.html  /page-not-found  301
+# Legacy /services URLs still reported by Search Console (403/crawled in
+# December 2026): send each to the page that owns that intent today.
+/services  /companies  301
+/services/wedding-catering-los-angeles  /wedding-catering  301
+/services/corporate-catering-los-angeles  /corporate-catering  301
+/services/birthday-party-catering-los-angeles  /companies  301
+/services/taco-catering-los-angeles  /taco-catering  301
+/services/taco-catering-los-angeles.html  /taco-catering  301
+/wedding-catering-los-angeles  /wedding-catering  301
+/wedding-caterers-los-angeles  /wedding-catering  301
+/corporate-catering-los-angeles  /corporate-catering  301
+/companies/stems-catering-services  /companies/stems-catering-experiences  301
+/companies/tender-greens-catering  /companies/tender-greens  301
+/companies/mendocino-farms-catering  /companies/mendocino-farms  301
+/companies/carmelized-productions-catering  /companies/carmelized-productions  301
+/companies/cynthia-brooks-catering  /companies/cynthia-brooks-distinctive-catering  301
 # Malformed absolute URLs crawled as paths (/https://host, /http://host).
 # Splat rules must come after all static rules in _redirects.
 /http*  /  301
