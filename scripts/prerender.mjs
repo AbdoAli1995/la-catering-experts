@@ -22,6 +22,14 @@ const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 const { render, PRERENDER_ROUTES, SITE, CORPORATE_FAQ, COST_FAQ, COST_LOS_ANGELES_FAQ, REPORT_PATH, REPORT_CHECKED, REPORT_FAQ, REPORT_STATS, CORPORATE_CATERERS, FILM_CATERERS, FILM_FAQ, AREA_PAGES, ALL_COMPANIES, TACO_PROVIDERS, TACO_PAGE_FAQ, COMPANIES_FAQ, GUIDE_TACOS, GUIDE_TACOS_FAQ, WEDDING_CATERERS, WEDDING_FAQ, COMPANY_PAGES, photoFor, formatPrice } =
   await import(pathToFileURL(ssrEntry).href);
 const companyPagesByPath = new Map(COMPANY_PAGES.map((page) => [page.path, page]));
+const reviewedCompanyPaths = new Set([
+  '/companies/stems-catering-experiences',
+  '/companies/tender-greens',
+  '/companies/mendocino-farms',
+  '/companies/cynthia-brooks-distinctive-catering',
+  '/companies/adens-taco-catering',
+  '/companies/carmelized-productions',
+]);
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
 /**
@@ -589,7 +597,7 @@ const companyUrls = COMPANY_PAGES.map((page) => {
   const image = photo
     ? '<image:image><image:loc>' + escapeHtml(SITE + photo.src) + '</image:loc><image:caption>' + escapeHtml(photo.alt) + '</image:caption></image:image>'
     : '';
-  return '  <url><loc>' + escapeHtml(urlFor(page.path)) + '</loc><lastmod>' + REPORT_CHECKED + '</lastmod>' + image + '</url>';
+  return '  <url><loc>' + escapeHtml(urlFor(page.path)) + '</loc><lastmod>' + (reviewedCompanyPaths.has(page.path) ? '2026-12-25' : REPORT_CHECKED) + '</lastmod>' + image + '</url>';
 }).join(String.fromCharCode(10));
 await writeFile(
   path.join(distDir, 'sitemap.xml'),
