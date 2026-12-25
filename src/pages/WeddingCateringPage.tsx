@@ -50,6 +50,21 @@ const formatCards = [
   },
 ];
 
+const areaGroups = [
+  ['Pasadena and the San Gabriel Valley', 'Pasadena', '/catering/pasadena'],
+  ['Culver City and the Westside', 'Culver City', '/catering/culver-city'],
+  ['Santa Monica', 'Santa Monica', '/catering/santa-monica'],
+  ['Downtown Los Angeles', 'Downtown', '/catering/downtown-los-angeles'],
+  ['Burbank and the Valley side', 'Burbank', '/catering/burbank'],
+  ['Beverly Hills', 'Beverly Hills', null],
+  ['South Bay', 'South Bay', null],
+  ['Long Beach', 'Long Beach', null],
+].map(([label, needle, path]) => ({
+  label: label as string,
+  path: path as string | null,
+  count: WEDDING_CATERERS.filter((company) => company.area.toLowerCase().includes((needle as string).toLowerCase())).length,
+})).filter((group) => group.count > 0);
+
 export const WeddingCateringPage: React.FC<WeddingCateringPageProps> = ({ onNavigate }) => (
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
     <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
@@ -200,6 +215,39 @@ export const WeddingCateringPage: React.FC<WeddingCateringPageProps> = ({ onNavi
       </div>
     </section>
 
+    <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+      <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Wedding caterers by the coverage they name</h2>
+      <p className="text-sm text-gray-700 leading-relaxed mb-5 max-w-3xl">
+        Coverage below is counted from the area line in each wedding listing, so one company can appear in more than
+        one group and the groups do not add up to {WEDDING_STATS.caterers}. Use it to cut the list by venue location
+        before comparing formats: a Pasadena full-service company such as{' '}
+        <a href="/companies/cynthia-brooks-distinctive-catering" className="font-bold text-amber-800 hover:underline">
+          Cynthia Brooks Distinctive Catering
+        </a>{' '}
+        is a different shortlist conversation from a taco bar such as{' '}
+        <a href="/companies/adens-taco-catering" className="font-bold text-amber-800 hover:underline">
+          Aden&rsquo;s Taco Catering
+        </a>
+        , which publishes a starting price and a guest minimum, or an event-production team such as{' '}
+        <a href="/companies/carmelized-productions" className="font-bold text-amber-800 hover:underline">
+          Carmelized Productions
+        </a>
+        .
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {areaGroups.map((group) => (
+          <div key={group.label} className="rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+            <p className="text-lg font-extrabold text-gray-900">{group.count}</p>
+            <p className="text-xs font-bold text-gray-800 leading-relaxed">{group.label}</p>
+            {group.path && (
+              <a href={group.path} className="mt-2 inline-block text-xs font-bold text-amber-800 hover:underline">
+                Caterers naming this area &rarr;
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
     <section id="wedding-caterers" className="space-y-5 scroll-mt-24">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">

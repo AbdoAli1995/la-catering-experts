@@ -43,7 +43,11 @@ export const companyPath = (company: Pick<CateringCompany, 'name'>) => `/compani
 
 export function publishedGuestPrice(company: CateringCompany) {
   const price = company.price;
-  return price?.unit === 'per person' && Number.isFinite(price.amount) && price.amount > 0 ? price : undefined;
+  if (price?.unit === 'per person' && Number.isFinite(price.amount) && price.amount > 0) return price;
+  const amount = Number(company.startingPrice?.replace(/[^0-9.]/g, ''));
+  return company.startingPrice?.toLowerCase().includes('person') && Number.isFinite(amount) && amount > 0
+    ? { amount, unit: 'per person', qualifier: 'from', note: company.minGuests ? `${company.minGuests}-guest minimum.` : undefined }
+    : undefined;
 }
 
 export function companyEstimatePath(company: CateringCompany) {

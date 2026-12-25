@@ -40,6 +40,12 @@ export interface CateringCompany {
   dishes?: SignatureDish[];
   /** The vendor's own published price, when they publish one. */
   price?: PublishedPrice;
+  /** Taco specialists carry their published starting figure in this form. */
+  startingPrice?: string;
+  minGuests?: number;
+  specialty?: string;
+  /** Menu sections named on the vendor's own site when it publishes no dish names. */
+  menuSections?: string[];
   /** True for a taco cart or truck that is also one of the taco page's specialists. */
   tacoSpecialist?: boolean;
 }
@@ -63,6 +69,12 @@ export interface TacoProvider {
   dishes?: SignatureDish[];
   /** The vendor's own published price, when they publish one. */
   price?: PublishedPrice;
+  /** Taco specialists carry their published starting figure in this form. */
+  startingPrice?: string;
+  minGuests?: number;
+  specialty?: string;
+  /** Menu sections named on the vendor's own site when it publishes no dish names. */
+  menuSections?: string[];
 }
 
 export interface QuoteCalculation {

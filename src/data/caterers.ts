@@ -799,8 +799,23 @@ export const CATERING_COMPANIES: CateringCompany[] = [
     area: 'Pasadena (3630 East Colorado Boulevard)',
     tags: ['Weddings', 'Corporate', 'Full-Service', 'Special Events'],
     url: 'https://www.cynthiabrookscatering.com/',
+    menuSections: [
+      "Hors d'oeuvres selections",
+      'First course selections',
+      'Vegetarian selections',
+      'Sandwiches',
+      'BBQ',
+      'Breakfast and brunch',
+      'Luncheon salads',
+      'Entree stations',
+      'Corporate menus',
+      'Boxed lunches',
+      'Tea packages',
+      'Distinctive desserts',
+      'Bar and beverage services',
+    ],
     description:
-      'Full-service caterer serving Pasadena and surrounding areas since 1986, covering weddings, corporate and special events with help on menus, venues, rentals and service staff.'
+      'Pasadena full-service caterer operating since 1986 for weddings, corporate events and special events. Its own site says its event planners help design the menu and coordinate the venue, rentals, flowers, entertainment and service staff; its menu pages are organised around hors d’oeuvres, first courses, vegetarian selections, sandwiches, barbecue, brunch, luncheon salads, entree stations, boxed lunches, tea packages and desserts rather than one fixed package.'
   },
   {
     id: 'deda-restaurant',
@@ -1400,6 +1415,9 @@ const toCompany = (provider: TacoProvider): CateringCompany => ({
   description: provider.description,
   dishes: provider.dishes,
   price: provider.price,
+  startingPrice: provider.startingPrice,
+  minGuests: provider.minGuests,
+  specialty: provider.specialty,
   tacoSpecialist: true,
   serviceStyles: provider.serviceStyles,
 });

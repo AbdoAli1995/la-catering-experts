@@ -31,9 +31,13 @@ const band = (id: string): StyleBand => {
 const range = (entry: StyleBand): string =>
   `$${entry.low} to $${entry.high}${entry.openEnded ? '+' : ''} per guest`;
 
-const perPersonPrices: PublishedPrice[] = ALL_COMPANIES.flatMap((company) =>
-  company.price && company.price.unit.toLowerCase() === 'per person' ? [company.price] : []
-);
+const perPersonPrices: PublishedPrice[] = ALL_COMPANIES.flatMap((company) => {
+  if (company.price && company.price.unit.toLowerCase() === 'per person') return [company.price];
+  const amount = Number(company.startingPrice?.replace(/[^0-9.]/g, ''));
+  return company.startingPrice?.toLowerCase().includes('person') && Number.isFinite(amount) && amount > 0
+    ? [{ amount, unit: 'per person', qualifier: 'from' }]
+    : [];
+});
 
 const money = (amount: number): string => (Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`);
 
@@ -116,6 +120,6 @@ export const COMPANIES_FAQ: DirectoryFaq[] = [
   },
   {
     question: 'Does this page include taco carts and food trucks?',
-    answer: `No. The ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are listed here like every other company, and the taco catering page adds what they do not carry here: minimum guest counts, starting prices and the dishes on their menu. ${DIRECTORY_STATS.tacos} companies on this page list taco work in total.`,
+    answer: `Yes. The ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are listed here like every other company, with their minimum guest counts, starting prices and dishes; the taco catering page compares them side by side. ${DIRECTORY_STATS.tacos} companies on this page list taco work in total.`,
   },
 ];
