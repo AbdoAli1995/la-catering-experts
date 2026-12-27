@@ -59,6 +59,20 @@
 /blog/wedding-catering-cost-los-angeles  /catering-costs  301
 /privacy-policy  /privacy  301
 /terms-and-conditions  /terms  301
+/los-angeles-catering-quote / 301
+/faq / 301
+/services/corporate-catering /corporate-catering 301
+/services/wedding-catering /wedding-catering 301
+/terms-of-service /terms 301
+/catering-menu /companies 301
+/event-catering-los-angeles /companies 301
+/services/birthday-catering /companies 301
+/services/private-event-catering /companies 301
+/services/breakfast-catering /companies 301
+/services/catering-staff /companies 301
+/services/party-catering /companies 301
+/catering/north-hollywood /companies 301
+/catering/hollywood /companies 301
 # Malformed absolute URLs crawled as paths (/https://host, /http://host).
 # Splat rules must come after all static rules in _redirects.
 /http*  /  301
