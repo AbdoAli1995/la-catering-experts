@@ -39,6 +39,26 @@
 /companies/mendocino-farms-catering  /companies/mendocino-farms  301
 /companies/carmelized-productions-catering  /companies/carmelized-productions  301
 /companies/cynthia-brooks-catering  /companies/cynthia-brooks-distinctive-catering  301
+# Legacy URLs verified 404 live on 2026-12-27 (GSC impressions / old slugs):
+# send each to the page that owns that intent today.
+/companies/stems-catering  /companies/stems-catering-experiences  301
+/companies/adens-catering  /companies/adens-taco-catering  301
+/companies/best-catering-companies-in-los-angeles  /companies  301
+/categories  /companies  301
+/companies/bbcatering  /companies  301
+/catering  /companies  301
+/catering-services  /companies  301
+/events  /companies  301
+/food-services  /companies  301
+/los-angeles-catering  /companies  301
+/los-angeles-food-catering  /companies  301
+/menus  /companies  301
+/private-party-catering  /companies  301
+/blog  /  301
+/blog/corporate-catering-los-angeles-guide  /corporate-catering  301
+/blog/wedding-catering-cost-los-angeles  /catering-costs  301
+/privacy-policy  /privacy  301
+/terms-and-conditions  /terms  301
 # Malformed absolute URLs crawled as paths (/https://host, /http://host).
 # Splat rules must come after all static rules in _redirects.
 /http*  /  301
