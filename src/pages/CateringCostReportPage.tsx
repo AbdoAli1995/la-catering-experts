@@ -328,6 +328,15 @@ export const CateringCostReportPage: React.FC<CateringCostReportPageProps> = ({ 
         </div>
       </section>
 
+            <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">Embed the cost calculator</h2>
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed mb-4 max-w-2xl">
+          Planning a wedding or event in Los Angeles? You can add our catering cost calculator to your own page.
+          It uses the published price brackets from this report and updates instantly as guests change.
+        </p>
+        <pre className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-[11px] sm:text-xs text-gray-800 overflow-x-auto whitespace-pre-wrap break-all">{`<iframe src="https://losangelescateringexperts.com/embed/calculator.html" width="100%" height="560" style="border:0;max-width:600px" loading="lazy" title="Los Angeles Catering Cost Calculator"></iframe>`}</pre>
+      </section>
+
       <section className="bg-gray-900 rounded-2xl p-6 sm:p-8 text-white">
         <h2 className="text-lg sm:text-xl font-bold mb-2">Next step</h2>
         <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5 max-w-2xl">
