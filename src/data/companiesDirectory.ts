@@ -123,3 +123,90 @@ export const COMPANIES_FAQ: DirectoryFaq[] = [
     answer: `Yes. The ${DIRECTORY_STATS.tacoProviders} taco cart and taco truck operators are listed here like every other company, with their minimum guest counts, starting prices and dishes; the taco catering page compares them side by side. ${DIRECTORY_STATS.tacos} companies on this page list taco work in total.`,
   },
 ];
+import { AREA_PAGES } from './areaPages';import type { ServiceStyle } from '../types';
+
+/**
+ * Build-time comparison rows for /companies, derived from the same company
+ * records and area pages used elsewhere in this directory. Counts move when
+ * the underlying listings move; no figure here is written by hand. A company
+ * can cover more than one area and offer more than one service style, so
+ * rows overlap and do not add up to the directory total.
+ */
+export interface AreaComparisonRow {
+  name: string;
+  path: string;
+  companyCount: number;
+  tacoProviderCount: number;
+  totalListings: number;
+  publishedPriceCount: number;
+  categories: { label: string; count: number }[];
+}
+
+const hasPublishedPerPersonPrice = (company: (typeof ALL_COMPANIES)[number]): boolean =>
+  company.price?.unit === 'per person' ||
+  (company.startingPrice?.includes('per person') ?? false);
+
+export const AREA_COMPARISON_ROWS: AreaComparisonRow[] = AREA_PAGES.map((area) => ({
+  name: area.shortName,
+  path: area.path,
+  companyCount: area.companies.length,
+  tacoProviderCount: area.tacoProviders.length,
+  totalListings: area.total,
+  publishedPriceCount: area.companies.filter(hasPublishedPerPersonPrice).length,
+  categories: area.categories,
+}));
+
+export interface ServiceStyleComparisonRow {
+  style: ServiceStyle;
+  label: string;
+  companyCount: number;
+  publishedPriceCount: number;
+  planningRange: string;
+  costPath: string;
+  reportPath: string;
+}
+
+const SERVICE_STYLE_LABELS: Record<ServiceStyle, string> = {
+  'drop-off': 'Drop-off',
+  'full-service': 'Full-service',
+  buffet: 'Buffet',
+  'boxed-lunch': 'Boxed lunch',
+};
+
+/**
+ * Only the styles this site already publishes a planning band for get a
+ * range. The drop-off band is the one the cost guidance already applies to
+ * drop-off trays and boxed lunches; full-service work is quoted per event,
+ * so it points at the cost pages instead of borrowing another style's band.
+ */
+const SERVICE_STYLE_BAND_IDS: Partial<Record<ServiceStyle, string>> = {
+  'drop-off': 'drop-off',
+  buffet: 'buffet',
+  'boxed-lunch': 'drop-off',
+};
+
+export const SERVICE_STYLE_COMPARISON_ROWS: ServiceStyleComparisonRow[] = (
+  Object.keys(SERVICE_STYLE_LABELS) as ServiceStyle[]
+).map((style) => {
+  const companies = ALL_COMPANIES.filter((company) =>
+    company.serviceStyles?.includes(style),
+  );
+  const bandId = SERVICE_STYLE_BAND_IDS[style];
+  return {
+    style,
+    label: SERVICE_STYLE_LABELS[style],
+    companyCount: companies.length,
+    publishedPriceCount: companies.filter(hasPublishedPerPersonPrice).length,
+    planningRange: bandId
+      ? range(band(bandId))
+      : 'Quoted per event; no separate planning range published here',
+    costPath: '/catering-costs',
+    reportPath: '/catering-cost-report',
+  };
+});
+
+/** Internal links from the comparison section to the cost guidance. */
+export const COMPARISON_COST_LINKS = [
+  { label: 'Los Angeles catering costs by service style', path: '/catering-costs' },
+  { label: 'Los Angeles catering cost report', path: '/catering-cost-report' },
+];
