@@ -7,7 +7,7 @@
     // dist/companies.html, ...), so a deep link resolves to a real asset.
     // Anything that does not resolve is a genuine 404 with dist/404.html
     // instead of a 200 homepage (which Google records as a soft 404).
-    "html_handling": "auto-trailing-slash",
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
   // Required by `wrangler preview` (Workers Builds preview deployments).
