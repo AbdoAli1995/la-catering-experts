@@ -2,24 +2,31 @@
 # answers. Listed explicitly so the intent survives a future wildcard change.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /embed/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /embed/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /embed/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /embed/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /embed/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /embed/
 
 User-agent: *
 Allow: /
+Disallow: /embed/
 
 # AI training crawlers are blocked by the Cloudflare-managed rules above.
 # Search engines and user-requested AI fetchers stay allowed.
