@@ -5,7 +5,7 @@ import {
   COMPANIES_FAQ,
   DIRECTORY_INTRO,
   DIRECTORY_STATS,
-  READING_THE_LISTINGS,
+  READING_THE_LISTINGS, AREA_COMPARISON_ROWS, SERVICE_STYLE_COMPARISON_ROWS, COMPARISON_COST_LINKS,
 } from '../data/companiesDirectory';
 import { DishList, PriceTag } from '../components/VendorDetails';
 import { CompanyPhotoFigure } from '../components/CompanyPhoto';
@@ -779,7 +779,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         </div>
       </section>
 
-      {/* Claim or Add notice */}
+      <CompaniesComparisonSection /> {/* Claim or Add notice */}
       <div className="bg-gray-100 rounded-xl p-6 text-center text-xs text-gray-700">
         <p className="font-semibold text-gray-900 mb-1">
           Are you a licensed Los Angeles caterer or taco truck owner?
@@ -802,3 +802,157 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
     </div>
   );
 };
+
+
+/**
+ * Comparison tables for /companies. Every count comes from
+ * AREA_COMPARISON_ROWS and SERVICE_STYLE_COMPARISON_ROWS, which are derived
+ * at build time from the same company records listed above, so the tables
+ * cannot drift from the directory they describe.
+ */
+const CompaniesComparisonSection: React.FC = () => (
+  <section aria-labelledby="companies-comparison-heading" className="space-y-8">
+    <div className="space-y-3">
+      <h2
+        id="companies-comparison-heading"
+        className="text-xl font-bold text-gray-900"
+      >
+        Compare Los Angeles catering companies by area and service style
+      </h2>
+      <p className="text-sm leading-relaxed text-gray-700">
+        Use these tables to narrow the directory before opening individual
+        listings. Area rows count the companies this directory places in each
+        area, and service-style rows count the companies that list each style.
+        A company can cover more than one area and offer more than one style,
+        so rows overlap and do not add up to the directory total.
+      </p>
+    </div>
+
+    <div className="space-y-3">
+      <h3 className="text-base font-bold text-gray-900">
+        Catering companies by Los Angeles area
+      </h3>
+      <div className="overflow-x-auto rounded-xl border border-gray-200">
+        <table className="min-w-full text-left text-sm text-gray-700">
+          <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-semibold">Area</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Companies</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Taco providers</th>
+              <th scope="col" className="px-4 py-3 font-semibold">All listings</th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                With a published per-person price
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Largest categories listed
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {AREA_COMPARISON_ROWS.map((row) => (
+              <tr key={row.path} className="border-t border-gray-100">
+                <th scope="row" className="px-4 py-3 font-semibold text-gray-900">
+                  <a href={row.path} className="text-amber-800 hover:underline">
+                    Catering in {row.name}
+                  </a>
+                </th>
+                <td className="px-4 py-3">{row.companyCount}</td>
+                <td className="px-4 py-3">{row.tacoProviderCount}</td>
+                <td className="px-4 py-3">{row.totalListings}</td>
+                <td className="px-4 py-3">{row.publishedPriceCount}</td>
+                <td className="px-4 py-3">
+                  {row.categories
+                    .slice(0, 3)
+                    .map((category) => `${category.label} (${category.count})`)
+                    .join(', ')}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm leading-relaxed text-gray-700">
+        Each area name links to that area page, where the same companies are
+        listed with their categories and published prices.
+      </p>
+    </div>
+
+    <div className="space-y-3">
+      <h3 className="text-base font-bold text-gray-900">
+        Catering companies by service style
+      </h3>
+      <div className="overflow-x-auto rounded-xl border border-gray-200">
+        <table className="min-w-full text-left text-sm text-gray-700">
+          <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-semibold">Service style</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Companies</th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                With a published per-person price
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Planning range on this site
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">Price guidance</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SERVICE_STYLE_COMPARISON_ROWS.map((row) => (
+              <tr key={row.style} className="border-t border-gray-100">
+                <th scope="row" className="px-4 py-3 font-semibold text-gray-900">
+                  {row.label}
+                </th>
+                <td className="px-4 py-3">{row.companyCount}</td>
+                <td className="px-4 py-3">{row.publishedPriceCount}</td>
+                <td className="px-4 py-3">{row.planningRange}</td>
+                <td className="px-4 py-3">
+                  <a href={row.costPath} className="text-amber-800 hover:underline">
+                    Catering costs
+                  </a>{' '}
+                  ·{' '}
+                  <a href={row.reportPath} className="text-amber-800 hover:underline">
+                    Cost report
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div className="space-y-3">
+      <h3 className="text-base font-bold text-gray-900">
+        How to choose from this directory
+      </h3>
+      <p className="text-sm leading-relaxed text-gray-700">
+        Start with the area and service style your event needs, then compare
+        the shortlisted companies on the details their listings actually
+        publish: cuisine and category, service area, guest minimums where
+        stated, and whether a per-person price is published at all. A listing
+        without a published price is not necessarily more expensive; it means
+        the price has to come from a quote for your date, guest count and
+        menu, so ask those companies for the same brief you give the rest.
+      </p>
+      <h3 className="text-base font-bold text-gray-900">
+        How to check a catering price before you book
+      </h3>
+      <p className="text-sm leading-relaxed text-gray-700">
+        Compare quotes on the same basis: per-person price, what food and
+        service that price includes, staffing, rentals, delivery, service
+        charges and tax. Set each quote against the planning ranges in the
+        table above and the fuller breakdowns in{' '}
+        {COMPARISON_COST_LINKS.map((link, index) => (
+          <React.Fragment key={link.path}>
+            {index > 0 ? ' and ' : ''}
+            <a href={link.path} className="font-semibold text-amber-800 hover:underline">
+              {link.label}
+            </a>
+          </React.Fragment>
+        ))}
+        , then confirm the final figure, minimums and fees with the company
+        in writing before paying a deposit.
+      </p>
+    </div>
+  </section>
+);
